@@ -1,1 +1,34 @@
-# reading-room
+# 阅览室
+
+Mini 的阅读网站，收录 **AI 前沿简报** 和 **Agent 开发课**。页面为简体中文，按报纸和课程原图阅读。
+
+## 本地打开
+
+在项目根目录启动静态服务：
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+浏览器访问 `http://127.0.0.1:4173`。
+
+## 每日更新
+
+内容和目录都放在 `content/`。新增一期时，只加文件并改清单，不必改页面代码。
+
+### 新增一期简报
+
+1. 新建文件夹 `content/briefings/YYYY-MM-DD/`。
+2. 放入该期图片，例如 `page-1.png`、`page-2.png`。
+3. 如有来源，放入 `sources.md`，格式与现有 `content/briefings/2026-12-22/sources.md` 相同。图片里的链接无法点击，来源页会把这些地址显示成可点链接。
+4. 打开 `content/manifest.json`，在 `briefings` 数组中增加一条，写明日期、星期、图片路径和宽高。若是样刊，加上 `"label": "样刊"`。
+5. 如有新的名词解释，把名词补进 `content/glossary-history.md`。只收录已经在简报里讲解过的名词，不要另写释义。
+
+### 新增一课
+
+1. 把该课图片放到 `content/course/`，例如 `lesson-03.png`。竖版长图和以后可能改成的横版报纸页都可以，网站会按图片宽高自动排版。
+2. 在 `content/manifest.json` 的 `course` 数组中增加一条，写明课号、标题、图片路径和宽高。
+
+刷新网站即可看到新一期。首页会自动显示日期最新的简报，以及课号最大的一课。
+
+每日更新的具体做法以 `ops/DAILY-UPDATE.md` 为准。网站上的 Agent 开发课用网页排版，不用课程长图。

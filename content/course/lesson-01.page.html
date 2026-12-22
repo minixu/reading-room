@@ -1,0 +1,386 @@
+<article class="course-doc course-lesson-01">
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>什么是 Agent</h1>
+</div>
+<div class="body">
+<div class="goals" data-anchor="1" id="sec-goals">
+<div class="lab">本课目标</div>
+<ol>
+<li>
+<em>1</em>
+<span>说清聊天机器人、固定工作流和 Agent 三者的区别</span>
+</li>
+<li>
+<em>2</em>
+<span>说出 Agent 的五个组成部分，以及各自负责什么</span>
+</li>
+<li>
+<em>3</em>
+<span>判断一个具体场景属于三者中的<span class="keep">哪一种</span></span>
+</li>
+</ol>
+</div>
+<div class="sec" data-anchor="1" id="sec-1">
+<div class="n">一</div>
+<h2>三种系统的区别</h2>
+</div>
+<p class="lead">先用同一个问题，看三种系统分别会怎么处理。这里的聊天机器人，指只根据对话生成回答、没有接入外部工具的系统。</p>
+<div class="q">
+<b>同一个问题</b>
+<span>「帮我看看这个月各中心的入组进度。」</span>
+</div>
+<div class="cards">
+<div class="card" style="--c:#2f6db5;--bg:#eef4fb">
+<div class="hd">
+<div class="tag">类型 A</div>
+<h3>聊天机器人</h3>
+</div>
+<div class="flow">
+<div class="step">你提问</div>
+<div class="arr">
+<svg height="28" width="16">
+<path d="M8 0v20" stroke="#2f6db5" stroke-width="2.5">
+</path>
+<path d="M2 18l6 8 6-8z" fill="#2f6db5">
+</path>
+</svg>
+</div>
+<div class="step">
+<span>模型根据已有知识直接回答</span>
+</div>
+<div class="arr">
+<svg height="28" width="16">
+<path d="M8 0v20" stroke="#2f6db5" stroke-width="2.5">
+</path>
+<path d="M2 18l6 8 6-8z" fill="#2f6db5">
+</path>
+</svg>
+</div>
+<div class="step">结束</div>
+</div>
+<div class="verdict">只回答，不行动</div>
+<ul>
+<li>能解释「入组进度」是什么意思</li>
+<li>没有接入数据，看不到实际进度</li>
+<li>可能编出一个数字</li>
+</ul>
+</div>
+<div class="card" style="--c:#c27a12;--bg:#fdf4e6">
+<div class="hd">
+<div class="tag">类型 B</div>
+<h3>固定工作流</h3>
+</div>
+<div class="flow">
+<div class="step">收到这个问题</div>
+<div class="arr">
+<svg height="28" width="16">
+<path d="M8 0v20" stroke="#c27a12" stroke-width="2.5">
+</path>
+<path d="M2 18l6 8 6-8z" fill="#c27a12">
+</path>
+</svg>
+</div>
+<div class="step">
+<span>按预设步骤依次执行</span>
+<small>查数据 → 汇总 → 出报表</small>
+</div>
+<div class="arr">
+<svg height="28" width="16">
+<path d="M8 0v20" stroke="#c27a12" stroke-width="2.5">
+</path>
+<path d="M2 18l6 8 6-8z" fill="#c27a12">
+</path>
+</svg>
+</div>
+<div class="step">结束</div>
+</div>
+<div class="verdict">步骤人事先写死</div>
+<ul>
+<li>同一个问题，每次都走同样的预设步骤</li>
+<li>预设步骤之外的情况处理不了</li>
+<li>中间不会根据结果自己调整</li>
+</ul>
+</div>
+<div class="card" style="--c:#23845a;--bg:#ebf7f0">
+<div class="hd">
+<div class="tag">类型 C</div>
+<h3>Agent</h3>
+</div>
+<div class="flow">
+<div class="step">你给出目标</div>
+<div class="arr">
+<svg height="28" width="16">
+<path d="M8 0v20" stroke="#23845a" stroke-width="2.5">
+</path>
+<path d="M2 18l6 8 6-8z" fill="#23845a">
+</path>
+</svg>
+</div>
+<div class="step">
+<span>模型决定下一步</span>
+<small>调用工具 / 查看结果</small>
+</div>
+<div class="arr">
+<svg height="28" width="16">
+<path d="M8 0v20" stroke="#23845a" stroke-width="2.5">
+</path>
+<path d="M2 18l6 8 6-8z" fill="#23845a">
+</path>
+</svg>
+</div>
+<div class="step">
+<span>结果够了吗？</span>
+<small>不够就再来一轮</small>
+</div>
+</div>
+<div class="verdict">围绕目标自己决定步骤</div>
+<ul>
+<li>自己去查各中心的入组数据</li>
+<li>发现数据有问题，会换个方式再查</li>
+<li>给出结论和依据</li>
+</ul>
+</div>
+</div>
+<div class="diff">
+<div style="border-left:5px solid #2f6db5">
+<b class="t">和聊天机器人比</b>
+<p>Agent 不只生成回答，它会调用外部工具，去获取信息、执行操作。关键区别是<strong>会不会行动</strong>。</p>
+</div>
+<div style="border-left:5px solid #c27a12">
+<b class="t">和固定工作流比</b>
+<p>两者都可能执行多步，但 Agent 的下一步由模型根据当前结果决定，而不是事先写死。关键区别是<strong>谁决定下一步</strong>。</p>
+</div>
+</div>
+</div>
+<div class="body">
+<div class="sec" data-anchor="1" id="sec-2">
+<div class="n">二</div>
+<h2>Agent 由哪几部分组成</h2>
+</div>
+<p class="lead">为了便于理解，本课把一个 Agent 拆成五个部分。这不是唯一的划分方式，其中记忆并不是每个 Agent 都必须有。下面这张图展示它们之间的关系：大模型在中间做决定，其余四部分分别提供目标、能力、记录和反复执行的机制。</p>
+<div class="formula">
+<div class="lab">本课用来拆解的记法</div>
+<div class="eq">
+<span class="t">Agent</span>
+<span class="op">=</span>
+<span class="p" style="--c:#6fd3a3">大模型</span>
+<span class="op">+</span>
+<span class="p" style="--c:#7fb0ea">目标</span>
+<span class="op">+</span>
+<span class="p" style="--c:#f0b85a">工具</span>
+<span class="op">+</span>
+<span class="p" style="--c:#b69aee">记忆</span>
+<span class="op">+</span>
+<span class="p" style="--c:#f08a8a">循环</span>
+</div>
+</div>
+<div class="diagram">
+<div class="stage">
+<div aria-hidden="false" class="rels">
+<div class="rel rel-goal">
+<span>给出目标</span>
+</div>
+<div class="rel rel-tool">
+<span>调用 · 返回</span>
+</div>
+<div class="rel rel-mem">
+<span>读取 · 写入</span>
+</div>
+<div class="rel rel-loop">
+<span>继续下一轮</span>
+</div>
+</div>
+<div class="node node-goal" style="--c:#2f6db5;--bg:#eef4fb">
+<b>目标</b>
+<p>用户想要的结果</p>
+<small>例：汇总各中心本月入组人数</small>
+</div>
+<div class="node node-tool" style="--c:#c27a12;--bg:#fdf4e6">
+<b>工具</b>
+<p>模型能调用的外部能力</p>
+<small>例：查询数据集、计算、画图</small>
+</div>
+<div class="core">
+<b>大模型</b>
+<span>理解目标，决定下一步</span>
+</div>
+<div class="node node-mem" style="--c:#6b46c1;--bg:#f3eefb">
+<b>记忆</b>
+<p>记住上下文和偏好</p>
+<small>例：上次看的是哪个项目</small>
+</div>
+<div class="node node-loop" style="--c:#c2413b;--bg:#fdeeed">
+<b>循环</b>
+<p>做一步、看结果、再决定</p>
+<small>直到目标完成，或需要人来确认</small>
+</div>
+</div>
+</div>
+<div class="parts">
+<div class="part" style="--c:#23845a">
+<b>大模型</b>
+<p>理解用户的目标，根据已有信息决定下一步做什么。</p>
+</div>
+<div class="part" style="--c:#2f6db5">
+<b>目标</b>
+<p>用户想要的结果，是判断整个过程「是否完成」的依据。</p>
+</div>
+<div class="part" style="--c:#c27a12">
+<b>工具</b>
+<p>模型本身接触不到的外部能力，例如查询数据集、计算、画图。</p>
+</div>
+<div class="part" style="--c:#6b46c1">
+<b>记忆</b>
+<p>保存上下文和偏好，让后续步骤和下一轮对话能够接上。</p>
+</div>
+<div class="part" style="--c:#c2413b">
+<b>循环</b>
+<p>反复执行「做一步、看结果、再决定」，直到目标完成，或需要人来确认。</p>
+</div>
+</div>
+<div class="sec" data-anchor="1" id="sec-3">
+<div class="n">三</div>
+<h2>循环里的每一步</h2>
+</div>
+<p class="lead">循环让 Agent 能根据上一步的结果继续往下做。每一轮大致按下面四步走，再决定是否进入下一轮。最后一轮通常不再调用工具，而是直接给出结论。</p>
+<div class="loop">
+<div class="lab">一轮循环</div>
+<div class="steps">
+<div class="st">
+<em>1</em>
+<b>思考下一步</b>
+<small>根据目标和已有结果决定接下来做什么</small>
+</div>
+<div class="sa">
+<svg height="16" width="26">
+<path d="M0 8h18" stroke="#7b8794" stroke-width="2.5">
+</path>
+<path d="M16 2l8 6-8 6z" fill="#7b8794">
+</path>
+</svg>
+</div>
+<div class="st">
+<em>2</em>
+<b>执行动作</b>
+<small>多数时候是调用工具，例如查询或计算</small>
+</div>
+<div class="sa">
+<svg height="16" width="26">
+<path d="M0 8h18" stroke="#7b8794" stroke-width="2.5">
+</path>
+<path d="M16 2l8 6-8 6z" fill="#7b8794">
+</path>
+</svg>
+</div>
+<div class="st">
+<em>3</em>
+<b>观察结果</b>
+<small>读取工具返回的数据或错误信息</small>
+</div>
+<div class="sa">
+<svg height="16" width="26">
+<path d="M0 8h18" stroke="#7b8794" stroke-width="2.5">
+</path>
+<path d="M16 2l8 6-8 6z" fill="#7b8794">
+</path>
+</svg>
+</div>
+<div class="st">
+<em>4</em>
+<b>判断是否完成</b>
+<small>完成就给出结论没完成就继续</small>
+</div>
+</div>
+<div class="back">
+<b>↺ 未完成</b>
+<span>带着这一轮观察到的结果，回到第 1 步，再决定下一步。</span>
+</div>
+</div>
+<div class="note">
+<div style="--c:#2f6db5">
+<b>聊天机器人</b>在本课指不调用工具的对话系统，一次提问对应一次回答。有些聊天产品已经接入了搜索等工具。</div>
+<div style="--c:#c27a12">
+<b>固定工作流</b>有多个步骤，但每一步做什么，是人事先写好的，不是模型临时决定的。</div>
+</div>
+</div>
+<div class="body">
+<div class="sec" data-anchor="1" id="sec-4">
+<div class="n">四</div>
+<h2>本课小结</h2>
+</div>
+<div class="recap">
+<div class="rc" style="--c:#2f6db5;--bg:#eef4fb">
+<b>聊天机器人</b>
+<p>你问一句，它答一句。没有接入工具时，只能根据模型已有的知识回答。</p>
+<span class="k">只回答，不行动</span>
+</div>
+<div class="rc" style="--c:#c27a12;--bg:#fdf4e6">
+<b>固定工作流</b>
+<p>人事先把步骤写死，到了条件就按顺序执行，稳定但不会自己调整。</p>
+<span class="k">步骤人事先写死</span>
+</div>
+<div class="rc" style="--c:#23845a;--bg:#ebf7f0">
+<b>Agent</b>
+<p>你给出目标，模型决定下一步，调用工具、观察结果，必要时再来一轮。</p>
+<span class="k">五个部分：大模型、目标、工具、记忆、循环</span>
+</div>
+</div>
+<div class="sec" data-anchor="1" id="sec-5">
+<div class="n">五</div>
+<h2>动手练习</h2>
+</div>
+<div class="task">
+<div class="hd">
+<b>给下面三个场景分类</b>
+<span>今天不给答案</span>
+</div>
+<p class="ins">每个场景属于聊天机器人、固定工作流、Agent 中的哪一种？把答案写在下方虚线框里。</p>
+<div class="scenes">
+<div class="sc">
+<div class="lt">A</div>
+<p>你问：「什么是入组率？」它直接用文字解释，没有查询任何数据。</p>
+<div class="ans">属于<i>
+</i>
+</div>
+</div>
+<div class="sc">
+<div class="lt">B</div>
+<p>每天 9:00 自动执行：导出昨天的数据，生成日报，再发送到指定位置。步骤固定。</p>
+<div class="ans">属于<i>
+</i>
+</div>
+</div>
+<div class="sc">
+<div class="lt">C</div>
+<p>你说：「找出本月入组最慢的 3 个中心，并说说可能原因。」它先查数据，发现一个中心数据缺失，又换了筛选条件再查一次，最后给出结论。</p>
+<div class="ans">属于<i>
+</i>
+</div>
+</div>
+</div>
+<div class="hint">
+<b>判断方法</b>
+<p>抓住两点：它有没有调用工具去获取数据？如果调用了，下一步做什么是人事先写死的，还是模型根据中间结果决定的？</p>
+</div>
+<p class="crit">
+<b>验收标准：</b>三个场景都写出分类，并且每个分类都能用上面两点中的至少一点说明理由。</p>
+</div>
+<div class="think" data-anchor="1" id="sec-think">
+<span class="lab">思考题 · 留给你自己想</span>
+<p>场景 C 里，如果它查到的数据不完整，怎样才能避免它自己编一个数字？</p>
+<small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
+</div>
+<div class="next" data-anchor="1" id="sec-next">
+<div class="l">
+<span>下一课</span>
+<b>第 2 课 · Agent 开发的能力地图</b>
+</div>
+<div class="r">明天发送</div>
+</div>
+</div>
+<div class="foot">
+<span>Agent 开发课 · 什么是 Agent</span>
+<span>第 1 课 · 共 40 课</span>
+</div>
+</article>
+

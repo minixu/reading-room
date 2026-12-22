@@ -1,0 +1,425 @@
+<article class="course-doc course-lesson-02">
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>Agent 开发的能力地图</h1>
+</div>
+<div class="body">
+<div class="goals" data-anchor="1" id="sec-goals">
+<div class="lab">本课目标</div>
+<ol>
+<li>
+<em>1</em>
+<span>说出数据分析 Agent 从听懂问题到可靠运行需要哪几组能力</span>
+</li>
+<li>
+<em>2</em>
+<span>指出每组能力对应课程的哪个阶段、哪些课</span>
+</li>
+<li>
+<em>3</em>
+<span>理解核心是任务规划、记忆管理、工具调度组成的整套系统，框架和协议只是工具</span>
+</li>
+</ol>
+</div>
+<div class="sec" data-anchor="1" id="sec-1">
+<div class="n">一</div>
+<h2>一次提问里，各能力在做什么</h2>
+</div>
+<p class="lead">第 1 课我们把 Agent 拆成了大模型、目标、工具、记忆和循环。要让它真正可靠地完成数据分析，还需要把这些部分展开成一组能力。先跟着一个问题走一遍。</p>
+<div class="q">
+<b>用户提问</b>
+<span>「本月入组进度落后的中心有哪些？按入组率算。」</span>
+</div>
+<div class="trace">
+<div class="lab">处理这个问题时，依次用到的能力</div>
+<div class="tgrid">
+<div class="tg" style="--c:#2f6db5;--bg:#eef4fb">
+<em>第 1 步</em>
+<b>听懂</b>
+<p>理解「入组率」和「落后」指的是什么</p>
+</div>
+<div class="tg" style="--c:#6b46c1;--bg:#f3effb">
+<em>第 2 步</em>
+<b>上下文</b>
+<p>知道用户在问哪个项目、哪个月</p>
+</div>
+<div class="tg" style="--c:#c27a12;--bg:#fdf4e6">
+<em>第 3 步</em>
+<b>查口径</b>
+<p>找出入组率的业务定义，按定义计算</p>
+</div>
+<div class="tg" style="--c:#23845a;--bg:#ebf7f0">
+<em>第 4 步</em>
+<b>动手查</b>
+<p>调用查询工具，取数、计算、排序</p>
+</div>
+<div class="tg" style="--c:#0f7b7b;--bg:#e8f6f6">
+<em>第 5 步</em>
+<b>规划</b>
+<p>数据不全时，决定换个条件再查一次</p>
+</div>
+<div class="tg" style="--c:#c2453d;--bg:#fdeeee">
+<em>第 6 步</em>
+<b>可靠</b>
+<p>只用有权限的数据，结论能核对</p>
+</div>
+</div>
+</div>
+<div class="note">
+<div style="--c:#2f6db5">
+<b>能回答</b>，只是第一步。任何一步出错，比如口径理解错、查到了没权限的数据，结论就不可信。</div>
+<div style="--c:#c2453d">
+<b>可靠运行</b>，要求这些能力配合起来：答得对、过程可追踪、出错能发现。</div>
+</div>
+<div class="sec" data-anchor="1" id="sec-2">
+<div class="n">二</div>
+<h2>六组能力</h2>
+</div>
+<p class="lead">把上面的步骤归纳一下，一个数据分析 Agent 需要下面六组能力。每组能力对应课程里的一段。</p>
+<div class="map">
+<div class="mc" style="--c:#2f6db5;--bg:#eef4fb">
+<div class="h">
+<em>1</em>
+<b>听懂与表达</b>
+</div>
+<div class="chips">
+<span>大模型基础</span>
+<span>调用模型 API</span>
+<span>提示词设计</span>
+<span>结构化输出</span>
+</div>
+<div class="ls">第 4–9 课</div>
+</div>
+<div class="mc" style="--c:#23845a;--bg:#ebf7f0">
+<div class="h">
+<em>2</em>
+<b>动手做事</b>
+</div>
+<div class="chips">
+<span>工具调用</span>
+<span>Agent 循环</span>
+<span>ReAct 与并行调用</span>
+<span>错误处理</span>
+</div>
+<div class="ls">第 10–15 课</div>
+</div>
+<div class="mc" style="--c:#c27a12;--bg:#fdf4e6">
+<div class="h">
+<em>3</em>
+<b>懂业务数据</b>
+</div>
+<div class="chips">
+<span>RAG 知识库</span>
+<span>检索质量与引用</span>
+<span>Text-to-SQL 查数</span>
+<span>口径与数据权限</span>
+</div>
+<div class="ls">第 16–21 课</div>
+</div>
+<div class="mc" style="--c:#6b46c1;--bg:#f3effb">
+<div class="h">
+<em>4</em>
+<b>管住上下文</b>
+</div>
+<div class="chips">
+<span>上下文组装</span>
+<span>裁剪与摘要</span>
+<span>短期 / 长期记忆</span>
+<span>多轮状态管理</span>
+</div>
+<div class="ls">第 22–25 课</div>
+</div>
+<div class="mc" style="--c:#0f7b7b;--bg:#e8f6f6">
+<div class="h">
+<em>5</em>
+<b>处理复杂任务</b>
+</div>
+<div class="chips">
+<span>规划与任务拆解</span>
+<span>反思与纠错</span>
+<span>工作流 + Agent</span>
+<span>框架（LangGraph）</span>
+<span>多智能体与 MCP</span>
+</div>
+<div class="ls">第 26–33 课</div>
+</div>
+<div class="mc" style="--c:#c2453d;--bg:#fdeeee">
+<div class="h">
+<em>6</em>
+<b>证明可靠并上线</b>
+</div>
+<div class="chips">
+<span>评测集</span>
+<span>过程评估与归因</span>
+<span>安全与防注入</span>
+<span>可观测性与成本</span>
+<span>部署与接入</span>
+</div>
+<div class="ls">第 34–38 课</div>
+</div>
+</div>
+<div class="base">
+<b>底座</b>
+<span>Python 开发能力（第 3 课）：环境与依赖、类型标注、数据结构、函数与模块。</span>
+</div>
+<div class="base">
+<b>贯穿项目</b>
+<span>ClinSight 数据分析助手。从第三阶段开始逐段搭建，每个阶段加上一块能力，最后在第 39–40 课完成并复盘。</span>
+</div>
+<div class="sec" data-anchor="1" id="sec-3">
+<div class="n">三</div>
+<h2>核心是一整套系统</h2>
+</div>
+<p class="lead">后面会遇到 ReAct、LangGraph、MCP 这些名词。它们分别是方法、框架和协议，都是实现手段。真正决定一个 Agent 能不能把事情做完的，是下面三件事组成的整套系统。</p>
+<div class="core3">
+<div class="c3">
+<em>核心一</em>
+<b>任务规划</b>
+<p>把用户的目标拆成步骤，根据中间结果决定下一步做什么，必要时调整或重做。</p>
+<small>对应第 12–13 课、第 26–28 课</small>
+</div>
+<div class="c3">
+<em>核心二</em>
+<b>记忆管理</b>
+<p>决定哪些信息要带进当前这一步，哪些要跨轮次、跨会话保留，哪些可以丢掉。</p>
+<small>对应第 22–25 课</small>
+</div>
+<div class="c3">
+<em>核心三</em>
+<b>工具调度</b>
+<p>决定调用哪个工具、传什么参数，多个工具怎样配合，结果怎样合并。</p>
+<small>对应第 10–11 课、第 14 课</small>
+</div>
+</div>
+<div class="tools">
+<div class="tr hd">
+<span>名词</span>
+<span>它是什么</span>
+<span>在系统里的作用</span>
+</div>
+<div class="tr">
+<b>ReAct</b>
+<span class="k">一种方法</span>
+<p>让模型交替进行推理和行动：先想一步，调用工具，看结果，再想下一步。</p>
+</div>
+<div class="tr">
+<b>LangGraph</b>
+<span class="k">一个框架</span>
+<p>用状态、节点和边来组织带分支和循环的流程，帮你把规划和循环写清楚。</p>
+</div>
+<div class="tr">
+<b>MCP</b>
+<span class="k">一个协议</span>
+<p>模型上下文协议，约定工具怎样被暴露和接入，让不同的工具可以用同一种方式连接。</p>
+</div>
+</div>
+<div class="note">
+<div style="--c:#1d2f5c">
+<b>学名词之前先看系统。</b>遇到一个新框架，先问它帮你解决的是规划、记忆还是工具调度里的哪一件事。</div>
+<div style="--c:#c27a12">
+<b>换框架不等于换思路。</b>框架可以替换，规划、记忆和工具调度这三件事始终要自己设计清楚。</div>
+</div>
+<div class="sec" data-anchor="1" id="sec-4">
+<div class="n">四</div>
+<h2>40 课的九个阶段</h2>
+</div>
+<p class="lead">课程按九个阶段推进，一块一块往上搭。今天在第 2 课，先看清整张地图，后面每一课都会落在其中一块。</p>
+<div class="road">
+<div class="rg" style="--c:#52606d">
+<div class="h">
+<em>一</em>
+<b>基础与整体框架</b>
+</div>
+<span class="ls">第 1–5 课</span>
+<p>什么是 Agent、能力地图、Python 起步、大模型基础、调用模型 API</p>
+<span class="now">今天在这里</span>
+<span class="ar r">→</span>
+</div>
+<div class="rg" style="--c:#2f6db5">
+<div class="h">
+<em>二</em>
+<b>提示词与结构化输出</b>
+</div>
+<span class="ls">第 6–9 课</span>
+<p>提示词设计、示例与推理步骤、JSON Schema、提示词版本管理与回归</p>
+<span class="ar r">→</span>
+</div>
+<div class="rg" style="--c:#23845a">
+<div class="h">
+<em>三</em>
+<b>工具调用与 Agent 循环</b>
+</div>
+<span class="ls">第 10–15 课</span>
+<p>工具调用原理、工具设计、手写循环、ReAct、并行调用、错误处理</p>
+<span class="ar d">↓</span>
+</div>
+<div class="rg" style="--c:#b83280">
+<div class="h">
+<em>六</em>
+<b>规划、工作流与框架</b>
+</div>
+<span class="ls">第 26–30 课</span>
+<p>规划与任务拆解、反思与纠错、工作流与 Agent 结合、LangGraph</p>
+<span class="ar d">↓</span>
+</div>
+<div class="rg" style="--c:#6b46c1">
+<div class="h">
+<em>五</em>
+<b>上下文工程与记忆</b>
+</div>
+<span class="ls">第 22–25 课</span>
+<p>上下文组装、裁剪压缩与摘要、短期与长期记忆、多轮状态管理</p>
+<span class="ar l">←</span>
+</div>
+<div class="rg" style="--c:#c27a12">
+<div class="h">
+<em>四</em>
+<b>RAG 与数据查询</b>
+</div>
+<span class="ls">第 16–21 课</span>
+<p>RAG 链路、向量检索、检索质量、Text-to-SQL、指标口径、数据权限</p>
+<span class="ar l">←</span>
+</div>
+<div class="rg" style="--c:#0f7b7b">
+<div class="h">
+<em>七</em>
+<b>多智能体与协议</b>
+</div>
+<span class="ls">第 31–33 课</span>
+<p>多智能体分工与冲突协调、MCP、成本与适用边界</p>
+<span class="ar r">→</span>
+</div>
+<div class="rg" style="--c:#c2453d">
+<div class="h">
+<em>八</em>
+<b>评估、安全与上线</b>
+</div>
+<span class="ls">第 34–38 课</span>
+<p>评测集、过程评估与错误归因、安全、可观测性与成本、部署与接入</p>
+<span class="ar r">→</span>
+</div>
+<div class="rg" style="--c:#52606d">
+<div class="h">
+<em>九</em>
+<b>综合项目</b>
+</div>
+<span class="ls">第 39–40 课</span>
+<p>完成 ClinSight 数据分析助手，复盘架构、方案取舍和工程问题</p>
+</div>
+</div>
+<div class="sec" data-anchor="1" id="sec-5">
+<div class="n">五</div>
+<h2>本课小结</h2>
+</div>
+<div class="recap">
+<div class="rc" style="--c:#2f6db5">
+<b>六组能力</b>
+<p>听懂与表达、动手做事、懂业务数据、管住上下文、处理复杂任务、证明可靠并上线，底下是 Python 基础。</p>
+<span class="k">从能回答到可靠运行</span>
+</div>
+<div class="rc" style="--c:#1d2f5c">
+<b>三件核心</b>
+<p>任务规划、记忆管理、工具调度组成整套系统。ReAct、LangGraph、MCP 是实现它们的方法、框架和协议。</p>
+<span class="k">框架是工具</span>
+</div>
+<div class="rc" style="--c:#23845a">
+<b>九个阶段</b>
+<p>40 课分成九个阶段，从基础到综合项目。后面学到任何一课，都可以回到这张地图上看它属于哪一块。</p>
+<span class="k">先有地图，再走每一步</span>
+</div>
+</div>
+<div class="sec" data-anchor="1" id="sec-6">
+<div class="n">六</div>
+<h2>动手练习</h2>
+</div>
+<div class="task">
+<div class="hd">
+<b>给每一步补全「对应的课程阶段」</b>
+<span>今天不给答案</span>
+</div>
+<p class="ins">左边是一次提问里的步骤，中间是这一步主要靠的能力，右边的阶段编号空着。请写出它属于第几阶段（填 一 到 九）。</p>
+<table class="ex">
+<tr>
+<th>一次提问里的步骤</th>
+<th>主要靠哪项能力</th>
+<th>属于第几阶段</th>
+</tr>
+<tr>
+<td>用户接着问：「那上个月呢？」</td>
+<td class="ab" style="--c:#6b46c1">
+<b>多轮状态与记忆</b>
+</td>
+<td>
+<span class="blank">?</span>
+</td>
+</tr>
+<tr>
+<td>系统找出入组率的业务定义</td>
+<td class="ab" style="--c:#c27a12">
+<b>RAG 检索</b>
+</td>
+<td>
+<span class="blank">?</span>
+</td>
+</tr>
+<tr>
+<td>助手决定调用「按中心统计」工具</td>
+<td class="ab" style="--c:#23845a">
+<b>工具调用</b>
+</td>
+<td>
+<span class="blank">?</span>
+</td>
+</tr>
+<tr>
+<td>查出数据不完整，根据结果换个条件再查</td>
+<td class="ab" style="--c:#23845a">
+<b>Agent 循环</b>
+</td>
+<td>
+<span class="blank">?</span>
+</td>
+</tr>
+<tr>
+<td>上线前用 50 个问题检验答案</td>
+<td class="ab" style="--c:#c2453d">
+<b>评测</b>
+</td>
+<td>
+<span class="blank">?</span>
+</td>
+</tr>
+<tr>
+<td>把助手做成接口，接到业务页面上</td>
+<td class="ab" style="--c:#c2453d">
+<b>部署与接入</b>
+</td>
+<td>
+<span class="blank">?</span>
+</td>
+</tr>
+</table>
+<div class="hint">
+<b>提示</b>
+<p>先在第二节找到这项能力属于哪一组，再在第四节看这一组落在哪个阶段。</p>
+</div>
+<p class="crit">
+<b>验收标准：</b>六行都写出阶段编号，并能说出是根据哪一组能力判断的。</p>
+</div>
+<div class="think" data-anchor="1" id="sec-think">
+<span class="lab">思考题 · 留给你自己想</span>
+<p>六组能力里，如果只能先做好其中一组，你认为哪一组最能决定这个助手「值不值得信任」？</p>
+<small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
+</div>
+<div class="next" data-anchor="1" id="sec-next">
+<div class="l">
+<span>下一课</span>
+<b>第 3 课 · Python 起步</b>
+</div>
+<div class="r">下一个工作日</div>
+</div>
+</div>
+<div class="foot">
+<span>Agent 开发课 · Agent 开发的能力地图</span>
+<span>第 2 课 · 共 40 课</span>
+</div>
+</article>

@@ -1,0 +1,100 @@
+{
+  "site": {
+    "title": "阅览室",
+    "subtitle": "AI 前沿简报与 Agent 开发课"
+  },
+  "briefings": [
+    {
+      "id": "2026-12-22",
+      "date": "2026-12-22",
+      "weekday": "星期二",
+      "title": "AI 前沿简报",
+      "pages": [
+        {
+          "src": "content/briefings/2026-12-22/page-1.png",
+          "width": 1600,
+          "height": 3064,
+          "label": "第 1 版"
+        },
+        {
+          "src": "content/briefings/2026-12-22/page-2.png",
+          "width": 1600,
+          "height": 3200,
+          "label": "第 2 版"
+        }
+      ],
+      "sources": "content/briefings/2026-12-22/sources.md"
+    },
+    {
+      "id": "2026-12-21",
+      "date": "2026-12-21",
+      "weekday": "星期一",
+      "title": "AI 前沿简报",
+      "label": "样刊",
+      "pages": [
+        {
+          "src": "content/briefings/2026-12-21/page.png",
+          "width": 1800,
+          "height": 2334,
+          "label": "样刊"
+        }
+      ]
+    }
+  ],
+  "course": [
+    {
+      "id": "lesson-02",
+      "kind": "lesson",
+      "number": 2,
+      "title": "Agent 开发的能力地图",
+      "stage": "第一阶段 · 基础与整体框架",
+      "image": {
+        "src": "content/course/lesson-02.png",
+        "width": 2160,
+        "height": 13767
+      },
+      "page": "content/course/lesson-02.page.html",
+      "goals": [
+        "说出数据分析 Agent 从听懂问题到可靠运行需要哪几组能力",
+        "指出每组能力对应课程的哪个阶段、哪些课",
+        "理解核心是任务规划、记忆管理、工具调度组成的整套系统，框架和协议只是工具"
+      ],
+      "summary": "一个数据分析 Agent 从听懂问题到可靠运行，需要哪些能力，它们分布在哪些课"
+    },
+    {
+      "id": "lesson-01",
+      "kind": "lesson",
+      "number": 1,
+      "title": "什么是 Agent",
+      "stage": "第一阶段 · 基础与整体框架",
+      "image": {
+        "src": "content/course/lesson-01.png",
+        "width": 2160,
+        "height": 12421
+      },
+      "page": "content/course/lesson-01.page.html",
+      "goals": [
+        "说清聊天机器人、固定工作流和 Agent 三者的区别",
+        "说出 Agent 的五个组成部分，以及各自负责什么",
+        "判断一个具体场景属于三者中的哪一种"
+      ],
+      "summary": "分清聊天机器人、固定工作流和 Agent，并看懂 Agent 由哪几部分组成"
+    },
+    {
+      "id": "outline",
+      "kind": "outline",
+      "title": "课程大纲",
+      "image": {
+        "src": "content/course/outline.png",
+        "width": 2160,
+        "height": 9697
+      },
+      "page": "content/course/outline.page.html",
+      "goals": [
+        "从认识 Agent 开始，一步步做出一个临床数据 BI 分析助手"
+      ],
+      "summary": "从认识 Agent 开始，一步步做出一个临床数据 BI 分析助手"
+    }
+  ],
+  "glossary": "content/glossary-history.md"
+}
