@@ -405,13 +405,23 @@ async function renderBriefing(id) {
   const newer = list[index - 1];
   const older = list[index + 1];
   document.title = `${formatDate(item.date)} ${item.title} · 阅览室`;
+  let paper = "";
+  if (item.html) {
+    paper = await fetch(item.html).then((res) => {
+      if (!res.ok) throw new Error("briefing page");
+      return res.text();
+    });
+    if (parseRoute().name !== "briefing" || parseRoute().id !== id) return;
+  } else {
+    paper = renderSheets(item.pages, `${formatDate(item.date)} ${item.title}`, { zoom: false });
+  }
   main.innerHTML = `
     <header class="page-head">
       <p class="page-kicker">AI 前沿简报${item.label ? ` · ${escapeHtml(item.label)}` : ""}</p>
       <h1 class="page-title">${escapeHtml(formatDate(item.date))}</h1>
       <p class="page-lead">${escapeHtml(item.weekday || "")} · ${escapeHtml(item.title)} · ${item.pages.length} 版</p>
     </header>
-    ${renderSheets(item.pages, `${formatDate(item.date)} ${item.title}`, { zoom: false })}
+    ${item.html ? `<div class="np-reader">${paper}</div>` : paper}
     <nav class="pager">
       ${older ? `<a href="#/briefings/${escapeHtml(older.id)}">上一期 ${escapeHtml(older.date)}</a>` : "<span>已是最早一期</span>"}
       ${newer ? `<a href="#/briefings/${escapeHtml(newer.id)}">下一期 ${escapeHtml(newer.date)}</a>` : "<span>已是最新一期</span>"}
@@ -624,7 +634,7 @@ function renderGlossary() {
     <header class="page-head">
       <p class="page-kicker">索引</p>
       <h1 class="page-title">名词索引</h1>
-      <p class="glossary-note">这里只列出已经在简报里讲解过的名词。释义写在对应日期的简报图片中，本页不另写解释。</p>
+      <p class="glossary-note">这里只列出已经在简报里讲解过的名词。释义写在对应日期的简报中，本页不另写解释。</p>
     </header>
     <div class="glossary-list">
       ${state.glossary

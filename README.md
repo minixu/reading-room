@@ -1,6 +1,6 @@
 # 阅览室
 
-Mini 的阅读网站，收录 **AI 前沿简报** 和 **Agent 开发课**。页面为简体中文，按报纸和课程原图阅读。
+Mini 的阅读网站，收录 **AI 前沿简报** 和 **Agent 开发课**。页面为简体中文，简报和课程都用网页排版阅读，文字可以选中复制。
 
 ## 本地打开
 
@@ -18,10 +18,12 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ### 新增一期简报
 
+网站上的报纸用网页排版，不用报纸图片。
+
 1. 新建文件夹 `content/briefings/YYYY-MM-DD/`。
-2. 放入该期图片，例如 `page-1.png`、`page-2.png`。
-3. 如有来源，放入 `sources.md`，格式与现有 `content/briefings/2026-12-22/sources.md` 相同。图片里的链接无法点击，来源页会把这些地址显示成可点链接。
-4. 打开 `content/manifest.json`，在 `briefings` 数组中增加一条，写明日期、星期、图片路径和宽高。若是样刊，加上 `"label": "样刊"`。
+2. 参照 `content/briefings/2026-12-22/paper.html` 写报纸网页 `paper.html`。
+3. 如有来源，可放入 `sources.md`，格式与现有 `content/briefings/2026-12-22/sources.md` 相同。网站报纸页不展示来源。
+4. 打开 `content/manifest.json`，在 `briefings` 数组中增加一条，写明日期、星期、`html` 路径和封面图片。若是样刊，加上 `"label": "样刊"`。
 5. 如有新的名词解释，把名词补进 `content/glossary-history.md`。只收录已经在简报里讲解过的名词，不要另写释义。
 
 ### 新增一课
