@@ -67,6 +67,26 @@
   ],
   "course": [
     {
+      "id": "lesson-03",
+      "kind": "lesson",
+      "number": 3,
+      "title": "Python 起步",
+      "stage": "第一阶段 · 基础与整体框架",
+      "image": {
+        "src": "content/course/lesson-03.png",
+        "width": 2160,
+        "height": 68387
+      },
+      "page": "content/course/lesson-03.page.html",
+      "goals": [
+        "为项目建立独立的虚拟环境，说清依赖为什么要隔离，以及 venv + pip 与 uv 各自适合什么情况",
+        "用列表和字典存下一份中心数据，并解释从 CSV 读出来的数字为什么是字符串",
+        "写出带类型标注的函数来计算入组率、筛选落后中心，分清返回值和打印，并知道类型标注本身不会在运行时强制检查",
+        "把程序拆成模块和包，理解导入时 Python 去哪里找模块，以及 if __name__ == \"__main__\": 的作用"
+      ],
+      "summary": "围绕「本月入组进度落后的中心有哪些」，用一个连续的小程序讲清 Python 的环境与依赖、类型标注、数据结构、函数与模块"
+    },
+    {
       "id": "lesson-02",
       "kind": "lesson",
       "number": 2,

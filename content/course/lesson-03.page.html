@@ -1,0 +1,706 @@
+<article class="course-doc course-lesson-03">
+<style>
+/* 第 3 课页面专用样式：全部限定在 .course-lesson-03 内，不影响第 1、2 课 */
+.course-lesson-03{--l3-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-03 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-03 .body > p strong{color:#1d2433}
+.course-lesson-03 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-03 code{font-family:var(--l3-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-03 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-03 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-03 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-03 .cb .cap b{font-family:var(--l3-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-03 .cb pre{margin:0;font-family:var(--l3-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-03 .cb.term{border-color:#1b2745}
+.course-lesson-03 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-03 .cb.term .cap b{color:#f6c970}
+.course-lesson-03 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-03 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-03 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-03 .cb.err{border-color:#e6bcb8}
+.course-lesson-03 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-03 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-03 .p{color:#f2b84b;user-select:none}
+.course-lesson-03 .c{color:#7d8aa3}
+.course-lesson-03 .k{color:#8a4fc4}
+.course-lesson-03 .s{color:#b5651d}
+.course-lesson-03 .fn{color:#2b6cb0}
+.course-lesson-03 .term .c{color:#8d9ab5}
+.course-lesson-03 .term .k{color:#c9a3f5}
+.course-lesson-03 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-03 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-03 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-03 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-03 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-03 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-03 table.dt td.num,.course-lesson-03 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-03 table.dt td.mono{font-family:var(--l3-mono);color:#1d2f5c}
+.course-lesson-03 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-03 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-03 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-03 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-03 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-03 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-03 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-03 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-03 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-03 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-03 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-03 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-03 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-03 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-03 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-03 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l3-mono)}
+.course-lesson-03 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-03 .envrow span:first-child{font-family:var(--l3-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-03 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-03 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-03 .lod{display:flex;align-items:stretch}
+.course-lesson-03 .lvar{align-self:center;font-family:var(--l3-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-03 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-03 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-03 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-03 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-03 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l3-mono);font-size:13px;padding:2px 0}
+.course-lesson-03 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l3-mono);font-size:12px;line-height:1.65}
+.course-lesson-03 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-03 .li dl div:last-child{border-bottom:0}
+.course-lesson-03 .li dl dt{color:#6b46c1}
+.course-lesson-03 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-03 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-03 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-03 .mods > svg{width:60px;height:230px}
+.course-lesson-03 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-03 .mbox b{display:block;font-family:var(--l3-mono);font-size:15px;color:var(--c)}
+.course-lesson-03 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-03 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-03 .pkg .ph{font-family:var(--l3-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-03 .pkg .mbox{margin-top:8px}
+.course-lesson-03 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-03 .tree{margin:4px 0 16px;font-family:var(--l3-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-03 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-03 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-03 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-03 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-03 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-03 .pit .pb{padding:12px 16px 2px}
+.course-lesson-03 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-03 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-03 .pit .pb p b.x{background:#b3402f}
+.course-lesson-03 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-03 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-03 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-03 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-03 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-03 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-03 .task ol.steps{padding-left:24px;margin:4px 0 12px}
+.course-lesson-03 .task ol.steps li{font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-03 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-03 .crit li{margin-bottom:3px}
+.course-lesson-03 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-03 .body{padding:0 28px}
+  .course-lesson-03 .body > p{font-size:16.5px}
+  .course-lesson-03 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-03 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-03 .lod{flex-direction:column;gap:6px}
+  .course-lesson-03 .lvar{align-self:flex-start}
+  .course-lesson-03 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-03 .envs{grid-template-columns:1fr}
+  .course-lesson-03 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-03 .mods > svg{display:none}
+  .course-lesson-03 .mods::after{content:none}
+  .course-lesson-03 table.dt th,.course-lesson-03 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-03 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-03 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-03 .tree .tc::before{content:"— "}
+  .course-lesson-03 .tw{overflow:visible}
+  .course-lesson-03 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-03 table.cmp tr{display:block}
+  .course-lesson-03 table.cmp tr:first-child{display:none}
+  .course-lesson-03 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-03 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-03 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-03 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>Python 起步</h1>
+</div>
+<div class="body">
+ <div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol>
+  <li><em>1</em><span>为项目建立独立的虚拟环境，说清依赖为什么要隔离，以及 venv + pip 与 uv 各自适合什么情况</span></li>
+  <li><em>2</em><span>用列表和字典存下一份中心数据，并解释从 CSV 读出来的数字为什么是字符串</span></li>
+  <li><em>3</em><span>写出带类型标注的函数来计算入组率、筛选落后中心，分清返回值和打印，并知道类型标注本身不会在运行时强制检查</span></li>
+  <li><em>4</em><span>把程序拆成模块和包，理解导入时 Python 去哪里找模块，以及 <code>if __name__ == "__main__":</code> 的作用</span></li>
+ </ol></div>
+
+ <div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
+ <p>前两课我们认识了 Agent：它不只是回答问题，还会围绕目标调用工具、查看结果，再决定下一步。ClinSight 数据分析助手以后要回答的，就是这样一类问题：</p>
+ <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？」</span></div>
+ <p>这个问题听起来是在考大模型，但在模型开口之前，有一件事必须先有人做对：<strong>把中心数据存起来，把入组率算出来</strong>。如果这一步用错了数据结构、把字符串当成数字去除、或者函数其实什么都没返回，那么不管模型多聪明，后面拿到的都是错的或者空的结果。到了第三阶段，我们会把这类计算包装成模型可以调用的「工具」；工具里面跑的，就是本课这样的 Python 代码。</p>
+ <p>所以这一课先不碰模型，只做一件事：<strong>用 Python 写一个小程序，读入一份中心入组数据，算出每个中心的入组率，找出落后的中心</strong>。我们会从头走到尾，依次经过四个主题：先准备一个独立的运行环境（环境与依赖），再用合适的结构把数据装起来（数据结构），然后把计算写成函数并标上类型（函数与类型标注），最后把代码拆成几个文件（模块）。每一步都会看到程序真实的输出，也会专门看一看做错时会发生什么。</p>
+ <p>下面是本课使用的虚构数据，一共 5 个中心，保存在 <code>data/centers.csv</code> 里。CSV 是一种用逗号分隔各列的纯文本表格，第一行是列名。</p>
+ <table class="dt">
+  <caption>data/centers.csv · 全部为虚构数据</caption>
+  <tr><th>中心编号 site_id</th><th>中心名称 site_name</th><th class="num">目标入组数 target</th><th class="num">实际入组数 enrolled</th></tr>
+  <tr><td class="mono">S01</td><td>虚构中心甲</td><td class="num">40</td><td class="num">36</td></tr>
+  <tr><td class="mono">S02</td><td>虚构中心乙</td><td class="num">50</td><td class="num">28</td></tr>
+  <tr><td class="mono">S03</td><td>虚构中心丙</td><td class="num">30</td><td class="num">30</td></tr>
+  <tr><td class="mono">S04</td><td>虚构中心丁</td><td class="num">60</td><td class="num">39</td></tr>
+  <tr><td class="mono">S05</td><td>虚构中心戊</td><td class="num">45</td><td class="num">20</td></tr>
+ </table>
+ <p>本课约定一个教学口径：<strong>入组率 = 实际入组数 ÷ 目标入组数</strong>，<strong>入组率低于 80% 的中心算作「落后」</strong>。真实项目里「落后」的定义可能还要考虑时间进度等因素，这里先用这个简单规则，把注意力放在 Python 本身。</p>
+
+ <div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>先准备一个独立的运行环境</h2></div>
+ <p>写代码之前，先决定「用哪个 Python 来运行」。一台电脑上往往同时装着好几个项目，每个项目依赖的第三方库版本可能不同。所谓<strong>依赖</strong>，就是你的代码需要用到、但不是你自己写的库，比如后面要用的类型检查工具 mypy。如果所有项目都把库装进同一个 Python，就会互相影响。</p>
+ <p>先看一个真实的例子。假设某个环境里先装了 fastapi 0.115.0，它会顺带装上 pydantic 2.14.4；接着另一个项目需要 pydantic 1.10.13，于是在同一个环境里安装：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 两个项目共用一个环境</span><b>演示</b></div><pre><span class="p">$</span> uv pip install --python .venv/bin/python "fastapi==0.115.0"
+ + fastapi==0.115.0
+ + pydantic==2.14.4
+ ...（其余依赖省略）
+<span class="p">$</span> python -c "import fastapi, pydantic; print(fastapi.__version__, pydantic.__version__)"
+0.115.0 2.14.4
+<span class="p">$</span> uv pip install --python .venv/bin/python "pydantic==1.10.13"
+ - pydantic==2.14.4
+ + pydantic==1.10.13
+<span class="p">$</span> python -c "import fastapi"
+TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'recursive_guard'</pre></div>
+ <p>注意第二步的输出：<code>- pydantic==2.14.4</code> 和 <code>+ pydantic==1.10.13</code>，意思是旧版本被卸掉、换成了新装的版本。一个环境里同一个库只能有一个版本，后安装的会覆盖先安装的。结果是第一个项目的 fastapi 突然导入失败，而报错信息完全没提「版本被换掉了」，排查起来很费时间。这里用的是本机的 uv 0.13.8，它在执行 <code>uv pip install</code> 时只处理这一次命令涉及的包，没有阻止这次覆盖。</p>
+ <p><strong>虚拟环境</strong>就是为了解决这个问题。它是项目目录下的一个文件夹（习惯叫 <code>.venv</code>），里面有一个指向某个 Python 解释器的入口，以及一个专门给这个项目放第三方库的目录。用这个环境里的 Python 运行程序时，Python 只会到这个环境里找第三方库，不会碰到别的项目装的东西。</p>
+ <div class="fig"><div class="ft">示意图 · 每个项目一个虚拟环境，第三方库各装各的</div>
+  <div class="envs">
+   <div class="envbox" style="--c:#2f6db5;--bg:#f4f8fd"><div class="eh">项目 A / .venv</div>
+    <div class="envrow"><span>bin/python</span><span>Python 3.13.5</span></div>
+    <div class="envrow"><span>fastapi</span><span>0.115.0</span></div>
+    <div class="envrow"><span>pydantic</span><span>2.14.4</span></div></div>
+   <div class="envbox" style="--c:#23845a;--bg:#f1f9f4"><div class="eh">项目 B / .venv</div>
+    <div class="envrow"><span>bin/python</span><span>Python 3.13.5</span></div>
+    <div class="envrow"><span>pydantic</span><span>1.10.13</span></div></div>
+  </div>
+  <div class="sysbar">系统 Python（/usr）：两个虚拟环境都从它创建，但第三方库互不影响</div>
+ </div>
+ <p>本机有 uv，我们用它来创建虚拟环境。下面所有命令都在本课的代码目录 <code>code/</code> 下执行：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 创建虚拟环境</span><b>code/</b></div><pre><span class="p">$</span> uv venv .venv --python 3.13
+Using CPython 3.13.5 interpreter at: /usr/bin/python3.13
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate</pre></div>
+ <p><code>uv venv .venv --python 3.13</code> 的意思是：找一个 3.13 版本的 Python，用它在当前目录创建名为 <code>.venv</code> 的虚拟环境。怎么确认程序真的用上了这个环境？看 <code>sys.prefix</code>，它表示当前 Python 认为自己的「安装位置」：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 对比两个 Python 的 sys.prefix</span><b>code/</b></div><pre><span class="p">$</span> python3 -c "import sys; print(sys.prefix)"
+/usr
+<span class="p">$</span> .venv/bin/python -c "import sys; print(sys.prefix)"
+/workspace/agent-course/lessons/lesson-03/code/.venv</pre></div>
+ <p>直接运行 <code>python3</code>，位置是系统的 <code>/usr</code>；运行 <code>.venv/bin/python</code>，位置变成了项目里的 <code>.venv</code>。以后在课程里写 <code>python</code>，都指虚拟环境里的这个 Python。也可以先「激活」环境：执行 <code>source .venv/bin/activate</code> 后，在这个终端里输入 <code>python</code> 就会指向 <code>.venv/bin/python</code>，用完执行 <code>deactivate</code> 退出。激活只影响当前终端窗口，不激活、直接写 <code>.venv/bin/python</code> 效果一样。</p>
+ <p>接着安装类型检查工具 mypy。有一点要注意：uv 创建的虚拟环境默认<strong>不带 pip</strong>（<code>.venv/bin/python -m pip</code> 会提示 <code>No module named pip</code>），所以这里用 <code>uv pip install</code> 来安装：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 安装 mypy</span><b>code/</b></div><pre><span class="p">$</span> uv pip install --python .venv/bin/python mypy
+Resolved 6 packages in 3ms
+Installed 6 packages in 167ms
+ + ast-serialize==0.13.1
+ + librt==0.17.0
+ + mypy==2.5.0
+ + mypy-extensions==1.2.0
+ + pathspec==1.1.1
+ + typing-extensions==4.16.0</pre></div>
+ <p>我们只要求安装 mypy，却装进来 6 个包。原因是 mypy 自己也依赖别的库，安装工具会把这些依赖一起装上。输出里每个包后面都有精确的版本号，这很重要：同一份代码，换一个库版本，行为可能不一样。把这些版本记下来，别人才能重建出一模一样的环境：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 导出已安装的版本</span><b>code/</b></div><pre><span class="p">$</span> uv pip freeze --python .venv/bin/python
+ast-serialize==0.13.1
+librt==0.17.0
+mypy==2.5.0
+mypy-extensions==1.2.0
+pathspec==1.1.1
+typing-extensions==4.16.0</pre></div>
+ <p>这份清单后来和 pyright 的版本一起保存在 <code>code/requirements.lock.txt</code>。拿到项目的人可以用 <code>uv pip install --python .venv/bin/python -r requirements.lock.txt</code> 按同样的版本装回来。本课的计算只用到 Python 自带的标准库 <code>csv</code>，mypy 只在检查类型时使用，程序运行时并不需要它。</p>
+ <div class="call why"><div class="t">小结一下这一步</div><p>环境准备好之后，后面每段代码都以 <code>.venv/bin/python 文件名</code> 运行，并在 <code>code/</code> 目录下执行。为什么强调「在哪个目录执行」，第八节讲模块导入时会看到原因。</p></div>
+
+ <div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>把中心数据存起来：列表和字典</h2></div>
+ <p>环境好了，开始处理数据。5 个中心，每个中心有编号、名称、目标入组数、实际入组数。Python 里最常用的两种容器正好对应这两种关系：</p>
+ <p><strong>字典</strong>（<code>dict</code>）用「键」找「值」，写作 <code>{"site_id": "S01", "target": 40}</code>。一个中心的几个字段放在一个字典里，之后用 <code>site["target"]</code> 按字段名取值，读代码的人一眼就知道取的是什么。<strong>列表</strong>（<code>list</code>）按顺序存放多个元素，写作 <code>[a, b, c]</code>，用从 0 开始的下标取值，比如 <code>centers[0]</code> 是第一个元素。把每个中心的字典依次放进一个列表，就得到了「一组中心」。</p>
+ <div class="fig"><div class="ft">示意图 · 列表 centers 里按顺序放着 5 个字典，每个字典是一个中心</div>
+  <div class="lod"><div class="lvar">centers =</div>
+   <div class="llist"><div class="lh">列表 list · 用下标 0、1、2… 取元素</div>
+    <div class="litems">
+     <div class="li"><div class="ix">[0]</div><dl><div><dt>site_id</dt><dd>S01</dd></div><div><dt>target</dt><dd>40</dd></div><div><dt>enrolled</dt><dd>36</dd></div></dl></div>
+     <div class="li"><div class="ix">[1]</div><dl><div><dt>site_id</dt><dd>S02</dd></div><div><dt>target</dt><dd>50</dd></div><div><dt>enrolled</dt><dd>28</dd></div></dl></div>
+     <div class="li"><div class="ix">[2]</div><dl><div><dt>site_id</dt><dd>S03</dd></div><div><dt>target</dt><dd>30</dd></div><div><dt>enrolled</dt><dd>30</dd></div></dl></div>
+     <div class="li"><div class="ix">[3]</div><dl><div><dt>site_id</dt><dd>S04</dd></div><div><dt>target</dt><dd>60</dd></div><div><dt>enrolled</dt><dd>39</dd></div></dl></div>
+     <div class="li"><div class="ix">[4]</div><dl><div><dt>site_id</dt><dd>S05</dd></div><div><dt>target</dt><dd>45</dd></div><div><dt>enrolled</dt><dd>20</dd></div></dl></div>
+    </div>
+   </div>
+  </div>
+  <div class="lnote">每个小格子是一个字典 dict，左边紫色是键，右边是值（图中省略了 site_name）。取 S02 的实际入组数：先用下标 <code>centers[1]</code> 拿到字典，再用键 <code>["enrolled"]</code>，合起来是 <code>centers[1]["enrolled"]</code>。</div>
+ </div>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/01_list_of_dicts.py</b></div><pre>centers = [
+    {"site_id": "S01", "site_name": "虚构中心甲", "target": 40, "enrolled": 36},
+    {"site_id": "S02", "site_name": "虚构中心乙", "target": 50, "enrolled": 28},
+    {"site_id": "S03", "site_name": "虚构中心丙", "target": 30, "enrolled": 30},
+    {"site_id": "S04", "site_name": "虚构中心丁", "target": 60, "enrolled": 39},
+    {"site_id": "S05", "site_name": "虚构中心戊", "target": 45, "enrolled": 20},
+]
+
+print(len(centers))            <span class="c"># 列表里有几个元素</span>
+print(centers[0])              <span class="c"># 按下标取第 1 个元素（下标从 0 开始）</span>
+print(centers[0]["enrolled"])  <span class="c"># 再按键取出这个中心里的实际入组数</span>
+
+<span class="k">for</span> site <span class="k">in</span> centers:           <span class="c"># 逐个取出列表里的字典</span>
+    print(site["site_id"], site["enrolled"], "/", site["target"])</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/01_list_of_dicts.py</b></div><pre>5
+{'site_id': 'S01', 'site_name': '虚构中心甲', 'target': 40, 'enrolled': 36}
+36
+S01 36 / 40
+S02 28 / 50
+S03 30 / 30
+S04 39 / 60
+S05 20 / 45</pre></div>
+ <p>逐行看输出：<code>len(centers)</code> 得到 5，说明列表里有 5 个中心；<code>centers[0]</code> 打印出整个字典；<code>centers[0]["enrolled"]</code> 得到 36。<code>for site in centers:</code> 是循环，它把列表里的字典一个一个交给变量 <code>site</code>，循环体里每次都对当前这个中心做事。注意打印出来的 40、36 没有引号，它们是整数 <code>int</code>，可以直接做除法。</p>
+ <h3>列表和字典用错，程序看到的是什么</h3>
+ <p>最常见的错误是把两种取值方式混在一起。比如想找编号为 S01 的中心，顺手写成 <code>centers["S01"]</code>：</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · steps/02_wrong_access.py 的运行结果</span><b>TypeError</b></div><pre>Traceback (most recent call last):
+  File "…/code/steps/02_wrong_access.py", line 5, in &lt;module&gt;
+    print(centers["S01"])
+          ~~~~~~~^^^^^^^
+TypeError: list indices must be integers or slices, not str</pre></div>
+ <p>程序出错时打印的这段信息叫<strong>回溯</strong>（traceback），要从下往上看：最后一行是错误类型和原因，上面指出出错的文件、行号和那一行代码。<code>TypeError</code> 表示类型不对，原因写得很清楚：列表的下标必须是整数或切片，不能是字符串。<code>centers</code> 是列表，只能用位置取；<code>"S01"</code> 是字典里的一个值，不是列表的位置。</p>
+ <p>另一种错误是键名写错，比如把 <code>"enrolled"</code> 写成了大写开头的 <code>"Enrolled"</code>：</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · steps/03_wrong_key.py 的运行结果</span><b>KeyError</b></div><pre>    print(centers[0]["Enrolled"])
+          ~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'Enrolled'</pre></div>
+ <p><code>KeyError</code> 表示字典里没有这个键。字典的键区分大小写，<code>"Enrolled"</code> 和 <code>"enrolled"</code> 是两个不同的键。如果希望键不存在时不报错，可以用 <code>site.get("enrolld")</code>，它会返回 <code>None</code>（<code>None</code> 表示「没有值」）；但这样也可能把拼写错误悄悄藏起来，后面计算时才出问题，所以字段名固定的数据，直接用方括号取值、让错误尽早暴露，通常更稳妥。</p>
+ <div class="call mech"><div class="t">列表和字典是「可变」的</div><p>列表和字典创建之后可以修改，比如 <code>append</code> 往列表末尾加元素、给字典的某个键赋新值。还有一个容易忽略的机制：变量保存的是对这个对象的引用。<code>b = a</code> 之后，<code>a</code> 和 <code>b</code> 指向同一个列表，通过 <code>b.append(3)</code> 修改，<code>a</code> 看到的也是修改后的列表（实际运行：<code>a = [1, 2]; b = a; b.append(3); print(a)</code> 输出 <code>[1, 2, 3]</code>）。后面讲可变默认参数时，会再次遇到「多个地方共用同一个列表」的问题。</p></div>
+
+ <div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>从 CSV 文件读数据：数字怎么变成了字符串</h2></div>
+ <p>把数据直接写在代码里只适合演示。真实的数据通常来自文件，所以我们改成从 <code>data/centers.csv</code> 读取。标准库 <code>csv</code> 里的 <code>DictReader</code> 会把第一行当作列名，之后每一行变成一个字典，键就是列名：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/04_read_csv.py</b></div><pre><span class="k">import</span> csv
+
+<span class="k">with</span> open("data/centers.csv", encoding="utf-8", newline="") <span class="k">as</span> f:
+    rows = list(csv.DictReader(f))
+
+print(rows[0])
+print(rows[0]["target"], type(rows[0]["target"]))
+print(rows[0]["target"] / rows[0]["enrolled"])</pre></div>
+ <div class="cb err"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/04_read_csv.py</b></div><pre>{'site_id': 'S01', 'site_name': '虚构中心甲', 'target': '40', 'enrolled': '36'}
+40 &lt;class 'str'&gt;
+Traceback (most recent call last):
+  File "…/code/steps/04_read_csv.py", line 8, in &lt;module&gt;
+    print(rows[0]["target"] / rows[0]["enrolled"])
+          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'str'</pre></div>
+ <p>先看前两行输出。和上一节手写的字典对比，这里的 <code>'40'</code>、<code>'36'</code> 带上了引号，<code>type(...)</code> 也明确告诉我们它是 <code>str</code>，也就是字符串。原因是 CSV 是纯文本文件，文件里只有字符，<code>csv</code> 模块不会猜测某一列「看起来像数字」，它把每个单元格都原样作为字符串交给你。第三行做除法时就出错了：两个字符串之间不能做除法。</p>
+ <p>代码里还有两处值得说明。<code>with open(...) as f:</code> 打开文件，离开 <code>with</code> 代码块时会自动关闭文件，即使中间出了错也会关闭。<code>encoding="utf-8"</code> 指定按 UTF-8 解码，文件里有中文时必须和文件实际保存的编码一致，否则中文会变成乱码或直接报错。<code>newline=""</code> 是 <code>csv</code> 模块文档推荐的写法，让换行交给 csv 模块自己处理。</p>
+ <p>解决办法是在读入时就把数字列转换成整数，用 <code>int()</code>：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/05_load_csv.py</b></div><pre><span class="k">import</span> csv
+
+
+<span class="k">def</span> <span class="fn">load_sites</span>(path: str) -> list[dict]:
+    <span class="s">"""读取 CSV，返回列表，每个元素是一个中心的字典，数字字段已转成 int。"""</span>
+    sites = []
+    <span class="k">with</span> open(path, encoding="utf-8", newline="") <span class="k">as</span> f:
+        <span class="k">for</span> row <span class="k">in</span> csv.DictReader(f):
+            sites.append({
+                "site_id": row["site_id"],
+                "site_name": row["site_name"],
+                "target": int(row["target"]),
+                "enrolled": int(row["enrolled"]),
+            })
+    <span class="k">return</span> sites
+
+
+sites = load_sites("data/centers.csv")
+print(sites[0])
+print(sites[0]["target"], type(sites[0]["target"]))</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/05_load_csv.py</b></div><pre>{'site_id': 'S01', 'site_name': '虚构中心甲', 'target': 40, 'enrolled': 36}
+40 &lt;class 'int'&gt;</pre></div>
+ <p>现在 40 没有引号了，类型是 <code>int</code>。这段代码还第一次出现了函数，函数名后面括号里的 <code>path: str</code> 和箭头后的 <code>-&gt; list[dict]</code> 是类型标注。下一节先把函数讲清楚，第六节再专门讲类型标注。</p>
+
+ <div class="sec" data-anchor="1" id="sec-5"><div class="n">五</div><h2>用函数计算入组率：返回值和打印</h2></div>
+ <p>数据已经是整数了，可以开始计算。<strong>函数</strong>就是给一段计算起一个名字：定义时写清楚它接收什么（参数），调用时把具体的值传进去。入组率要对每个中心都算一遍，写成函数，就不用把同一段除法抄五次；以后计算规则变了，也只改这一个地方。</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/06_rate_return.py</b></div><pre><span class="k">def</span> <span class="fn">enrollment_rate</span>(enrolled: int, target: int) -> float:
+    <span class="k">return</span> enrolled / target
+
+
+rate = enrollment_rate(36, 40)   <span class="c"># 返回值交给变量 rate</span>
+print(rate)
+print(rate * 100)
+print(round(rate * 100, 1))</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/06_rate_return.py</b></div><pre>0.9
+90.0
+90.0</pre></div>
+ <p><code>def</code> 开始定义函数，<code>enrollment_rate</code> 是函数名，<code>enrolled</code> 和 <code>target</code> 是参数。调用 <code>enrollment_rate(36, 40)</code> 时，36 交给 <code>enrolled</code>，40 交给 <code>target</code>，顺序一一对应。<code>return</code> 把计算结果交还给调用它的地方，所以 <code>rate</code> 拿到了 0.9。36 ÷ 40 = 0.9，乘以 100 是 90.0，结果正确。两个整数相除，<code>/</code> 的结果总是浮点数 <code>float</code>，即使能整除也一样，比如 30 ÷ 30 得到 1.0。</p>
+ <h3>把 return 写成 print，会发生什么</h3>
+ <p>初学时很容易把「显示出来」和「返回出去」混为一谈。把函数里的 <code>return</code> 换成 <code>print</code> 看看：</p>
+ <div class="cb"><div class="cap"><span>错误示例</span><b>steps/07_rate_print.py</b></div><pre><span class="k">def</span> <span class="fn">enrollment_rate</span>(enrolled: int, target: int) -> float:
+    print(enrolled / target)     <span class="c"># 只打印，没有 return</span>
+
+
+rate = enrollment_rate(36, 40)
+print("rate =", rate)
+print(rate * 100)</pre></div>
+ <div class="cb err"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/07_rate_print.py</b></div><pre>0.9
+rate = None
+Traceback (most recent call last):
+  File "…/code/steps/07_rate_print.py", line 7, in &lt;module&gt;
+    print(rate * 100)
+          ~~~~~^~~~~
+TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'</pre></div>
+ <p>第一行输出的 0.9 是函数内部 <code>print</code> 打出来的，看起来好像算对了。但第二行 <code>rate = None</code> 说明：<code>rate</code> 并没有拿到这个 0.9。<strong><code>print</code> 只是把内容显示在屏幕上，不会把值交给调用者</strong>；函数没有执行 <code>return</code> 就结束时，它的返回值是 <code>None</code>。接着用 <code>None</code> 乘以 100，就出现了 <code>TypeError</code>。如果这个函数以后被当作工具给模型调用，屏幕上打印的内容模型根本看不到，它拿到的只会是 <code>None</code>。所以原则是：<strong>负责计算的函数用 <code>return</code> 交出结果，要不要显示、怎样显示，留给调用它的代码决定。</strong></p>
+ <h3>目标入组数为 0 的情况</h3>
+ <div class="cb err"><div class="cap"><span>错误示例 · steps/08_zero_target.py 的运行结果</span><b>ZeroDivisionError</b></div><pre>    print(enrollment_rate(0, 0))
+          ~~~~~~~~~~~~~~~^^^^^^
+  File "…/code/steps/08_zero_target.py", line 2, in enrollment_rate
+    return enrolled / target
+           ~~~~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero</pre></div>
+ <p>如果某个中心还没设定目标，目标入组数是 0，除法就会抛出 <code>ZeroDivisionError</code>，整个程序中断。回溯里出现了两层：下面一层是出错的函数内部，上面一层是调用它的那一行。处理办法取决于业务含义：可以让函数在目标为 0 时主动抛出 <code>ValueError</code> 说明原因，也可以在筛选时跳过这类中心。本课最终的程序采用后者，并在打印时注明「无法计算」。</p>
+
+ <div class="sec" data-anchor="1" id="sec-6"><div class="n">六</div><h2>类型标注：写下来，但不在运行时强制检查</h2></div>
+ <p>回头看函数定义 <code>def enrollment_rate(enrolled: int, target: int) -&gt; float:</code>。参数名后面的 <code>: int</code> 表示「这个参数应该是整数」，<code>-&gt; float</code> 表示「这个函数返回浮点数」。第四节的 <code>load_sites(path: str) -&gt; list[dict]</code> 同理：接收一个字符串路径，返回一个列表，列表里的元素是字典。这些写法叫<strong>类型标注</strong>（type hints）。</p>
+ <p>类型标注最直接的作用是把作者的意图写在代码里，读代码的人和编辑器都能看到。但它有一个必须弄清楚的性质：<strong>Python 在运行程序时不会按照类型标注去检查或转换数据</strong>。标注会被保存下来（可以通过 <code>enrollment_rate.__annotations__</code> 看到），但调用时传进来的值是什么类型，就按什么类型执行。</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>checks/label_demo.py</b></div><pre><span class="k">def</span> <span class="fn">site_label</span>(site_id: int) -> str:
+    <span class="k">return</span> site_id          <span class="c"># 标注说返回 str，实际把传入的值原样返回</span>
+
+
+label = site_label("S01")   <span class="c"># 传入的是 str，和标注的 int 不一致</span>
+print(label, type(label))</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果 · 直接用 Python 运行</span><b>.venv/bin/python checks/label_demo.py</b></div><pre>S01 &lt;class 'str'&gt;</pre></div>
+ <p>这个函数的标注写错了两处：参数标成 <code>int</code>，实际会传入 <code>"S01"</code> 这样的字符串；返回值标成 <code>str</code>，实际原样返回传入的值。可是 Python 运行它时没有任何抱怨，照样输出了 <code>S01</code>。也就是说，<strong>标注写错了，程序不一定会报错</strong>，错误可能一直藏着。</p>
+ <p>如果传入字符串后，函数内部对它做了字符串不支持的运算，程序当然会出错，但报错的原因是运算本身，而不是「违反了标注」。比如把字符串 <code>"36"</code> 和 <code>"40"</code> 传给 <code>enrollment_rate</code>，得到的是第四节见过的 <code>TypeError: unsupported operand type(s) for /: 'str' and 'str'</code>。</p>
+ <h3>让工具来检查标注</h3>
+ <p>要让标注真正起到检查作用，需要另外运行<strong>类型检查工具</strong>，常见的有 mypy 和 pyright。它们不运行程序，而是阅读代码，根据标注推断每一处的类型，发现矛盾就报告出来。用第二节装好的 mypy 检查刚才那个文件：</p>
+ <div class="cb err small"><div class="cap"><span>运行结果 · mypy 静态检查</span><b>.venv/bin/mypy checks/label_demo.py</b></div><pre>checks/label_demo.py:2: error: Incompatible return value type (got "int", expected "str")  [return-value]
+checks/label_demo.py:5: error: Argument 1 to "site_label" has incompatible type "str"; expected "int"  [arg-type]
+Found 2 errors in 1 file (checked 1 source file)</pre></div>
+ <p>mypy 找出了两处问题。第 5 行：调用时传入的是字符串 <code>"S01"</code>，而参数标注是 <code>int</code>。第 2 行：函数把 <code>site_id</code> 原样返回，mypy 按照参数标注认为它是 <code>int</code>，与声明的返回类型 <code>str</code> 不符。行尾方括号里的 <code>[return-value]</code>、<code>[arg-type]</code> 是错误类别。同样的文件交给 pyright 1.1.414 检查，也报告了 2 个错误（<code>2 errors, 0 warnings, 0 informations</code>）。</p>
+ <p>类型标注和类型检查工具配合起来，能在运行之前发现「把字符串当数字用」「字段名拼错」这类问题。但它不是万能的：检查结果取决于标注写得是否完整、是否正确；没有标注的地方，工具能推断的信息有限。比如 <code>checks/dict_demo.py</code> 里写 <code>site: dict = {...}</code>，再访问一个拼错的键 <code>site["enrolld"]</code>，mypy 的结果是 <code>Success: no issues found in 1 source file</code>，因为只写 <code>dict</code> 没有说明键和值的类型。标注本身写错时，工具也会按照错误的标注去判断。</p>
+
+ <div class="sec" data-anchor="1" id="sec-7"><div class="n">七</div><h2>筛选落后中心，并留意默认参数</h2></div>
+ <p>有了读取数据和计算入组率的函数，就可以回答开头的问题了：逐个计算入组率，把低于 80% 的中心挑出来。</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/10_filter.py（节选函数部分）</b></div><pre><span class="k">def</span> <span class="fn">enrollment_rate</span>(enrolled: int, target: int) -> float:
+    <span class="k">if</span> target == 0:
+        <span class="k">raise</span> ValueError("目标入组数为 0，无法计算入组率")
+    <span class="k">return</span> enrolled / target
+
+
+<span class="k">def</span> <span class="fn">find_behind</span>(sites: list[dict], threshold: float = 0.8) -> list[dict]:
+    behind = []                      <span class="c"># 每次调用都新建一个列表</span>
+    <span class="k">for</span> site <span class="k">in</span> sites:
+        <span class="k">if</span> site["target"] == 0:
+            <span class="k">continue</span>                 <span class="c"># 目标为 0 的中心跳过，避免除以 0</span>
+        rate = enrollment_rate(site["enrolled"], site["target"])
+        <span class="k">if</span> rate &lt; threshold:
+            behind.append(site)
+    behind.sort(key=<span class="k">lambda</span> site: site["enrolled"] / site["target"])  <span class="c"># 按入组率从低到高</span>
+    <span class="k">return</span> behind</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/10_filter.py</b></div><pre>S01 虚构中心甲 90.0%
+S02 虚构中心乙 56.0%
+S03 虚构中心丙 100.0%
+S04 虚构中心丁 65.0%
+S05 虚构中心戊 44.4%
+落后中心： ['S05', 'S02', 'S04']</pre></div>
+ <p>逐步看 <code>find_behind</code> 做了什么。它先准备一个空列表 <code>behind</code>，然后循环每个中心：如果目标为 0 就用 <code>continue</code> 跳过这一轮；否则算出入组率，小于 <code>threshold</code> 就用 <code>append</code> 加进 <code>behind</code>。循环结束后，<code>behind.sort(...)</code> 把结果按入组率从低到高排序，最后 <code>return behind</code> 把列表交出去。</p>
+ <p>手动核对一遍数字：S01 是 36 ÷ 40 = 90.0%；S02 是 28 ÷ 50 = 56.0%；S03 是 30 ÷ 30 = 100.0%；S04 是 39 ÷ 60 = 65.0%；S05 是 20 ÷ 45 ≈ 44.44%，保留一位小数是 44.4%。低于 80% 的是 S02、S04、S05，按入组率从低到高排是 S05、S02、S04，和输出一致。格式 <code>f"{rate:.1%}"</code> 是格式化字符串：<code>.1%</code> 表示先乘以 100、保留 1 位小数并加上百分号。</p>
+ <p>还有两处语法。参数 <code>threshold: float = 0.8</code> 里的 <code>= 0.8</code> 是<strong>默认参数</strong>：调用时不传这个参数，就使用 0.8；传入别的值，比如 <code>find_behind(sites, 0.6)</code>，就按传入的值判断。<code>lambda site: ...</code> 是一个没有名字的小函数，<code>sort</code> 会对每个元素调用它，用得到的值决定顺序。</p>
+ <h3>默认参数是列表时的陷阱</h3>
+ <p>默认参数很方便，但如果默认值是列表、字典这类可变对象，就有一个经典陷阱。假设有人这样写一个「把中心加入结果列表」的函数：</p>
+ <div class="cb"><div class="cap"><span>错误示例</span><b>steps/11_mutable_default.py</b></div><pre><span class="k">def</span> <span class="fn">add_behind</span>(site_id: str, result: list[str] = []) -> list[str]:
+    result.append(site_id)
+    <span class="k">return</span> result
+
+
+print(add_behind("S05"))
+print(add_behind("S02"))   <span class="c"># 第二次调用，期望只得到 ['S02']</span>
+print(add_behind("S04"))</pre></div>
+ <div class="cb err"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/11_mutable_default.py</b></div><pre>['S05']
+['S05', 'S02']
+['S05', 'S02', 'S04']</pre></div>
+ <p>三次调用都没有传 <code>result</code>，按直觉每次都应该从一个空列表开始，可第二次、第三次的结果里却带着上一次的中心。原因在于：<strong>默认值在执行 <code>def</code> 定义函数的那一刻只计算一次</strong>，之后每次调用省略这个参数时，用的都是同一个列表对象。函数里的 <code>append</code> 修改的就是这个被反复使用的列表。可以查看 <code>add_behind.__defaults__</code>，调用一次之后它是 <code>(['S05'],)</code>，说明默认列表已经被改了。</p>
+ <p>常见写法是用 <code>None</code> 作为默认值，在函数内部判断：没有传入列表时，才新建一个空列表。</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/12_default_none.py</b></div><pre><span class="k">def</span> <span class="fn">add_behind</span>(site_id: str, result: list[str] | None = None) -> list[str]:
+    <span class="k">if</span> result <span class="k">is</span> None:
+        result = []          <span class="c"># 每次调用时，没有传入列表才新建一个</span>
+    result.append(site_id)
+    <span class="k">return</span> result
+
+
+print(add_behind("S05"))
+print(add_behind("S02"))
+print(add_behind("S04"))</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/12_default_none.py</b></div><pre>['S05']
+['S02']
+['S04']</pre></div>
+ <p>标注里的 <code>list[str] | None</code> 表示「字符串列表，或者 None」。判断是否为 <code>None</code> 用 <code>is None</code>，这是 Python 的习惯写法。前面的 <code>find_behind</code> 没有这个问题，因为它把 <code>behind = []</code> 写在函数体内，每次调用函数都会执行这一行，每次都得到一个新列表。</p>
+
+ <div class="sec" data-anchor="1" id="sec-8"><div class="n">八</div><h2>拆成模块：把小程序组织成几个文件</h2></div>
+ <p>到现在为止，读取、计算、筛选都写在一个文件里。程序再长大一些，一个文件会越来越难找、难改。<strong>模块</strong>就是一个 <code>.py</code> 文件，里面的函数可以被别的文件导入使用；装着若干模块的文件夹，如果里面有 <code>__init__.py</code>，就可以作为一个<strong>包</strong>（在常见的导入方式下是这样；没有 <code>__init__.py</code> 的文件夹在某些情况下也能作为命名空间包导入，这里不展开）。我们把程序拆成下面的结构：</p>
+ <div class="tree">code/
+├── data/
+│   └── centers.csv        <span class="tc">虚构的中心入组数据</span>
+├── clinsight/             <span class="tc">包</span>
+│   ├── __init__.py        <span class="tc">空文件，表明这是一个包</span>
+│   ├── data.py            <span class="tc">模块：读取 CSV</span>
+│   └── metrics.py         <span class="tc">模块：计算入组率、筛选落后中心</span>
+├── main.py                <span class="tc">入口：组织流程并打印结果</span>
+└── .venv/                 <span class="tc">虚拟环境</span></div>
+ <div class="fig"><div class="ft">示意图 · 入口文件 main.py 从包 clinsight 的两个模块中导入函数</div>
+  <div class="mods">
+   <div class="mbox" style="--c:#2f6db5;--bg:#f4f8fd"><b>main.py</b><span>读取命令行参数<br>调用函数、打印结果<br><code>if __name__ == "__main__":</code></span></div>
+   <svg width="60" height="230" viewBox="0 0 60 230" aria-hidden="true">
+    <path d="M60 62 H32 V115 H6" fill="none" stroke="#6b46c1" stroke-width="2.5"/>
+    <path d="M60 176 H32 V115" fill="none" stroke="#6b46c1" stroke-width="2.5"/>
+    <path d="M12 108 L3 115 L12 122 Z" fill="#6b46c1"/>
+   </svg>
+   <div class="pkg"><div class="ph">clinsight /</div>
+    <div class="mbox" style="--c:#23845a;--bg:#fff"><b>data.py</b><span><code>load_sites(path)</code>：读取 CSV，把数字列转成 int</span></div>
+    <div class="mbox" style="--c:#c27a12;--bg:#fff"><b>metrics.py</b><span><code>enrollment_rate(...)</code>：计算入组率<br><code>find_behind(...)</code>：筛选并按入组率排序</span></div>
+   </div>
+  </div>
+  <div class="lnote">箭头从两个模块指向 main.py，表示 main.py 通过 <code>from clinsight.data import load_sites</code> 和 <code>from clinsight.metrics import enrollment_rate, find_behind</code> 使用它们。<code>metrics.py</code> 不依赖 <code>data.py</code>，可以单独测试。</div>
+ </div>
+ <p><code>clinsight/data.py</code> 就是第四节的 <code>load_sites</code>，<code>clinsight/metrics.py</code> 就是第七节的 <code>enrollment_rate</code> 和 <code>find_behind</code>，内容不变，只是换了位置。新写的是入口文件：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>main.py</b></div><pre><span class="s">"""ClinSight 数据分析助手的第一个小程序：找出入组进度落后的中心。"""</span>
+<span class="k">import</span> sys
+
+<span class="k">from</span> clinsight.data <span class="k">import</span> load_sites
+<span class="k">from</span> clinsight.metrics <span class="k">import</span> enrollment_rate, find_behind
+
+
+<span class="k">def</span> <span class="fn">main</span>() -> None:
+    path = sys.argv[1] <span class="k">if</span> len(sys.argv) > 1 <span class="k">else</span> "data/centers.csv"
+    threshold = 0.8
+    sites = load_sites(path)
+
+    print("各中心入组率：")
+    <span class="k">for</span> site <span class="k">in</span> sites:
+        <span class="k">if</span> site["target"] == 0:
+            print(f"  {site['site_id']} {site['site_name']} 目标入组数为 0，无法计算")
+            <span class="k">continue</span>
+        rate = enrollment_rate(site["enrolled"], site["target"])
+        print(f"  {site['site_id']} {site['site_name']} {rate:.1%}")
+
+    behind = find_behind(sites, threshold)
+    print(f"入组率低于 {threshold:.0%} 的中心共 {len(behind)} 个：")
+    <span class="k">for</span> site <span class="k">in</span> behind:
+        rate = enrollment_rate(site["enrolled"], site["target"])
+        print(f"  {site['site_id']} {site['site_name']} {rate:.1%}"
+              f"（{site['enrolled']}/{site['target']}）")
+
+
+<span class="k">if</span> __name__ == "__main__":
+    main()</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果 · 在 code/ 目录下执行</span><b>.venv/bin/python main.py</b></div><pre>各中心入组率：
+  S01 虚构中心甲 90.0%
+  S02 虚构中心乙 56.0%
+  S03 虚构中心丙 100.0%
+  S04 虚构中心丁 65.0%
+  S05 虚构中心戊 44.4%
+入组率低于 80% 的中心共 3 个：
+  S05 虚构中心戊 44.4%（20/45）
+  S02 虚构中心乙 56.0%（28/50）
+  S04 虚构中心丁 65.0%（39/60）</pre></div>
+ <p>开头问题的答案出来了：本月入组进度落后的中心是 S05、S02、S04，其中 S05 最低，只有 44.4%。用 mypy 一起检查入口和包，结果是 <code>Success: no issues found in 4 source files</code>，标注和代码没有矛盾。</p>
+ <p><code>sys.argv</code> 是命令行参数列表，<code>sys.argv[0]</code> 是脚本名，<code>sys.argv[1]</code> 是第一个额外参数。所以 <code>.venv/bin/python main.py data/centers_zero.csv</code> 可以换一份数据运行；不传参数时使用默认路径 <code>data/centers.csv</code>。<code>main</code> 的返回标注 <code>-&gt; None</code> 表示这个函数不返回有意义的值，它的职责就是打印。</p>
+ <h3>if __name__ == "__main__": 是做什么的</h3>
+ <p>每个模块都有一个内置变量 <code>__name__</code>。当文件被当作脚本直接运行时，它的 <code>__name__</code> 是 <code>"__main__"</code>；当它被别的文件 <code>import</code> 时，<code>__name__</code> 是模块自己的名字。关键在于：<strong>导入一个模块时，Python 会从头到尾执行这个模块里的代码</strong>。如果模块里有不在函数中的打印或计算，导入时就会执行。用两个小文件验证：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>guard/report.py</b></div><pre><span class="k">def</span> <span class="fn">build_report</span>() -> str:
+    <span class="k">return</span> "落后中心：S05、S02、S04"
+
+
+print("report.py 被执行，__name__ =", __name__)
+
+<span class="k">if</span> __name__ == "__main__":
+    print(build_report())</pre></div>
+ <div class="cb"><div class="cap"><span>代码</span><b>guard/use_report.py</b></div><pre><span class="k">from</span> report <span class="k">import</span> build_report
+
+print("在 use_report 里调用：", build_report())</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果 · 在 guard/ 目录下执行</span><b>两种运行方式</b></div><pre><span class="c"># 直接运行 report.py</span>
+report.py 被执行，__name__ = __main__
+落后中心：S05、S02、S04
+
+<span class="c"># 运行 use_report.py，它导入了 report</span>
+report.py 被执行，__name__ = report
+在 use_report 里调用： 落后中心：S05、S02、S04</pre></div>
+ <p>导入时，<code>report.py</code> 里那句 <code>print</code> 照样执行了，但此时 <code>__name__</code> 是 <code>report</code>，所以 <code>if</code> 条件不成立，<code>build_report()</code> 没有被打印。如果把打印报告那一行写在 <code>if</code> 外面，那么别的文件只是想借用 <code>build_report</code>，也会顺带把报告打印出来（实际运行时确实多出了一行 <code>落后中心：S05、S02、S04</code>）。所以 <code>main.py</code> 把 <code>main()</code> 放进这个判断里：直接运行时执行，被导入时只提供函数。</p>
+ <h3>导入时 Python 去哪里找模块</h3>
+ <p>执行 <code>import</code> 时，Python 会按顺序在一组位置里查找模块，这组位置保存在 <code>sys.path</code> 里。用 <code>python 文件名</code> 运行脚本时，排在第一位的是<strong>这个脚本所在的目录</strong>；用 <code>python -c "..."</code> 执行一小段代码时，排在第一位的是<strong>当前所在的目录</strong>。所以「在哪个目录执行」「脚本放在哪里」会影响能不能找到模块。</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · 在 steps/ 目录下导入</span><b>ModuleNotFoundError</b></div><pre><span class="c"># 当前目录是 code/steps/，code/ 下才有 clinsight 包</span>
+<span class="p">$</span> ../.venv/bin/python -c "from clinsight.data import load_sites"
+ModuleNotFoundError: No module named 'clinsight'</pre></div>
+ <div class="cb err"><div class="cap"><span>错误示例 · 模块名写错</span><b>ModuleNotFoundError</b></div><pre><span class="p">$</span> .venv/bin/python -c "from clinsight.loader import load_sites"
+ModuleNotFoundError: No module named 'clinsight.loader'</pre></div>
+ <p>第一条是因为当前目录 <code>steps/</code> 下没有 <code>clinsight</code>，Python 在搜索路径里找不到它。第二条是在 <code>code/</code> 下执行的，包找到了，但包里没有叫 <code>loader</code> 的模块。两条报错很像，区别在于：前者连包都没找到，后者找到了包但没找到里面的模块。模块名和包名区分大小写，文件名写错一个字母也会找不到。</p>
+ <p>还有一种相关但不同的错误：模块找到了，文件路径却找不到。</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · 在 steps/ 目录下运行 main.py</span><b>FileNotFoundError</b></div><pre><span class="p">$</span> cd steps
+<span class="p">$</span> ../.venv/bin/python ../main.py
+FileNotFoundError: [Errno 2] No such file or directory: 'data/centers.csv'</pre></div>
+ <p>这次导入成功了，因为 <code>main.py</code> 在 <code>code/</code> 下，Python 把 <code>code/</code> 放在搜索路径第一位，找到了 <code>clinsight</code>。失败的是打开数据文件：<code>"data/centers.csv"</code> 是<strong>相对路径</strong>，它相对于<strong>运行命令时所在的目录</strong>，而不是相对于脚本所在的目录。在 <code>steps/</code> 下运行，它找的是 <code>steps/data/centers.csv</code>，自然不存在。所以本课统一在 <code>code/</code> 目录下运行。</p>
+ <div class="call wrong"><div class="t">不要用标准库模块的名字命名自己的文件</div><p>如果把自己的文件命名为 <code>csv.py</code>，在它所在的目录里执行 <code>import csv</code>，Python 会先找到这个文件，而不是标准库的 <code>csv</code>。实际运行时得到：<code>AttributeError: module 'csv' has no attribute 'DictReader'</code>，错误信息后面还提示考虑重命名这个文件。同理，不要把自己的文件命名为 <code>random.py</code>、<code>types.py</code> 等。</p></div>
+
+ <div class="sec" data-anchor="1" id="sec-9"><div class="n">九</div><h2>方案取舍</h2></div>
+ <h3>依赖管理：venv + pip，还是 uv</h3>
+ <p>创建虚拟环境、安装依赖，常见有两类做法。一类是 Python 自带的 <code>venv</code> 模块加 <code>pip</code>：<code>python3 -m venv .venv</code> 创建环境，再用 <code>.venv/bin/python -m pip install ...</code> 安装。它随 Python 一起提供，不需要额外安装工具，资料最多。另一类是 uv，它把创建环境、安装、锁定版本、管理 Python 版本等功能合在一个工具里，安装速度通常快很多，并且可以用 <code>uv.lock</code> 锁文件记录所有依赖的确切版本。</p>
+ <div class="tw"><table class="cmp">
+  <tr><th style="width:150px">比较</th><th>venv + pip</th><th>uv</th></tr>
+  <tr><td>获取方式</td><td data-label="venv + pip">Python 自带（部分 Linux 发行版需要另装 venv 或 pip 组件）</td><td data-label="uv">需要单独安装</td></tr>
+  <tr><td>依赖记录</td><td data-label="venv + pip">常用 <code>requirements.txt</code>；默认不生成锁文件，精确锁定需要额外工具或手动 freeze</td><td data-label="uv">项目模式下用 <code>pyproject.toml</code> 声明依赖，并生成 <code>uv.lock</code> 锁文件</td></tr>
+  <tr><td>适合情况</td><td data-label="venv + pip">环境受限、不能安装新工具，或团队已统一使用 pip</td><td data-label="uv">新建项目、希望快速安装并严格锁定版本</td></tr>
+  <tr><td>代价与限制</td><td data-label="venv + pip">依赖较多时解析较慢；不同时间安装可能得到不同版本</td><td data-label="uv">多一个需要安装和了解的工具；团队成员都要用同一套流程</td></tr>
+ </table></div>
+ <p>本机没有单独的 <code>pip</code> 命令，uv 创建的 <code>.venv</code> 里也没有 pip，所以本课统一用 uv，同时也用 <code>requirements.lock.txt</code> 记录版本。两种做法都能得到隔离的环境，关键是<strong>每个项目一个环境，并记录依赖版本</strong>，而不是选了哪一个工具。</p>
+ <h3>类型标注：只写标注，还是配合类型检查工具</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th style="width:150px">比较</th><th>只写类型标注</th><th>标注 + mypy / pyright</th></tr>
+  <tr><td>能得到什么</td><td data-label="只写类型标注">代码意图清楚，编辑器可以据此补全和提示</td><td data-label="标注 + mypy / pyright">在运行前发现参数类型不符、返回值不符、访问不存在的属性等问题</td></tr>
+  <tr><td>代价</td><td data-label="只写类型标注">几乎没有；但标注写错也不会有人提醒</td><td data-label="标注 + mypy / pyright">需要安装工具、在开发或提交前多运行一步；第三方库缺少类型信息时需要额外配置</td></tr>
+  <tr><td>限制</td><td data-label="只写类型标注">运行时不检查，错误可能隐藏到真正执行时才出现</td><td data-label="标注 + mypy / pyright">只能发现静态能推断出的问题；标注不完整（如只写 <code>dict</code>）时检查能力有限；不能代替运行程序做测试</td></tr>
+ </table></div>
+ <p>小脚本只写标注也能读懂；代码会被反复修改、会被别的代码调用时，配合检查工具更有价值。无论哪种，都要记住第六节的结论：标注本身不在运行时强制检查。</p>
+ <h3>数据结构：列表套字典，还是数据类 dataclass</h3>
+ <p>本课用「列表套字典」存中心数据，因为它和 CSV、以及后面会遇到的 JSON 数据形式很接近，读进来几乎不用转换。另一种常见做法是用标准库 <code>dataclasses</code> 定义一个数据类，每个中心是这个类的一个实例，字段用 <code>site.enrolled</code> 这样的属性访问：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/13_dataclass.py（节选）</b></div><pre><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+
+
+@dataclass
+<span class="k">class</span> <span class="fn">Site</span>:
+    site_id: str
+    site_name: str
+    target: int
+    enrolled: int
+
+    @property
+    <span class="k">def</span> <span class="fn">rate</span>(self) -> float:
+        <span class="k">return</span> self.enrolled / self.target</pre></div>
+ <div class="cb err"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/13_dataclass.py</b></div><pre>Site(site_id='S02', site_name='虚构中心乙', target=50, enrolled=28)
+28 56.0%
+Traceback (most recent call last):
+  File "…/code/steps/13_dataclass.py", line 33, in &lt;module&gt;
+    print(sites[1].enrolld)          <span class="c"># 字段名拼错</span>
+          ^^^^^^^^^^^^^^^^
+AttributeError: 'Site' object has no attribute 'enrolld'. Did you mean: 'enrolled'?</pre></div>
+ <p><code>@dataclass</code> 会根据字段标注自动生成初始化方法等常用功能。字段名拼错时，错误信息还提示了相近的 <code>enrolled</code>。用 mypy 检查把 <code>target</code> 传成字符串、并访问 <code>enrolld</code> 的代码，结果是两条错误：<code>Argument "target" to "Site" has incompatible type "str"; expected "int"</code> 和 <code>"Site" has no attribute "enrolld"</code>。但要注意，数据类同样不会在运行时强制字段类型：直接运行 <code>Site(site_id="S02", target="50", enrolled=28)</code> 不会报错，打印出来 <code>target='50'</code> 仍然是字符串。</p>
+ <div class="tw"><table class="cmp">
+  <tr><th style="width:150px">比较</th><th>列表套字典</th><th>数据类 dataclass</th></tr>
+  <tr><td>访问方式</td><td data-label="列表套字典"><code>site["enrolled"]</code>，键是字符串</td><td data-label="数据类 dataclass"><code>site.enrolled</code>，属性名</td></tr>
+  <tr><td>优点</td><td data-label="列表套字典">和 CSV、JSON 形式接近，转换少；可以随时增加键</td><td data-label="数据类 dataclass">字段固定且有类型标注，拼错字段名时类型检查工具能发现；可以把相关计算写成方法或属性</td></tr>
+  <tr><td>代价与限制</td><td data-label="列表套字典">键名拼错要到运行时才报 <code>KeyError</code>；只标注为 <code>dict</code> 时检查工具帮助有限</td><td data-label="数据类 dataclass">需要先定义类，读入 CSV 或 JSON 后要逐个构造实例；字段变化时要改类定义</td></tr>
+ </table></div>
+ <p>数据字段经常变化、主要在不同环节之间传递时，字典很方便；字段固定、代码量大、希望尽早发现拼写错误时，数据类更合适。两者可以混用，比如读文件时先得到字典，再转换成数据类。</p>
+
+ <div class="sec" data-anchor="1" id="sec-10"><div class="n">十</div><h2>常见工程坑</h2></div>
+ <p>下面这些都是 Python 项目里公认常见的问题，前面大多已经在例子里实际运行过。每条按「现象、原因、解决办法」写。</p>
+
+ <div class="pit"><div class="ph"><em>1</em><b>没建虚拟环境，依赖互相覆盖</b></div><div class="pb">
+  <p><b class="l x">现象</b>原来能运行的代码突然导入失败，报错内容和刚改的代码无关，比如第二节里的 <code>TypeError: ForwardRef._evaluate() missing ...</code>。</p>
+  <p><b class="l y">原因</b>多个项目共用同一个 Python 环境，后安装的库版本覆盖了之前的版本，而依赖它的库并不知道。</p>
+  <p><b class="l z">解决办法</b>每个项目建自己的虚拟环境，确认 <code>sys.prefix</code> 指向项目的 <code>.venv</code>；用 <code>requirements.lock.txt</code> 或锁文件记录版本，出问题时先核对实际安装的版本。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>2</em><b>CSV 读出来的数字是字符串</b></div><div class="pb">
+  <p><b class="l x">现象</b>做除法时报 <code>TypeError: unsupported operand type(s) for /: 'str' and 'str'</code>；如果是 <code>+</code>，字符串会拼接，<code>"36" + "40"</code> 得到 <code>"3640"</code>，不一定报错。</p>
+  <p><b class="l y">原因</b>CSV 是纯文本，<code>csv</code> 模块把每个单元格都读成字符串，不会自动转成数字。</p>
+  <p><b class="l z">解决办法</b>读入时用 <code>int()</code> 或 <code>float()</code> 转换数字列，并打印 <code>type()</code> 确认；转换失败会抛出 <code>ValueError</code>，说明数据里有非数字内容。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>3</em><b>以为写了类型标注就会被检查</b></div><div class="pb">
+  <p><b class="l x">现象</b>标注写的是 <code>int</code>，实际传入字符串，程序照常运行；或者到了很后面才因为类型不对出错。</p>
+  <p><b class="l y">原因</b>类型标注本身不会在运行时强制检查，Python 不会按标注转换或拒绝参数。</p>
+  <p><b class="l z">解决办法</b>需要检查时运行 mypy 或 pyright；对来自文件、用户输入等外部来源的数据，在读入时显式转换并校验。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>4</em><b>可变默认参数在多次调用之间共享</b></div><div class="pb">
+  <p><b class="l x">现象</b>函数第二次调用时，结果里出现了上一次调用留下的元素。</p>
+  <p><b class="l y">原因</b>默认值在定义函数时只创建一次，之后省略该参数的调用共用同一个列表或字典。</p>
+  <p><b class="l z">解决办法</b>默认值写成 <code>None</code>，在函数体内判断 <code>is None</code> 后再新建列表；或者像 <code>find_behind</code> 那样直接在函数体内创建。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>5</em><b>函数里用 print 代替 return</b></div><div class="pb">
+  <p><b class="l x">现象</b>屏幕上看到了正确结果，但接收函数结果的变量是 <code>None</code>，后续计算报 <code>TypeError: ... 'NoneType' ...</code>。</p>
+  <p><b class="l y">原因</b><code>print</code> 只负责显示，函数没有 <code>return</code> 时返回 <code>None</code>。</p>
+  <p><b class="l z">解决办法</b>计算函数用 <code>return</code> 交出结果；另外留意 <code>sort()</code>、<code>append()</code> 这类方法会原地修改列表并返回 <code>None</code>，不要写成 <code>sites = sites.sort(...)</code>。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>6</em><b>模块找不到，或数据文件找不到</b></div><div class="pb">
+  <p><b class="l x">现象</b><code>ModuleNotFoundError: No module named 'clinsight'</code>，或者 <code>FileNotFoundError: ... 'data/centers.csv'</code>。</p>
+  <p><b class="l y">原因</b>导入时的搜索路径和脚本位置、当前目录有关；相对路径相对于运行命令时所在的目录。自己的文件与标准库模块同名时，也会导入到错误的模块。</p>
+  <p><b class="l z">解决办法</b>固定在项目根目录运行入口脚本；分清是「模块没找到」还是「文件没找到」；不要用 <code>csv.py</code> 这类标准库名字命名自己的文件。</p></div></div>
+
+ <div class="sec" data-anchor="1" id="sec-11"><div class="n">十一</div><h2>小结</h2></div>
+ <div class="sum">
+  <p>我们从一个问题出发：「本月入组进度落后的中心有哪些？」在调用模型之前，要先用 Python 把数据存起来、算出来。围绕一份虚构的 5 个中心数据，我们写出了一个完整的小程序。</p>
+  <p><strong>环境与依赖：</strong>每个项目用独立的虚拟环境，避免库版本互相覆盖；记录依赖的确切版本，别人才能重建同样的环境。</p>
+  <p><strong>数据结构：</strong>一个中心用字典表示，一组中心用列表装起来；列表用下标取，字典用键取。CSV 读出来的每个单元格都是字符串，数字列要先转换。</p>
+  <p><strong>函数与类型标注：</strong>计算函数用 <code>return</code> 交出结果，<code>print</code> 只负责显示。类型标注说明意图，但运行时不强制检查，要靠 mypy、pyright 这类工具检查。默认参数是可变对象时要用 <code>None</code>。</p>
+  <p><strong>模块：</strong>按职责把代码拆到不同文件，入口文件负责组织流程；导入会执行模块里的代码，所以把「直接运行才做的事」放进 <code>if __name__ == "__main__":</code>。</p>
+  <p>最终程序的结论：入组率低于 80% 的中心有 3 个，按入组率从低到高是 S05（44.4%）、S02（56.0%）、S04（65.0%）。</p>
+ </div>
+
+ <div class="sec" data-anchor="1" id="sec-12"><div class="n">十二</div><h2>动手作业</h2></div>
+ <div class="task">
+  <div class="hd"><b>统计访视完成率偏低的中心</b><span>当天可完成</span></div>
+  <p>换一份虚构数据 <code>homework/visits.csv</code>，记录 5 个中心的计划访视数 <code>planned_visits</code> 和已完成访视数 <code>completed_visits</code>。请仿照本课的小程序，写一个按模块组织的程序：访视完成率 = 已完成访视数 ÷ 计划访视数，找出<strong>完成率低于 85%</strong> 的中心。</p>
+  <div class="tree">homework/
+├── visits.csv
+├── main.py
+└── visit_report/
+    ├── __init__.py
+    ├── data.py
+    └── metrics.py</div>
+  <p>起始代码已经放在课程示例代码目录 <code>lessons/lesson-03/code/homework/</code> 里，函数体目前只有 <code>raise NotImplementedError</code>，直接运行会停在这里，需要你补全：</p>
+  <div class="cb"><div class="cap"><span>起始代码</span><b>homework/visit_report/metrics.py</b></div><pre><span class="s">"""访视完成率的计算与筛选。"""</span>
+
+
+<span class="k">def</span> <span class="fn">completion_rate</span>(completed: int, planned: int) -> float:
+    <span class="c"># TODO: 返回完成率；planned 为 0 时抛出 ValueError</span>
+    <span class="k">raise</span> NotImplementedError
+
+
+<span class="k">def</span> <span class="fn">find_low</span>(sites: list[dict], threshold: float = 0.85) -> list[dict]:
+    <span class="c"># TODO: 返回完成率低于 threshold 的中心，按完成率从低到高排序；planned 为 0 的中心跳过</span>
+    <span class="k">raise</span> NotImplementedError</pre></div>
+  <div class="cb"><div class="cap"><span>起始代码</span><b>homework/main.py</b></div><pre><span class="s">"""作业入口：打印各中心访视完成率，以及完成率偏低的中心。"""</span>
+<span class="k">from</span> visit_report.data <span class="k">import</span> load_visits
+<span class="k">from</span> visit_report.metrics <span class="k">import</span> completion_rate, find_low
+
+
+<span class="k">def</span> <span class="fn">main</span>() -> None:
+    sites = load_visits("visits.csv")
+    <span class="c"># TODO: 打印每个中心的完成率，再打印完成率低于 85% 的中心</span>
+
+
+<span class="k">if</span> __name__ == "__main__":
+    main()</pre></div>
+  <ol class="steps">
+   <li>在 <code>visit_report/data.py</code> 中补全 <code>load_visits(path: str) -&gt; list[dict]</code>，注意把两个数字列转成整数。</li>
+   <li>补全 <code>metrics.py</code> 中的两个函数，保留已有的类型标注。</li>
+   <li>补全 <code>main.py</code>，打印每个中心的完成率（百分数，保留 1 位小数），再打印完成率低于 85% 的中心。</li>
+   <li>在 <code>homework/</code> 目录下运行：<code>../.venv/bin/python main.py</code>，然后运行 <code>../.venv/bin/mypy main.py visit_report</code>。</li>
+  </ol>
+  <div class="hint"><b>提示</b><p>想一想：正好等于 85% 的中心算不算「低于 85%」？读取 CSV 后，如果不转换类型，完成率会算得出来吗？</p></div>
+  <div class="crit"><b>验收标准：</b>
+   <ul>
+    <li>程序在 <code>homework/</code> 目录下能运行结束，没有报错，也没有停在 <code>NotImplementedError</code>。</li>
+    <li>打印出 5 个中心各自的完成率，格式为百分数并保留 1 位小数；你能手算核对每一个数字。</li>
+    <li>偏低中心的列表只包含完成率低于 85% 的中心，并按完成率从低到高排列。</li>
+    <li>读取、计算、入口分别放在三个文件中，计算函数用 <code>return</code> 返回结果。</li>
+    <li>mypy 检查结果为 <code>Success: no issues found</code>。</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="think" data-anchor="1" id="sec-think">
+  <span class="lab">思考题 · 留给你自己想</span>
+  <p>以后 ClinSight 数据分析助手会把「找出落后中心」包装成模型可以调用的工具。如果传给工具的数据里，目标入组数是字符串 "0"，或者某个中心缺少 enrolled 字段，你希望这个工具怎样表现？哪些检查应该放在读取数据的地方，哪些应该放在计算的函数里？</p>
+  <small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
+ </div>
+
+ <div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 4 课 · 大模型基础</b></div><p class="d">token、上下文窗口、采样参数、幻觉</p></div><div class="r">下一个工作日</div></div>
+</div>
+<div class="foot"><span>Agent 开发课 · Python 起步</span><span>第 3 课 · 共 40 课</span></div>
+</article>
