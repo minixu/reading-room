@@ -1,0 +1,82 @@
+<article class="np np-daily" lang="zh-CN">
+ <section class="np-page" aria-label="第 1 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2026年12月24日　星期四</span>
+      <span class="np-meta-mid">日报</span>
+      <span class="np-meta-right">覆盖 12 月 23 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">头条</h2></div>
+  <div class="np-leads">
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">1</span><span class="np-lead-text">奥尔特曼提议美国设立联邦 AI 监管机构：为最强模型设能力上限，最终限制 AI 相对人类的智能程度</span></h3>
+    <div class="np-lead-body">
+     <p>美国太平洋时间 12 月 23 日下午（北京时间 12 月 24 日清晨），OpenAI 首席执行官萨姆·奥尔特曼在 X 上发文，称“这是人工智能的紧迫时刻”，“模型在一些重要方面已经比人更聪明，这是一次需要联邦政府关注的质变”。他提议美国设立一个新的联邦机构，承担双重使命：保护民众免受 AI 可能造成的严重危害，并确保各地民众都能充分获得这项技术及其红利。</p>
+     <p>奥尔特曼列出五项原则：一、机构只监管少数开发最先进 AI 系统的公司，而且只针对有合理可能造成灾难性危害的系统；二、为最强大的 AI 系统设定通用的能力上限，要越过上限必须满足安全论证要求，机构还可以检查受监管公司内部的研发；三、长远来看，机构必须限制 AI 相对于人类的智能程度，以确保人类掌控未来，这一上限可以随着人类能力的提升而上调；四、全国统一的框架优于各州各自为政，在联邦框架出台前，OpenAI 会继续与加州等州合作；五、该机构最终应牵头制定国际标准。他表示，越过上限所需的安全论证可以包括模型智能的总体衡量、特定能力的测量、对模型对齐程度的信心以及数据中心的安全性，但没有给出任何具体阈值或测试方法。</p>
+     <p>奥尔特曼还称，OpenAI 已主动“大幅放缓”自身能力提升的速度，把重心放在安全和保障上。设立联邦机构的想法并非首次出现：12 月 15 日，奥尔特曼和 OpenAI 总裁格雷格·布罗克曼已在华盛顿向国会议员和特朗普政府介绍过这一提议。新建联邦机构需要国会立法，而特朗普多次拒绝关于新 AI 监管的呼吁；12 月 22 日，白宫 AI 工作组发布备忘录，认为现有法律已足以应对 AI 带来的危害。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>这是 OpenAI 首次公开写出它希望由谁来设定前沿模型的能力上限、以及越过上限要拿出什么证据。提案把“限制 AI 相对人类的智能程度”交给政府机构，比此前实验室之间的自律标准走得更远。不过它目前只是一家公司的主张，既没有具体指标，也没有国会或白宫的回应，批评者还认为只监管少数头部公司可能固化现有格局。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">2</span><span class="np-lead-text">智谱开放 GLM-5.4 权重：754B 参数的首个 Loop Transformer 旗舰模型，大型模型服务商须先通过安全审查</span></h3>
+    <div class="np-lead-body">
+     <p>12 月 23 日，智谱（Z.ai）在 Hugging Face 和魔搭社区 ModelScope 开放旗舰模型 GLM-5.4 的权重。GLM-5.4 于 11 月 23 日发布，12 月 2 日上线 API，此前只能通过官方服务使用。Hugging Face 页面显示模型总参数约 754B；默认的 MXFP8 版本共 282 个权重分片，约 780 GB，官方同时提供了 BF16 版本。</p>
+     <p>GLM-5.4 是智谱首个采用 Loop Transformer 架构的旗舰模型：中间 28 层共享权重、循环执行两遍，实际存储 78 层，却完成相当于 106 层的计算，官方称其智能水平可比 2 万亿至 3 万亿参数的模型。它支持 100 万 token 上下文，原生支持视觉输入，智谱称其在视频创作、游戏开发、3D 建模、机械设计等“泛 Coding”场景表现突出。官方列出的部署方式包括 SGLang、vLLM、TokenSpeed 和 Transformers，vLLM、SGLang 等推理框架在开放当天即宣布支持。</p>
+     <p>权重采用自定义的 GLM-5.4 License，而不是 MIT 或 Apache 2.0。许可证允许免费使用、修改和商用，但规定：如果被许可方或其关联方经营“模型即服务”业务，即以 API 等方式让第三方获得推理或微调能力，并且自身及关联方在任意连续 12 个月的累计收入超过 10 亿美元，就必须先通过 Z.AI 的安全审查，才能将模型用于任何商业用途。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>国内头部实验室把旗舰模型的权重开放出来，企业和研究者可以在自己的集群上部署、微调。不过模型体积接近 800 GB，本地部署需要相当规模的显卡集群；许可证也对大型云服务商设置了审查门槛，因此它是“开放权重”，但并不等同于完全不受限制的开源。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">3</span><span class="np-lead-text">芯片出口管制法案后续：特朗普称法案“很可能引发大规模贸易战”，路透称中国考虑扩大稀土出口管制</span></h3>
+    <div class="np-lead-body">
+     <p>美国东部时间 12 月 23 日（周三）清晨，特朗普在发给《华尔街日报》的短信中说，国会一致通过的芯片出口管制法案“很可能引发大规模贸易战，甚至更糟”。他仍未说明会签署还是否决，只表示自己正在“非常仔细地研究这项法案”；彭博认为，这些表态显示他倾向于否决。特朗普还写道，美国只需不让英伟达的 Blackwell 芯片和“未来的顶级芯片”卖给中国，“其他都可以卖给他们。要强硬，但要尊重中国”。国会记录显示法案于 12 月 21 日送交总统，按程序他须在 1 月 1 日前决定是否否决。若遭否决，民主党将于 1 月 3 日掌控的国会可能再次通过该法案，并以三分之二多数推翻否决。</p>
+     <p>同一天，路透社援引两名知情人士报道，中国正在考虑更广泛的稀土出口管制，包括全面禁止出口，以回应这项法案。其中一人称，北京还在考虑把管制范围扩大到含有中国稀土的外国制造芯片制造设备，这可能让中国获得影响全球芯片制造商的筹码。路透未能确认北京是否已决定实施其中任何措施。报道指出，在中美贸易休战下，北京暂停的最广泛稀土管制将于 1 月 10 日到期。上一期报道时，特朗普只说“看看再说”，中国商务部表示如美方一意孤行必将坚决反制。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>总统公开把这项法案与“大规模贸易战”联系起来，并给出了他认为可以接受的管制范围；中国方面的反制讨论也从商务部的原则表态，具体到了稀土这一筹码。法案最终会不会成为法律、会不会引出对等措施，仍要看 1 月 1 日前的决定。</p>
+    </div>
+   </article>
+  </div>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 1 版 / 共 2 版</span></footer>
+ </section>
+ <section class="np-page" aria-label="第 2 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2026年12月24日　星期四</span>
+      <span class="np-meta-mid">日报　第 2 版 / 共 2 版</span>
+      <span class="np-meta-right">覆盖 12 月 23 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">普通资讯</h2></div>
+  <div class="np-briefs np-briefs-cols">
+   <div class="np-col">
+    <article class="np-brief"><h3>面壁智能发布 MiniCPM-o 5.5 全模态智能体</h3><p>12 月 23 日，面壁智能在 TechDay 发布 MiniCPM-o 5.5，官方称其为“全球首个原生全双工全模态智能体模型”。模型为 35B-A3B 的混合专家架构，能在持续的语音和视频交互中自主调用工具，做到边听、边看、边说，边思考、边行动。目前开放线上体验和 API，模型权重标注为“即将发布”。官方公布的实时交互评测 Omni-StreamingEval 得分 75.1，豆包 Seed-Realtime-1.0 为 61.5，Gemini 4 Live 为 48.5；其中工具调用评测 OmniLiveAct 为团队自建。</p></article>
+    <article class="np-brief"><h3>Cohere 与 Aleph Alpha 完成合并</h3><p>12 月 23 日，加拿大的 Cohere 宣布，与德国主权 AI 公司 Aleph Alpha 的合并交易已获得全部所需监管批准，正式完成。合并后的公司统一以 Cohere 品牌运营，Aleph Alpha 的 Ilhan Scheer 出任首席运营官，Samuel Weinbach 出任首席研究官。Cohere 称，这将是第一家同时扎根加拿大和德国的跨大西洋主权 AI 公司，面向企业和政府提供可在本地部署、由客户掌控的 AI。</p></article>
+    <article class="np-brief"><h3>数学家批评 Claude 新模型大范围拒答科研问题</h3><p>The Verge 12 月 23 日报道，多名数学家反映，Claude Opus 5.6 和 Sonnet 5.6 新增的密码分析防护拦截了大量与密码学无关的数学问题。苏黎世联邦理工学院博士生贾斯珀·德科宁克用数学基准 MathArena 初步测试，Opus 5.6 直接拒绝回答其中一半问题；康涅狄格大学教授阿尔瓦罗·洛萨诺-罗夫莱多称其为“科研审查”。Anthropic 表示防护目前是有意从严设置的，今后会逐步减少误拦。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>OpenAI 展示 GPT-Ada 制作可编辑动画</h3><p>美国时间 12 月 23 日，OpenAI 发布《让世界动起来》，展示艺术家如何借助 Voyager 计划中的 GPT-Ada 制作完全可编辑的动画。GPT-Ada 通过编写代码、使用专业 3D 工具来创建角色、环境和镜头运动，每个元素都能单独修改；OpenAI 还用它把一部动画电影中的世界改造成了可玩的游戏。</p></article>
+    <article class="np-brief"><h3>消息称 OpenAI 明年算力费用至少 900 亿美元</h3><p>The Information 美国时间 12 月 23 日报道，根据公开合同、OpenAI 以往的财务预测和知情人士消息估算，OpenAI 2027 年可能至少要支付 900 亿美元算力费用，2028 年将升至 1200 亿至 1600 亿美元，面对营收增速放缓和庞大资金需求，可能不得不加快上市。报道称，900 亿美元相当于该公司 2027 年预计营收的近 86%。</p></article>
+    <article class="np-brief"><h3>纽约时报：SpaceX 计划 2027 年采购约 2500 亿美元英伟达芯片</h3><p>《纽约时报》美国时间 12 月 23 日报道，SpaceX 计划 2027 年采购约 2500 亿美元的英伟达 AI 芯片，约相当于英伟达预计 7000 亿美元年度销售额的三分之一。报道援引知情人士称，英伟达为 SpaceX 的部分采购提供折扣和优先供货，最近几个季度给 SpaceX 的返利超过其他所有客户返利的总和；英伟达此前否认给予特殊待遇。</p></article>
+    <article class="np-brief"><h3>西湖大学与阿里达摩院的 AI 辅助帕金森新药获 FDA 临床试验许可</h3><p>12 月 23 日，阿里达摩院宣布，西湖大学刘晓东团队基于双方共同开发的虚拟干细胞 AI 模型“启元”研制的帕金森病干细胞新药 ALC01，获得美国 FDA 的新药临床试验许可（IND）。“启元”用 1444 套完整实验流程、超过 1900 万个细胞的数据训练，用来筛选干细胞定向分化为多巴胺能神经前体细胞的制备方案。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>金融时报：麦肯锡限制顾问的 AI 支出</h3><p>《金融时报》12 月 23 日报道，麦肯锡首席财务官和全球技术负责人已联系公司内部 AI 使用量最高的前 1% 员工，讨论是否有削减空间。知情人士称，今年 1 月至 9 月，麦肯锡的 token 消耗量增长了 30 倍，相关支出增长约 6 倍。</p></article>
+    <article class="np-brief"><h3>SK 海力士拟明年向 AI 与半导体基金出资约 100 亿美元</h3><p>12 月 24 日披露，SK 海力士董事会 23 日通过方案，计划 2027 年以现金分期向新设的外部“AI 与半导体基金”出资约 13.4 万亿韩元（约 100 亿美元），以间接投资方式参与 AI 和半导体领域。</p></article>
+    <article class="np-brief"><h3>ChatGPT 和 Codex 可用文字生成音效与配乐</h3><p>OpenAI 在 ChatGPT 更新说明中列出，12 月 23 日起，用户可以用文字提示，在 Codex 和 ChatGPT 的 Work 中生成并叠加音效、环境声、器乐和语音。该功能面向全球所有付费套餐的网页版和桌面版陆续开放，暂不提供 API。</p></article>
+    <article class="np-brief"><h3>Epoch AI 估计英伟达首个放量季度售出约 20 万颗 Rubin GPU</h3><p>Epoch AI 12 月 23 日发布分析，估计英伟达在截至 10 月 25 日的财季售出约 20 万颗 Rubin GPU，按 8 位浮点算力折算，约相当于近 180 万颗 H100。Epoch 同时指出，Rubin 在部分实际测试中的表现低于纸面规格。</p></article>
+   </div>
+  </div>
+  <section class="np-glossary" aria-label="名词解释">
+   <h2 class="np-glossary-title">名词解释</h2>
+   <dl class="np-terms">
+    <div class="np-term"><dt>Loop Transformer（循环 Transformer）</dt><dd>一种让部分网络层共享同一组权重、重复执行多遍的 Transformer 结构，用更多计算换取更深的推理，而不增加参数量。本期 GLM-5.4 就让中间 28 层循环执行两遍，78 层的存储量完成了相当于 106 层的计算。</dd></div>
+    <div class="np-term"><dt>能力上限</dt><dd>为 AI 系统的能力设定的界限，超过之后必须满足额外的安全要求才能继续推进，英文是 capability limit。本期奥尔特曼提议由联邦机构为最强大的 AI 系统设定通用能力上限，越过上限须提交安全论证，长远还要限制 AI 相对人类的智能程度。</dd></div>
+    <div class="np-term"><dt>模型即服务（MaaS）</dt><dd>把模型的推理或微调能力通过 API 等方式提供给第三方使用的业务，英文是 Model as a Service。本期 GLM-5.4 许可证规定，经营这类业务且年收入超过 10 亿美元的公司，须先通过智谱的安全审查才能商用该模型。</dd></div>
+    <div class="np-term"><dt>IND（新药临床试验许可）</dt><dd>英文 Investigational New Drug 的缩写，指药监部门允许一种新药进入人体临床试验的许可，是新药从实验室走向临床的关键一步。本期西湖大学与阿里达摩院用 AI 辅助研制的帕金森干细胞新药 ALC01，获得的就是美国 FDA 的 IND。</dd></div>
+   </dl>
+  </section>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 2 版 / 共 2 版</span></footer>
+ </section>
+</article>
