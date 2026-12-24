@@ -105,8 +105,8 @@
 .course-lesson-03 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
 .course-lesson-03 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
 .course-lesson-03 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
-.course-lesson-03 .task ol.steps{padding-left:24px;margin:4px 0 12px}
-.course-lesson-03 .task ol.steps li{font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-03 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-03 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
 .course-lesson-03 .crit ul{padding-left:22px;margin-top:4px}
 .course-lesson-03 .crit li{margin-bottom:3px}
 .course-lesson-03 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
@@ -676,7 +676,7 @@ AttributeError: 'Site' object has no attribute 'enrolld'. Did you mean: 'enrolle
 
 <span class="k">if</span> __name__ == "__main__":
     main()</pre></div>
-  <ol class="steps">
+  <ol class="hw-steps">
    <li>在 <code>visit_report/data.py</code> 中补全 <code>load_visits(path: str) -&gt; list[dict]</code>，注意把两个数字列转成整数。</li>
    <li>补全 <code>metrics.py</code> 中的两个函数，保留已有的类型标注。</li>
    <li>补全 <code>main.py</code>，打印每个中心的完成率（百分数，保留 1 位小数），再打印完成率低于 85% 的中心。</li>
