@@ -1,0 +1,85 @@
+{
+  "note": "英语栏目已教过的单词，按首次出现日期记录。每天新增前先查这里，已有的单词不再重复教。",
+  "words": [
+    {
+      "word": "requirement",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "configuration",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "dashboard",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "integration",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "deploy",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "stakeholder",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "scope",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "procurement",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "constraint",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "milestone",
+      "date": "2026-12-24"
+    },
+    {
+      "word": "defect",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "regression",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "acceptance",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "specification",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "iteration",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "migration",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "deliverable",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "baseline",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "budget",
+      "date": "2026-12-25"
+    },
+    {
+      "word": "communication",
+      "date": "2026-12-25"
+    }
+  ]
+}

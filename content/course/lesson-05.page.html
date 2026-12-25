@@ -1,0 +1,640 @@
+<article class="course-doc course-lesson-05">
+<style>
+/* 第 5 课页面专用样式：全部限定在 .course-lesson-05 内，不影响第 1、2 课 */
+.course-lesson-05{--l5-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-05 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-05 .body > p strong{color:#1d2433}
+.course-lesson-05 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-05 code{font-family:var(--l5-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-05 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-05 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-05 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-05 .cb .cap b{font-family:var(--l5-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-05 .cb pre{margin:0;font-family:var(--l5-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-05 .cb.term{border-color:#1b2745}
+.course-lesson-05 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-05 .cb.term .cap b{color:#f6c970}
+.course-lesson-05 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-05 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-05 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-05 .cb.err{border-color:#e6bcb8}
+.course-lesson-05 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-05 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-05 .p{color:#f2b84b;user-select:none}
+.course-lesson-05 .c{color:#7d8aa3}
+.course-lesson-05 .k{color:#8a4fc4}
+.course-lesson-05 .s{color:#b5651d}
+.course-lesson-05 .fn{color:#2b6cb0}
+.course-lesson-05 .term .c{color:#8d9ab5}
+.course-lesson-05 .term .k{color:#c9a3f5}
+.course-lesson-05 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-05 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-05 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-05 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-05 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-05 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-05 table.dt td.num,.course-lesson-05 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-05 table.dt td.mono{font-family:var(--l5-mono);color:#1d2f5c}
+.course-lesson-05 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-05 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-05 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-05 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-05 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-05 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-05 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-05 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-05 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-05 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-05 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-05 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-05 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-05 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-05 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-05 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l5-mono)}
+.course-lesson-05 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-05 .envrow span:first-child{font-family:var(--l5-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-05 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-05 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-05 .lod{display:flex;align-items:stretch}
+.course-lesson-05 .lvar{align-self:center;font-family:var(--l5-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-05 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-05 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-05 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-05 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-05 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l5-mono);font-size:13px;padding:2px 0}
+.course-lesson-05 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l5-mono);font-size:12px;line-height:1.65}
+.course-lesson-05 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-05 .li dl div:last-child{border-bottom:0}
+.course-lesson-05 .li dl dt{color:#6b46c1}
+.course-lesson-05 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-05 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-05 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-05 .mods > svg{width:60px;height:230px}
+.course-lesson-05 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-05 .mbox b{display:block;font-family:var(--l5-mono);font-size:15px;color:var(--c)}
+.course-lesson-05 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-05 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-05 .pkg .ph{font-family:var(--l5-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-05 .pkg .mbox{margin-top:8px}
+.course-lesson-05 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-05 .tree{margin:4px 0 16px;font-family:var(--l5-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-05 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-05 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-05 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-05 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-05 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-05 .pit .pb{padding:12px 16px 2px}
+.course-lesson-05 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-05 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-05 .pit .pb p b.x{background:#b3402f}
+.course-lesson-05 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-05 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-05 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-05 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-05 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-05 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-05 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-05 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-05 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-05 .crit li{margin-bottom:3px}
+.course-lesson-05 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-05 .body{padding:0 28px}
+  .course-lesson-05 .body > p{font-size:16.5px}
+  .course-lesson-05 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-05 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-05 .lod{flex-direction:column;gap:6px}
+  .course-lesson-05 .lvar{align-self:flex-start}
+  .course-lesson-05 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-05 .envs{grid-template-columns:1fr}
+  .course-lesson-05 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-05 .mods > svg{display:none}
+  .course-lesson-05 .mods::after{content:none}
+  .course-lesson-05 table.dt th,.course-lesson-05 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-05 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-05 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-05 .tree .tc::before{content:"— "}
+  .course-lesson-05 .tw{overflow:visible}
+  .course-lesson-05 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-05 table.cmp tr{display:block}
+  .course-lesson-05 table.cmp tr:first-child{display:none}
+  .course-lesson-05 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-05 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-05 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-05 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+
+/* 第 5 课示意图 */
+.course-lesson-05 .roles{display:grid;grid-template-columns:1fr 56px 1fr;gap:8px;align-items:stretch}
+.course-lesson-05 .rolecol{border:1.5px solid #e3dccf;border-radius:16px;padding:14px 14px 12px;background:#fbfaf6}
+.course-lesson-05 .rolecol .rh{font-family:var(--serif);font-size:22px;color:#1d2f5c;margin-bottom:10px;text-align:center}
+.course-lesson-05 .rm{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #e3dccf;border-radius:12px;padding:10px 12px;margin-top:8px}
+.course-lesson-05 .rm b{flex:none;font-family:var(--l5-mono),monospace;font-size:17px;padding:2px 8px;border-radius:8px;color:#fff}
+.course-lesson-05 .rm span{font-size:18px;line-height:1.55;color:#2c3444}
+.course-lesson-05 .rm.sys b{background:#1d2f5c}
+.course-lesson-05 .rm.usr b{background:#2f6db5}
+.course-lesson-05 .rm.ast b{background:#6b46c1}
+.course-lesson-05 .rolearrow{display:flex;align-items:center;justify-content:center;font-size:36px;color:#1d2f5c}
+.course-lesson-05 .stream{display:flex;flex-direction:column;gap:8px}
+.course-lesson-05 .sp{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}
+.course-lesson-05 .sp small{font-family:var(--serif);color:#fff;background:#1d2f5c;border-radius:10px;text-align:center;padding:6px 0;font-size:16px}
+.course-lesson-05 .sp span{font-size:19px;background:#f4f8fd;border:1.5px solid #c9d7ea;border-radius:10px;padding:8px 14px;color:#1d2433}
+.course-lesson-05 .sp.end small{background:#6b46c1}
+.course-lesson-05 .sp.end span{background:#f7f4fc;border-color:#e2daf2}
+.course-lesson-05 .joinline{text-align:center;margin:12px 0 8px;color:#1d2f5c;font-size:18px;font-weight:700}
+.course-lesson-05 .joined{background:#f1f9f4;border:1.5px solid #b7dcc6;border-radius:12px;padding:12px 16px;font-size:19px;line-height:1.7;color:#1d2433}
+.course-lesson-05 .cb pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.course-lesson-05 .nw{white-space:nowrap}
+.course-lesson-05 .fnote{font-size:15px}
+.course-lesson-05 .tk span{font-size:16px;padding:6px 10px}
+.course-lesson-05 .tk small{font-size:12px}
+.course-lesson-05 .bcol .bh{font-size:15px}
+.course-lesson-05 .brow{font-size:14px}
+.course-lesson-05 .win{height:52px}
+.course-lesson-05 .win div{font-size:14px}
+.course-lesson-05 .legend{font-size:14px}
+.course-lesson-05 .grow .gs{font-size:14px}
+.course-lesson-05 .grow .gc{font-size:14px}
+.course-lesson-05 .grow .gp{font-size:14px}
+@container (max-width: 599px){
+  .course-lesson-05 .bars{grid-template-columns:1fr;gap:12px}
+  .course-lesson-05 .grow{grid-template-columns:64px 1fr;gap:8px}
+  .course-lesson-05 .grow .gp{grid-column:2}
+  .course-lesson-05 .win div{font-size:12px;padding:0 2px}
+  .course-lesson-05 .tk span{font-size:14px;padding:5px 8px;min-width:36px}
+}
+
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>第一次调用模型 API</h1>
+</div>
+<div class="body">
+ <div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol>
+  <li><em>1</em><span>说清一次模型 API 调用里，程序发出什么、收回什么，并能指出请求体和响应体里的主要字段</span></li>
+  <li><em>2</em><span>分清 system、developer、user、assistant 这些消息角色各自放什么，并说明多轮对话为什么要把上一轮的 assistant 回答再发回去</span></li>
+  <li><em>3</em><span>会从非流式响应里取出正文、结束原因和用量，也会把流式返回的片段按顺序拼回完整正文</span></li>
+  <li><em>4</em><span>能读懂 prompt_tokens、completion_tokens 和 total_tokens，并知道本课教学接口的计数规则和真实接口可能不同</span></li>
+ </ol></div>
+
+ <div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
+ <p>上一课我们弄清了大模型怎样处理文字：文字先被切成 token，一次请求能放进去的 token 有上限，回答是一个 token 一个 token 生成的。那些观察都还没有真正把请求发出去。这一课要做的，就是把上一课拼好的内容交给一个接口，再把接口返回的结果读回来。</p>
+ <p>ClinSight 数据分析助手面对的，仍然是同一个问题：</p>
+ <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？请给出依据。」</span></div>
+ <p>如果只在聊天窗口里打这句话，窗口会替我们把请求发出去，再把回答显示出来。自己写程序时，这些步骤要由代码完成：准备一份请求，通过网络发给接口，等接口返回，再从返回的数据里取出回答。中间任何一步看错字段，程序都可能把空内容、半截内容或者错误信息当成答案。</p>
+ <p>这一课沿着这一个问题往下走。先看程序实际发出的请求长什么样，再看每条消息上的角色表示什么；然后读一次完整返回的响应，接着看回答被拆成许多小片段陆续到达时，程序怎样把它们拼回去；最后看响应里的用量统计。数据仍是上一课那份虚构的中心入组数据，口径也不变：<strong>入组率 = 实际入组数 ÷ 目标入组数</strong>，<strong>入组率低于 80% 的中心算作「落后」</strong>。</p>
+ <table class="dt">
+  <caption>虚构数据 · data/centers.csv</caption>
+  <tr><th>中心</th><th>名称</th><th class="num">目标入组</th><th class="num">实际入组</th><th class="num">入组率</th></tr>
+  <tr><td class="mono">S01</td><td>虚构中心甲</td><td class="num">40</td><td class="num">36</td><td class="num">90.0%</td></tr>
+  <tr class="low"><td class="mono">S02</td><td>虚构中心乙</td><td class="num">50</td><td class="num">28</td><td class="num low">56.0%</td></tr>
+  <tr><td class="mono">S03</td><td>虚构中心丙</td><td class="num">30</td><td class="num">30</td><td class="num">100.0%</td></tr>
+  <tr class="low"><td class="mono">S04</td><td>虚构中心丁</td><td class="num">60</td><td class="num">39</td><td class="num low">65.0%</td></tr>
+  <tr class="low"><td class="mono">S05</td><td>虚构中心戊</td><td class="num">45</td><td class="num">20</td><td class="num low">44.4%</td></tr>
+ </table>
+ <p>按这个口径，落后的中心是 S05（44.4%）、S02（56.0%）和 S04（65.0%），一共 3 个。后面看到返回的文字时，可以拿这个结果对照。不过要先说明一件事：本机没有配置真实的模型服务密钥，所以这一课不调用外部模型。我们在本机启动一个<strong>教学接口</strong>，地址是 <code>http://127.0.0.1:8765/v1/chat/completions</code>。它接收和返回的字段，按 OpenAI Chat Completions 接口的常见结构来安排，但它<strong>不是大模型</strong>，也不会根据数据推理。它返回的回答是预先写好的教学文本，只用来练习请求、响应、流式拼接和用量字段。真实服务的字段细节、计数方式和错误信息，要以所用服务的文档为准。</p>
+ <div class="call why"><div class="t">为什么先用教学接口</div>
+  <p>第一次调用时，最容易混在一起的是两件事：一是请求和响应的格式，二是模型回答得对不对。教学接口把格式固定下来，每次返回同样的结构，便于逐步核对字段。它不能用来判断某个真实模型的回答质量。以后换成真实接口时，发送和读取的步骤仍然是这一套，只是地址、密钥和具体字段要以那个服务为准。</p></div>
+
+ <div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>请求是怎样发出去的</h2></div>
+ <p>调用模型 API，本质上是程序向一个网址发送一次 HTTP 请求。以 OpenAI 的 Chat Completions 为例，常见写法是向 <code>https://api.openai.com/v1/chat/completions</code> 发送 POST 请求。请求头里通常有两项：<code>Content-Type: application/json</code>，表示正文是 JSON；<code>Authorization: Bearer</code> 后面跟上密钥，表示这次调用是谁发出的。请求体是一段 JSON，里面至少要有 <code>model</code> 和 <code>messages</code>。</p>
+ <p>本课的教学接口沿用这个路径和这两类请求头，只是地址换成本机，密钥使用公开的教学字符串 <code>teaching-local</code>。它不是任何真实服务的密钥。真实密钥不要写进课程代码，也不要发给别人。</p>
+ <p>先启动教学接口。在 <code>code/</code> 目录执行下面的命令后，这个终端会停在那里等待请求。后面的示例要另开一个终端，同样进入 <code>code/</code> 目录再运行。示例客户端只用 Python 标准库；教学接口统计用量时用到 tiktoken 0.14.0。</p>
+ <div class="cb term"><div class="cap"><span>终端 · 启动教学接口</span><b>code/</b></div><pre><span class="p">$</span> python3 -m venv .venv
+<span class="p">$</span> .venv/bin/python -m pip install -r requirements.txt
+<span class="p">$</span> .venv/bin/python server/teaching_api.py</pre></div>
+ <p>启动成功后，终端会打印：教学接口已启动，并注明这不是大模型。接下来先不发送，只把即将发出的请求打印出来，看看程序准备了什么。</p>
+ <div class="cb"><div class="cap"><span>示例代码</span><b>steps/01_build_request.py</b></div><pre><span class="s">&quot;&quot;</span><span class="s">&quot;打印即将发出的请求体，不联网。在 code/ 目录运行。&quot;</span><span class="s">&quot;&quot;</span>
+<span class="k">import</span> json
+<span class="k">from</span> common <span class="k">import</span> first_messages
+
+payload = {
+    <span class="s">&quot;model&quot;</span>: <span class="s">&quot;teaching-fixture&quot;</span>,
+    <span class="s">&quot;messages&quot;</span>: <span class="fn">first_messages</span>(),
+    <span class="s">&quot;temperature&quot;</span>: 0.2,
+}
+
+<span class="fn">print</span>(json.<span class="fn">dumps</span>(payload, ensure_ascii=<span class="k">False</span>, indent=2))
+<span class="fn">print</span>()
+<span class="fn">print</span>(<span class="s">&quot;消息条数：&quot;</span>, <span class="fn">len</span>(payload[<span class="s">&quot;messages&quot;</span>]))
+<span class="k">for</span> i, msg <span class="k">in</span> <span class="fn">enumerate</span>(payload[<span class="s">&quot;messages&quot;</span>]):
+    <span class="fn">print</span>(f<span class="s">&quot;第 {i} 条 role={msg[&#x27;role&#x27;]}，字符数={len(msg[&#x27;content&#x27;])}&quot;</span>)</pre></div>
+ <p><code>first_messages()</code> 放在 <code>steps/common.py</code> 里。它读入虚构数据，组成两条消息：第一条是系统说明，第二条把口径、数据文件内容和用户问题放在一起。运行 <code>.venv/bin/python steps/01_build_request.py</code>，得到下面这份请求体。</p>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>steps/01_build_request.py</b></div><pre>{
+  "model": "teaching-fixture",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是 ClinSight 数据分析助手。只能根据下面给出的数据回答；数据里没有的，就说数据中没有。"
+    },
+    {
+      "role": "user",
+      "content": "口径：入组率 = 实际入组数 ÷ 目标入组数；入组率低于 80% 的中心算作落后。<span class="nw">\n</span>site_id,site_name,target,enrolled<span class="nw">\n</span>S01,虚构中心甲,40,36<span class="nw">\n</span>S02,虚构中心乙,50,28<span class="nw">\n</span>S03,虚构中心丙,30,30<span class="nw">\n</span>S04,虚构中心丁,60,39<span class="nw">\n</span>S05,虚构中心戊,45,20<span class="nw">\n</span><span class="nw">\n</span>本月入组进度落后的中心有哪些？请给出依据。"
+    }
+  ],
+  "temperature": 0.2
+}
+
+消息条数： 2
+第 0 条 role=system，字符数=49
+第 1 条 role=user，字符数=178</pre></div>
+ <p>先看最外层。<code>model</code> 告诉接口这次要用哪一个模型。本课请求里的 <code>model</code> 写成 <code>teaching-fixture</code>，表示这是教学用的固定文本，不是某个真实模型。<code>messages</code> 是一个列表，按对话发生的顺序排列。<code>temperature</code> 是上一课讲过的采样参数，这里写成 0.2，表示希望输出更稳定；教学接口并不做采样，这个字段只是让请求看起来和真实调用接近。</p>
+ <p>再看第二条消息的 <code>content</code>。里面的 <code><span class="nw">\n</span></code> 是换行符在 JSON 里的写法，不是数据里真的有反斜杠和字母 n。把它展开后，依次是口径、表头、五个中心、一个空行，最后才是用户问题。程序没有把「落后」预先算好再塞进去，它只是把规则、数据和问题一起放进请求。真实模型会根据这些内容生成回答；教学接口不会这样做，它只按预先写好的文本返回。</p>
+ <p>如果漏掉 <code>model</code> 或 <code>messages</code>，接口会拒绝这次请求。本课的教学接口在缺少 <code>messages</code> 时返回 HTTP 400。如果没有带上正确的教学密钥，它返回 HTTP 401。这两种失败都还没有进入「生成回答」，所以这时不应该去响应里找 assistant 的正文。</p>
+ <div class="cb term"><div class="cap"><span>运行结果 · 两类失败</span><b>steps/05_errors.py</b></div><pre>未带密钥： 401 {"error": {"message": "缺少或错误的教学密钥", "type": "invalid_request_error"}}
+缺少 messages： 400 {"error": {"message": "缺少 model 或 messages", "type": "invalid_request_error"}}</pre></div>
+ <p>真实服务的错误正文不一定和这里逐字相同，但先看 HTTP 状态码、再决定怎样解析正文，这个顺序是一样的。状态码不是 200 时，正文通常是错误说明，而不是一次成功的回答。</p>
+
+ <div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>消息角色：每一条消息是谁写的</h2></div>
+ <p><code>messages</code> 里的每一条都有 <code>role</code> 和 <code>content</code>。<code>content</code> 是文字内容，<code>role</code> 说明这条文字是谁写的、应该怎样被对待。角色不是装饰。同样一句「只根据给出的数据回答」，放在系统说明里，和放在用户问题里，含义并不一样：前者是开发者给模型的长期要求，后者是用户这一次说的话。</p>
+ <p>在 Chat Completions 里，常见角色有下面这些。这里说的是这个接口的常见用法，其他厂商的接口可能使用相近但不完全相同的名字。</p>
+ <div class="tw"><table class="cmp">
+  <tr><th>角色</th><th>通常由谁写入</th><th>在这次问题里放什么</th></tr>
+  <tr><td>system</td><td data-label="通常由谁写入">开发者</td><td data-label="在这次问题里放什么">助手的身份和回答规则，例如只能根据给出的数据回答</td></tr>
+  <tr><td>developer</td><td data-label="通常由谁写入">开发者</td><td data-label="在这次问题里放什么">同样用来写开发者指令。OpenAI 文档写明：在当前的推理模型上，developer 消息替代 system 消息</td></tr>
+  <tr><td>user</td><td data-label="通常由谁写入">用户，或程序代用户放入的内容</td><td data-label="在这次问题里放什么">这一次的问题，以及随问题附上的口径和数据</td></tr>
+  <tr><td>assistant</td><td data-label="通常由谁写入">模型之前的回答，由程序在下一轮放回请求</td><td data-label="在这次问题里放什么">上一轮已经返回的回答。第一轮请求里通常还没有它</td></tr>
+  <tr><td>tool</td><td data-label="通常由谁写入">程序执行工具之后</td><td data-label="在这次问题里放什么">工具返回的结果。这是第 10 课以后工具调用的内容，本课的请求里没有它</td></tr>
+ </table></div>
+ <p>本课第一轮用的是 <code>system</code>，因为教学接口接受这个角色，而且它和许多兼容接口的写法一致。如果以后调用的是要求使用 <code>developer</code> 的模型，就把开发者指令改成 <code>developer</code>。不要把「所有模型都只认 system」或「system 已经不能用」写成绝对结论：OpenAI 文档的说法是，当前推理模型上 developer 替代 system，并且建议在这些模型上使用 developer；system 仍然是这个接口列出的角色之一。</p>
+ <p>第一轮只有两条消息，顺序是 system 在前、user 在后。这样安排，是为了让规则出现在问题之前。顺序本身不是语法强制，但把规则放在后面、或者把规则和问题混成一句却不标明口径，都会让后面排查回答时更难判断模型依据的是哪一段。</p>
+ <p>接着看多轮。用户看完第一轮回答后，又问：「刚才这些落后的中心里，入组率最低的是哪一个？」上一课说过，一次请求结束后，模型本身不保留这次的内容。所以第二轮不能只发送这句新问题。程序要把第一轮的 system、第一轮的 user、第一轮返回的 assistant 回答，以及这句新的 user 问题，一起放进新的 <code>messages</code>。</p>
+ <div class="fig"><div class="ft">示意图 · 同一个问题从第一轮走到第二轮时，messages 里多了哪两条</div>
+  <div class="roles">
+   <div class="rolecol">
+    <div class="rh">第一轮请求</div>
+    <div class="rm sys"><b>system</b><span>身份和回答规则</span></div>
+    <div class="rm usr"><b>user</b><span>口径、五个中心的数据、落后的中心有哪些</span></div>
+   </div>
+   <div class="rolearrow">→</div>
+   <div class="rolecol">
+    <div class="rh">第二轮请求</div>
+    <div class="rm sys"><b>system</b><span>身份和回答规则</span></div>
+    <div class="rm usr"><b>user</b><span>口径、数据和第一轮的问题</span></div>
+    <div class="rm ast"><b>assistant</b><span>第一轮返回的回答，由程序放回去</span></div>
+    <div class="rm usr"><b>user</b><span>刚才这些落后的中心里，入组率最低的是哪一个？</span></div>
+   </div>
+  </div>
+  <div class="fnote">第二轮里的 assistant 不是模型自己留下来的记忆，而是程序把上一轮响应中的回答重新放进请求。</div>
+ </div>
+ <div class="cb term"><div class="cap"><span>运行结果</span><b>steps/04_history_usage.py</b></div><pre>第一轮 HTTP 状态： 200
+第一轮用量： {"prompt_tokens": 148, "completion_tokens": 68, "total_tokens": 216}
+第二轮消息条数： 4
+  第 0 条 role=system
+  第 1 条 role=user
+  第 2 条 role=assistant
+  第 3 条 role=user
+第二轮 HTTP 状态： 200
+第二轮回答： 入组率最低的是 S05（44.4%）。
+第二轮用量： {"prompt_tokens": 232, "completion_tokens": 13, "total_tokens": 245}
+限制输出后的正文： 入组率低于 80% 的中心有 
+限制输出后的结束原因： length
+限制输出后的用量： {"prompt_tokens": 148, "completion_tokens": 12, "total_tokens": 160}</pre></div>
+ <p>第二轮的消息从 2 条变成 4 条，多出来的正是上一轮的 assistant 回答和这一轮的新问题。教学接口看到最后一条 user 消息里有「最低」，就返回预先写好的「入组率最低的是 S05（44.4%）。」这仍然不是推理。它只说明：程序确实把追问放进了请求，并且可以从响应里读到对应的教学文本。如果第二轮漏掉 assistant 那一条，真实模型就看不到自己上一轮说过什么，「刚才这些落后的中心」就失去了上文。教学接口主要看最后一条用户消息，漏掉历史时不一定表现出同样的错误，所以这里不能用教学接口的返回来证明真实模型会怎样回答。</p>
+ <p>如果把上一轮回答放进请求，却标成 <code>user</code>，角色就错了。接口未必报错，但模型会把这段话当成用户说的，而不是自己刚才的回答。多轮对话里，角色标错和历史漏发，是两类不同的问题。</p>
+
+ <div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>响应结构：回答在哪里，结束原因说明什么</h2></div>
+ <p>请求发出去以后，非流式调用会一次返回一整份 JSON。程序要做的不是把整份 JSON 打印出来就结束，而是沿着固定的路径把需要的字段取出来。</p>
+ <div class="cb"><div class="cap"><span>示例代码</span><b>steps/02_call.py</b></div><pre><span class="s">&quot;&quot;</span><span class="s">&quot;发送一次非流式请求，并读取响应里的角色、正文、结束原因和用量。&quot;</span><span class="s">&quot;&quot;</span>
+<span class="k">import</span> json
+<span class="k">from</span> common <span class="k">import</span> first_messages, post
+
+payload = {
+    <span class="s">&quot;model&quot;</span>: <span class="s">&quot;teaching-fixture&quot;</span>,
+    <span class="s">&quot;messages&quot;</span>: <span class="fn">first_messages</span>(),
+    <span class="s">&quot;temperature&quot;</span>: 0.2,
+}
+status, content_type, text = <span class="fn">post</span>(payload)
+<span class="fn">print</span>(<span class="s">&quot;HTTP 状态：&quot;</span>, status)
+<span class="fn">print</span>(<span class="s">&quot;Content-Type：&quot;</span>, content_type)
+data = json.<span class="fn">loads</span>(text)
+<span class="fn">print</span>(json.<span class="fn">dumps</span>(data, ensure_ascii=<span class="k">False</span>, indent=2))
+<span class="fn">print</span>()
+choice = data[<span class="s">&quot;choices&quot;</span>][0]
+<span class="fn">print</span>(<span class="s">&quot;回答角色：&quot;</span>, choice[<span class="s">&quot;message&quot;</span>][<span class="s">&quot;role&quot;</span>])
+<span class="fn">print</span>(<span class="s">&quot;回答正文：&quot;</span>, choice[<span class="s">&quot;message&quot;</span>][<span class="s">&quot;content&quot;</span>])
+<span class="fn">print</span>(<span class="s">&quot;结束原因：&quot;</span>, choice[<span class="s">&quot;finish_reason&quot;</span>])
+usage = data[<span class="s">&quot;usage&quot;</span>]
+<span class="fn">print</span>(
+    <span class="s">&quot;用量：prompt_tokens={prompt_tokens}，&quot;</span>
+    <span class="s">&quot;completion_tokens={completion_tokens}，&quot;</span>
+    <span class="s">&quot;total_tokens={total_tokens}&quot;</span>.<span class="fn">format</span>(**usage)
+)</pre></div>
+ <p><code>post</code> 在 <code>steps/common.py</code> 中：它把请求体编码成 JSON，加上请求头，用标准库发出 POST。如果 HTTP 状态表示失败，它不会让程序直接中断，而是把状态码和错误正文一起返回，这样调用方可以先判断状态码。</p>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>steps/02_call.py</b></div><pre>HTTP 状态： 200
+Content-Type： application/json; charset=utf-8
+{
+  "id": "chatcmpl-teaching-001",
+  "object": "chat.completion",
+  "created": 1766620800,
+  "model": "teaching-fixture",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "入组率低于 80% 的中心有 3 个：S05（44.4%）、S02（56.0%）、S04（65.0%）。依据：入组率 = 实际入组数 ÷ 目标入组数，低于 80% 算落后。"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 148,
+    "completion_tokens": 68,
+    "total_tokens": 216
+  }
+}
+
+回答角色： assistant
+回答正文： 入组率低于 80% 的中心有 3 个：S05（44.4%）、S02（56.0%）、S04（65.0%）。依据：入组率 = 实际入组数 ÷ 目标入组数，低于 80% 算落后。
+结束原因： stop
+用量：prompt_tokens=148，completion_tokens=68，total_tokens=216</pre></div>
+ <p>HTTP 状态是 200，<code>Content-Type</code> 是 JSON，说明这次拿到的是一份完整响应。响应最外层的 <code>object</code> 是 <code>chat.completion</code>，表示这是一份聊天补全结果。<code>id</code> 用来区分这一次完成，<code>created</code> 是时间戳，<code>model</code> 是实际处理这次请求的模型名。教学接口把这些字段固定下来，所以重复运行会看到同一个 <code>id</code> 和同一个 <code>created</code>。真实服务每次的 <code>id</code> 通常不同。</p>
+ <p>回答不在最外层，而在 <code>choices</code> 里。<code>choices</code> 是列表，因为请求可以要求返回多个候选；没有特别要求时，通常只有一项，下标是 0。这一项里的 <code>message</code> 才是模型这一轮的消息：<code>role</code> 是 <code>assistant</code>，<code>content</code> 是回答正文。程序打印的路径是 <code>data["choices"][0]["message"]["content"]</code>。如果误写成 <code>data["content"]</code>，会找不到字段；如果只取到 <code>choices[0]</code>，拿到的是一整项，里面还有结束原因，还不是正文本身。</p>
+ <p>这段正文和前面手算的结果一致：落后的是 S05、S02、S04，一共 3 个，并给出了依据。一致只说明这份预先写好的教学文本符合口径，不说明有一个模型读懂了数据。真实调用时，即使状态码是 200，正文仍然可能算错、漏掉中心，或者写出数据里没有的内容。上一课讲过的幻觉，要在拿到正文之后再核对，不能因为请求成功就认为回答正确。</p>
+ <p><code>finish_reason</code> 说明这一轮为什么停下来。<code>stop</code> 表示正常结束，例如模型到达自然停止点，或者遇到了请求里指定的停止序列。<code>length</code> 表示达到了输出长度上限，回答可能被截断。<code>tool_calls</code> 表示模型这一轮要调用工具，正文不一定是最终答案。还有 <code>content_filter</code> 等情况。本课先看前两种。</p>
+ <p>上面的运行结果里，结束原因是 <code>stop</code>，正文是完整的。同一个问题如果加上 <code>max_completion_tokens: 12</code>，教学接口会按自己的 token 计数把回答截到 12 个 token，并把结束原因改成 <code>length</code>。上一节已经看到这次的结果：正文变成「入组率低于 80% 的中心有 」，后面的中心名单没有了，<code>completion_tokens</code> 是 12。如果程序不看结束原因，就会把这半句话当成完整答案，后面的判断也会跟着错。</p>
+ <div class="call mech"><div class="t">max_tokens 和 max_completion_tokens</div>
+  <p>OpenAI 当前的 Chat Completions 文档把 <code>max_tokens</code> 标为已弃用，并说明部分推理模型会拒绝它；要限制生成长度，应改用 <code>max_completion_tokens</code>。这个上限包括可见输出和推理 token。其他兼容接口有的仍使用 <code>max_tokens</code>。本课教学接口读取的是 <code>max_completion_tokens</code>。</p></div>
+
+ <div class="sec" data-anchor="1" id="sec-5"><div class="n">五</div><h2>流式输出：一段一段到达，再拼回完整回答</h2></div>
+ <p>非流式调用要等整段回答生成完，才一次返回。回答较长时，等待期间界面上什么都没有。流式输出换了一种返回方式：请求里加上 <code>"stream": true</code> 后，接口用服务器发送事件（Server-Sent Events，SSE）陆续返回许多小片段。程序可以一边接收一边显示，最后再得到完整正文。</p>
+ <p>流式响应的 <code>Content-Type</code> 不再是普通 JSON，而是 <code>text/event-stream</code>。每一段事件通常以 <code>data:</code> 开头，后面跟一个 JSON 对象，或者跟结束标记 <code>[DONE]</code>。这些对象的 <code>object</code> 是 <code>chat.completion.chunk</code>。片段里没有完整的 <code>message</code>，新增的文字在 <code>delta</code> 里。第一个片段常常只声明角色是 assistant，<code>content</code> 为空字符串。中间片段带来一小段正文。接近结束时，有一个片段的 <code>delta</code> 为空，并带上 <code>finish_reason</code>。</p>
+ <div class="cb"><div class="cap"><span>示例代码</span><b>steps/03_stream.py</b></div><pre><span class="s">&quot;&quot;</span><span class="s">&quot;发送一次流式请求，逐段打印 delta，再把正文拼起来。&quot;</span><span class="s">&quot;&quot;</span>
+<span class="k">import</span> json
+<span class="k">import</span> urllib.request
+<span class="k">from</span> common <span class="k">import</span> TEACHING_KEY, URL, first_messages
+
+payload = {
+    <span class="s">&quot;model&quot;</span>: <span class="s">&quot;teaching-fixture&quot;</span>,
+    <span class="s">&quot;messages&quot;</span>: <span class="fn">first_messages</span>(),
+    <span class="s">&quot;temperature&quot;</span>: 0.2,
+    <span class="s">&quot;stream&quot;</span>: <span class="k">True</span>,
+    <span class="s">&quot;stream_options&quot;</span>: {<span class="s">&quot;include_usage&quot;</span>: <span class="k">True</span>},
+}
+raw = json.<span class="fn">dumps</span>(payload, ensure_ascii=<span class="k">False</span>).<span class="fn">encode</span>(<span class="s">&quot;utf-8&quot;</span>)
+req = urllib.request.<span class="fn">Request</span>(
+    URL,
+    data=raw,
+    headers={
+        <span class="s">&quot;Content-Type&quot;</span>: <span class="s">&quot;application/json&quot;</span>,
+        <span class="s">&quot;Authorization&quot;</span>: f<span class="s">&quot;Bearer {TEACHING_KEY}&quot;</span>,
+    },
+    method=<span class="s">&quot;POST&quot;</span>,
+)
+
+pieces: list[str] = []
+usage = <span class="k">None</span>
+finish = <span class="k">None</span>
+<span class="k">with</span> urllib.request.<span class="fn">urlopen</span>(req, timeout=10) <span class="k">as</span> resp:
+    <span class="fn">print</span>(<span class="s">&quot;HTTP 状态：&quot;</span>, resp.status)
+    <span class="fn">print</span>(<span class="s">&quot;Content-Type：&quot;</span>, resp.headers.<span class="fn">get</span>(<span class="s">&quot;Content-Type&quot;</span>))
+    <span class="k">for</span> raw_line <span class="k">in</span> resp:
+        line = raw_line.<span class="fn">decode</span>(<span class="s">&quot;utf-8&quot;</span>).<span class="fn">strip</span>()
+        <span class="k">if</span> <span class="k">not</span> line:
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="k">not</span> line.<span class="fn">startswith</span>(<span class="s">&quot;data:&quot;</span>):
+            <span class="k">continue</span>
+        data = line[<span class="fn">len</span>(<span class="s">&quot;data:&quot;</span>):].<span class="fn">strip</span>()
+        <span class="k">if</span> data == <span class="s">&quot;[DONE]&quot;</span>:
+            <span class="fn">print</span>(<span class="s">&quot;收到结束标记：[DONE]&quot;</span>)
+            <span class="k">break</span>
+        chunk = json.<span class="fn">loads</span>(data)
+        choices = chunk.<span class="fn">get</span>(<span class="s">&quot;choices&quot;</span>) <span class="k">or</span> []
+        <span class="k">if</span> <span class="k">not</span> choices:
+            usage = chunk.<span class="fn">get</span>(<span class="s">&quot;usage&quot;</span>)
+            <span class="fn">print</span>(<span class="s">&quot;用量片段：&quot;</span>, json.<span class="fn">dumps</span>(usage, ensure_ascii=<span class="k">False</span>))
+            <span class="k">continue</span>
+        choice = choices[0]
+        delta = choice.<span class="fn">get</span>(<span class="s">&quot;delta&quot;</span>) <span class="k">or</span> {}
+        <span class="k">if</span> choice.<span class="fn">get</span>(<span class="s">&quot;finish_reason&quot;</span>):
+            finish = choice[<span class="s">&quot;finish_reason&quot;</span>]
+        <span class="k">if</span> <span class="s">&quot;role&quot;</span> <span class="k">in</span> delta:
+            <span class="fn">print</span>(<span class="s">&quot;开始片段 role=&quot;</span>, delta[<span class="s">&quot;role&quot;</span>], <span class="s">&quot;content=&quot;</span>, <span class="fn">repr</span>(delta.<span class="fn">get</span>(<span class="s">&quot;content&quot;</span>, <span class="s">&quot;&quot;</span>)))
+        <span class="k">if</span> delta.<span class="fn">get</span>(<span class="s">&quot;content&quot;</span>):
+            pieces.<span class="fn">append</span>(delta[<span class="s">&quot;content&quot;</span>])
+            <span class="fn">print</span>(<span class="s">&quot;正文片段：&quot;</span>, delta[<span class="s">&quot;content&quot;</span>])
+
+<span class="fn">print</span>()
+<span class="fn">print</span>(<span class="s">&quot;拼接后的正文：&quot;</span>, <span class="s">&quot;&quot;</span>.<span class="fn">join</span>(pieces))
+<span class="fn">print</span>(<span class="s">&quot;结束原因：&quot;</span>, finish)
+<span class="fn">print</span>(<span class="s">&quot;流式用量：&quot;</span>, json.<span class="fn">dumps</span>(usage, ensure_ascii=<span class="k">False</span>))</pre></div>
+ <p>这段程序按行读取响应。空行跳过，不是以 <code>data:</code> 开头的行也跳过。遇到 <code>[DONE]</code> 就停止。其余行去掉前缀后解析成 JSON。如果 <code>choices</code> 是空列表，就去看这一段里的 <code>usage</code>；否则取出 <code>delta</code> 中的 <code>content</code>，按到达顺序放进列表。最后用空字符串把这些片段连接起来。</p>
+ <div class="cb term"><div class="cap"><span>运行结果</span><b>steps/03_stream.py</b></div><pre>HTTP 状态： 200
+Content-Type： text/event-stream; charset=utf-8
+开始片段 role= assistant content= ''
+正文片段： 入组率低于 80% 的中心有 3 个：
+正文片段： S05（44.4%）、
+正文片段： S02（56.0%）、
+正文片段： S04（65.0%）。
+正文片段： 依据：
+正文片段： 入组率 = 实际入组数 ÷ 目标入组数，
+正文片段： 低于 80% 算落后。
+用量片段： {"prompt_tokens": 148, "completion_tokens": 68, "total_tokens": 216}
+收到结束标记：[DONE]
+
+拼接后的正文： 入组率低于 80% 的中心有 3 个：S05（44.4%）、S02（56.0%）、S04（65.0%）。依据：入组率 = 实际入组数 ÷ 目标入组数，低于 80% 算落后。
+结束原因： stop
+流式用量： {"prompt_tokens": 148, "completion_tokens": 68, "total_tokens": 216}</pre></div>
+ <div class="fig"><div class="ft">示意图 · 流式片段按顺序拼接后，与非流式响应中的正文相同</div>
+  <div class="stream">
+   <div class="sp"><small>开始</small><span>role = assistant，content 为空</span></div>
+   <div class="sp"><small>片段 1</small><span>入组率低于 80% 的中心有 3 个：</span></div>
+   <div class="sp"><small>片段 2</small><span>S05（44.4%）、</span></div>
+   <div class="sp"><small>片段 3</small><span>S02（56.0%）、</span></div>
+   <div class="sp"><small>片段 4</small><span>S04（65.0%）。</span></div>
+   <div class="sp"><small>片段 5</small><span>依据：</span></div>
+   <div class="sp"><small>片段 6</small><span>入组率 = 实际入组数 ÷ 目标入组数，</span></div>
+   <div class="sp"><small>片段 7</small><span>低于 80% 算落后。</span></div>
+   <div class="sp end"><small>结束</small><span>finish_reason = stop，然后是用量片段和 [DONE]</span></div>
+  </div>
+  <div class="joinline">↓ 按顺序拼接 delta.content</div>
+  <div class="joined">入组率低于 80% 的中心有 3 个：S05（44.4%）、S02（56.0%）、S04（65.0%）。依据：入组率 = 实际入组数 ÷ 目标入组数，低于 80% 算落后。</div>
+ </div>
+ <p>把 7 个正文片段按顺序接起来，得到的文字和非流式响应里的 <code>message.content</code> 完全相同。开始片段的空字符串不要当成一段回答，结束片段的空 <code>delta</code> 也不要覆盖已经拼好的文字。如果只显示最后一个正文片段，屏幕上只会留下「低于 80% 算落后。」，前面的中心名单都丢了。</p>
+ <p>教学接口是按标点切开这些片段的，所以每一段看起来都像一句完整的短语。真实服务的片段边界由服务决定，可能切在一个词、一个数字甚至一个标点中间。一个片段也不等于一个 token。程序不应该假设每个片段都能单独阅读，只应该按顺序拼接。</p>
+ <p>还有一个容易忽略的细节：网络一次读到的字节，不一定刚好是一行，也不一定刚好是一个事件。本课按行读取，是因为 Python 在按行迭代响应时会把行收完整。如果自己按固定字节数读取，就要先把不完整的行留到下一次再拼。另外，OpenAI 的流式响应里还可能出现以冒号开头的注释行，用来保持连接；本课的教学接口没有发送这种行，但解析时跳过非 <code>data:</code> 行，可以避免把它当成 JSON。</p>
+ <p>默认情况下，流式片段里不一定带有整次请求的用量。OpenAI 文档说明：只有在 <code>stream</code> 为 true 时才设置 <code>stream_options</code>；其中 <code>include_usage</code> 为 true 时，会在 <code>data: [DONE]</code> 之前额外返回一个片段，这个片段的 <code>choices</code> 是空数组，<code>usage</code> 是整次请求的用量。其他片段上的 <code>usage</code> 为 null。如果流在中途断开，这个用量片段可能收不到。本课的运行结果里，用量片段出现在结束原因之后、<code>[DONE]</code> 之前，和这个顺序一致。</p>
+
+ <div class="sec" data-anchor="1" id="sec-6"><div class="n">六</div><h2>用量统计：输入、输出和合计</h2></div>
+ <p>非流式响应的 <code>usage</code> 里有三个基本数字。<code>prompt_tokens</code> 是输入用量，<code>completion_tokens</code> 是输出用量，<code>total_tokens</code> 是两者之和。真实接口还可能附带缓存 token、推理 token 等明细，本课先把这三个基本数字读清楚。</p>
+ <p>这一次第一轮的结果是：输入 148，输出 68，合计 216。148 + 68 = 216，合计对得上。输入 148 也和上一课的统计一致。上一课分别数过：系统说明 26、口径说明 35、中心数据 71、用户问题 16，加起来是 148。上一课同时注明，那里只统计文本本身，不含接口为消息格式额外计入的 token。</p>
+ <p>教学接口的计数规则是：用 tiktoken 的 <code>o200k_base</code> 分别计算每条消息 <code>content</code> 的 token 数，再相加，作为 <code>prompt_tokens</code>；用同一套编码计算返回正文的 token 数，作为 <code>completion_tokens</code>。它没有额外计入消息角色和分隔格式。真实服务的 <code>prompt_tokens</code> 往往会把消息格式也算进去，而且所用分词器可能不同。所以这里的 148 能和上一课对上，但不能据此认为某个真实接口对同样内容也一定返回 148。</p>
+ <p>第二轮的输入是 232。它可以这样核对：第一轮输入 148，加上第一轮回答 68，再加上追问「刚才这些落后的中心里，入组率最低的是哪一个？」的 16，得到 232。第二轮输出 13，合计 245。对话继续下去时，历史会被再次计入输入，所以轮次越多，每次请求的 <code>prompt_tokens</code> 通常越大。这就是上一课说的：多轮看起来记得，是因为程序把历史又发了一次；发出去的历史也会计入用量。</p>
+ <p>用量统计有两个直接用途。一是核对这次请求大概处理了多少内容，发现输入异常变长时，回头检查是不是把不需要的历史或数据重复放进去了。二是了解消耗。费用如果按 token 计算，就要以所用服务返回的用量和它的计价规则为准，不能用字符数代替，也不能把教学接口的数字当成账单。</p>
+ <div class="call why"><div class="t">为什么成功返回之后还要看用量和结束原因</div>
+  <p>HTTP 200 只说明接口接受了请求并返回了结果。它不说明回答完整，也不说明回答正确。结束原因是 <code>length</code> 时，正文可能只有前半段。用量可以帮助发现输入是否异常。正文里的数字还要和数据、口径核对。这三件事分别回答「请求有没有成功」「回答有没有写完」「回答有没有依据」，不能互相替代。</p></div>
+
+ <div class="sec" data-anchor="1" id="sec-7"><div class="n">七</div><h2>方案取舍</h2></div>
+ <h3>非流式，还是流式</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>非流式</td><td data-label="适合的场景">程序要等完整结果再继续处理，例如后面要解析字段、写入记录、做核对</td><td data-label="代价和限制">回答较长时，拿到结果之前没有中间内容；一次得到完整 JSON，读取路径比较直接</td></tr>
+  <tr><td>流式</td><td data-label="适合的场景">需要尽快把已经生成的文字显示出来，减少等待时的空白</td><td data-label="代价和限制">要处理事件格式、片段拼接和中途断开；用量不一定出现在每个片段里，断开时可能拿不到最后的用量</td></tr>
+ </table></div>
+ <p>两种做法拿到的完整正文应当一致，本课的例子里也确实一致。选择取决于程序下一步要不要完整结果，以及使用者是否需要边生成边看到文字。流式不会让回答本身更正确，非流式也不会让回答更正确。</p>
+ <h3>直接发送 HTTP，还是使用官方 SDK</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>用标准库直接发送 HTTP</td><td data-label="适合的场景">第一次学习请求和响应，想亲眼看到请求头、JSON 和流式事件</td><td data-label="代价和限制">错误处理、重试、流式解析都要自己写；不同服务的细节差异也要自己处理</td></tr>
+  <tr><td>使用服务商提供的 SDK</td><td data-label="适合的场景">正式接入某个服务，希望少写底层请求代码</td><td data-label="代价和限制">要安装对应的库，并跟上它的版本变化；SDK 会隐藏一部分原始报文，排查时仍需要知道底层字段</td></tr>
+ </table></div>
+ <p>本课用标准库，是为了把字段暴露出来。这不是说正式项目必须手写 HTTP，也不是说用了 SDK 就可以不理解 <code>messages</code>、<code>choices</code> 和 <code>usage</code>。SDK 最终仍然是在发送这类请求、读取这类响应。</p>
+ <h3>开发者指令用 system，还是用 developer</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>system</td><td data-label="适合的场景">所用接口和模型接受 system，或兼容接口的示例使用 system</td><td data-label="代价和限制">OpenAI 文档写明，当前推理模型上 developer 消息替代 system 消息</td></tr>
+  <tr><td>developer</td><td data-label="适合的场景">所用模型的文档要求或建议使用 developer 来写开发者指令</td><td data-label="代价和限制">换到只按 system 编写的兼容接口时，需要核对该接口是否接受 developer</td></tr>
+ </table></div>
+ <p>两者都是开发者提供的指令，不是用户这一次的提问。选哪一个，以所用模型的文档为准，不要在程序里写死成永远只能用其中一个。</p>
+
+ <div class="sec" data-anchor="1" id="sec-8"><div class="n">八</div><h2>常见工程坑</h2></div>
+ <p>下面这些问题是调用模型接口时公认常见的情况，也和本课的示例直接相关。每条按现象、原因和解决办法来写。本课还在第一阶段，这些内容不记入贯穿项目的实现记录。</p>
+ <div class="pit"><div class="ph"><em>1</em><b>把密钥写进代码，或者在失败时仍去读取回答</b></div><div class="pb">
+  <p><b class="l x">现象</b>代码或日志里出现真实密钥；或者请求已经返回 401、400，程序却继续按成功响应去取 <code>choices</code>，随后报错或得到空结果。</p>
+  <p><b class="l y">原因</b>密钥写在源文件里，容易被复制和提交。失败响应的正文是错误说明，结构与成功响应不同，里面通常没有可用的 <code>choices[0].message.content</code>。</p>
+  <p><b class="l z">解决办法</b>真实密钥放在环境变量等不随代码传播的地方。先判断 HTTP 状态码，不是成功状态时记录错误信息并停止按成功路径解析。本课的 <code>teaching-local</code> 只是教学字符串。</p></div></div>
+ <div class="pit"><div class="ph"><em>2</em><b>从错误的字段取正文</b></div><div class="pb">
+  <p><b class="l x">现象</b>响应明明成功，程序却取不到回答，或者把整个 JSON 当成了回答。</p>
+  <p><b class="l y">原因</b>非流式正文在 <code>choices[0].message.content</code>，流式新增文字在 <code>choices[0].delta.content</code>。两种响应的路径不同。流式的用量片段里 <code>choices</code> 还是空数组。</p>
+  <p><b class="l z">解决办法</b>先确认这次是非流式还是流式，再按对应路径读取。读取前检查列表是否为空，不要假设每一段都有正文。</p></div></div>
+ <div class="pit"><div class="ph"><em>3</em><b>把某一个流式片段当成完整回答</b></div><div class="pb">
+  <p><b class="l x">现象</b>界面或日志里只出现回答的最后一小段，或者片段顺序乱了，文字接不上。</p>
+  <p><b class="l y">原因</b>流式返回的是增量。一个片段不是完整回答，也不一定是一个完整的词。开始片段还可能只有角色，没有正文。</p>
+  <p><b class="l z">解决办法</b>按到达顺序追加 <code>delta.content</code>，忽略空内容，直到结束标记。需要完整结果时，使用拼接后的全文。</p></div></div>
+ <div class="pit"><div class="ph"><em>4</em><b>只看请求成功，不看回答是否被截断</b></div><div class="pb">
+  <p><b class="l x">现象</b>状态码是 200，回答却停在半句话，后面的中心名单不见了。</p>
+  <p><b class="l y">原因</b>输出达到长度上限时，接口仍可能返回成功状态，但 <code>finish_reason</code> 是 <code>length</code>。本课把上限设为 12 时，正文只剩「入组率低于 80% 的中心有 」。</p>
+  <p><b class="l z">解决办法</b>读取正文的同时检查 <code>finish_reason</code>。如果是 <code>length</code>，不要把这段文字当作完整结论；根据需要提高输出上限，或者缩短要求模型写出的内容。</p></div></div>
+ <div class="pit"><div class="ph"><em>5</em><b>第二轮没有把上一轮的 assistant 回答发回去</b></div><div class="pb">
+  <p><b class="l x">现象</b>追问「刚才这些落后的中心里」时，回答对不上上一轮，或者重新开始回答。</p>
+  <p><b class="l y">原因</b>模型不会自动保留上一轮请求的内容。上一轮的回答要由程序作为 <code>role</code> 为 <code>assistant</code> 的消息，放进下一轮的 <code>messages</code>。</p>
+  <p><b class="l z">解决办法</b>保存需要继续使用的历史，并按原来的角色和顺序放回下一次请求。历史变长后，还要留意输入用量随之增加。</p></div></div>
+
+ <div class="sec" data-anchor="1" id="sec-9"><div class="n">九</div><h2>小结</h2></div>
+ <div class="sum">
+  <p>一次模型 API 调用，是程序向接口发送 HTTP 请求。请求体里至少有 <code>model</code> 和 <code>messages</code>，请求头里通常有 JSON 类型和密钥。本课用本地教学接口观察这些结构。教学接口不是大模型，返回的是预先写好的教学文本。</p>
+  <p><code>messages</code> 中的 <code>role</code> 说明每条内容是谁写的。system 和 developer 用于开发者指令，user 用于用户这一侧的内容，assistant 用于模型已经给出的回答。多轮对话要把上一轮的 assistant 回答由程序再发回去。</p>
+  <p>非流式响应的正文在 <code>choices[0].message.content</code>。流式响应按事件陆续返回，新增文字在 <code>delta.content</code>，要按顺序拼接。结束原因 <code>stop</code> 表示正常结束，<code>length</code> 表示可能被截断。</p>
+  <p><code>usage</code> 中的 <code>prompt_tokens</code>、<code>completion_tokens</code> 和 <code>total_tokens</code> 分别是输入、输出和合计。本课第一轮是 148、68、216。教学接口只统计消息文本，真实接口的计数可能包含消息格式，也可能使用不同的分词器。</p>
+ </div>
+
+ <div class="sec" data-anchor="1" id="sec-10"><div class="n">十</div><h2>动手作业</h2></div>
+ <div class="task">
+  <div class="hd"><b>读取一次响应，并拼接流式片段</b><span>当天可完成</span></div>
+  <p>起始代码在课程示例代码目录 <code>lessons/lesson-05/code/homework/read_response.py</code>。流式原文已经保存在 <code>lessons/lesson-05/code/outputs/stream.txt</code>，内容来自本课教学接口的一次流式返回。先在 <code>code/</code> 目录准备环境：</p>
+  <div class="tree">code/
+├── data/centers.csv
+├── requirements.txt
+├── server/teaching_api.py
+├── steps/
+│   ├── common.py
+│   ├── 01_build_request.py
+│   ├── 02_call.py
+│   ├── 03_stream.py
+│   ├── 04_history_usage.py
+│   └── 05_errors.py
+├── outputs/stream.txt
+└── homework/read_response.py</div>
+  <div class="cb term"><div class="cap"><span>终端 · 准备环境并启动教学接口</span><b>code/</b></div><pre><span class="p">$</span> python3 -m venv .venv
+<span class="p">$</span> .venv/bin/python -m pip install -r requirements.txt
+<span class="p">$</span> .venv/bin/python server/teaching_api.py</pre></div>
+  <p>教学接口需要保持运行。另开一个终端，进入同一个 <code>code/</code> 目录，再运行作业。</p>
+  <div class="cb"><div class="cap"><span>起始代码</span><b>homework/read_response.py</b></div><pre><span class="s">&quot;&quot;</span><span class="s">&quot;作业：读取本地教学接口的响应，取出正文和用量，并拼接流式片段。
+
+先在另一个终端启动：.venv/bin/python server/teaching_api.py
+再在 code/ 目录运行：.venv/bin/python homework/read_response.py
+只用 Python 标准库。
+&quot;</span><span class="s">&quot;&quot;</span>
+<span class="k">from</span> __future__ <span class="k">import</span> annotations
+
+<span class="k">import</span> json
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+sys.path.<span class="fn">insert</span>(0, <span class="fn">str</span>(<span class="fn">Path</span>(__file__).<span class="fn">resolve</span>().parents[1] / <span class="s">&quot;steps&quot;</span>))
+<span class="k">from</span> common <span class="k">import</span> first_messages, post  <span class="c"># noqa: E402</span>
+
+
+<span class="k">def</span> <span class="fn">read_non_stream</span>(data: dict) -&gt; <span class="k">None</span>:
+    <span class="c"># TODO: 从 data 中取出 choices[0]</span>
+    <span class="c"># TODO: 打印回答角色、回答正文、结束原因</span>
+    <span class="c"># TODO: 打印 prompt_tokens、completion_tokens、total_tokens</span>
+    <span class="c"># TODO: 检查 total_tokens 是否等于前两项之和，并打印检查结果</span>
+    <span class="k">pass</span>
+
+
+<span class="k">def</span> <span class="fn">collect_stream_text</span>(lines: list[str]) -&gt; tuple[str, str | <span class="k">None</span>, dict | <span class="k">None</span>]:
+    <span class="c"># TODO: 逐行处理。空行跳过；不是以 data: 开头的行跳过</span>
+    <span class="c"># TODO: data: 后面如果是 [DONE]，结束</span>
+    <span class="c"># TODO: 否则解析 JSON。choices 为空时，记下 usage</span>
+    <span class="c"># TODO: 否则取出 delta 里的 content，按顺序收集；若有 finish_reason 也记下</span>
+    <span class="c"># TODO: 返回（拼接后的正文, 结束原因, 用量）</span>
+    <span class="k">return</span> <span class="s">&quot;&quot;</span>, <span class="k">None</span>, <span class="k">None</span>
+
+
+<span class="k">def</span> <span class="fn">main</span>() -&gt; <span class="k">None</span>:
+    payload = {
+        <span class="s">&quot;model&quot;</span>: <span class="s">&quot;teaching-fixture&quot;</span>,
+        <span class="s">&quot;messages&quot;</span>: <span class="fn">first_messages</span>(),
+        <span class="s">&quot;temperature&quot;</span>: 0.2,
+    }
+    status, _, text = <span class="fn">post</span>(payload)
+    <span class="fn">print</span>(<span class="s">&quot;非流式 HTTP 状态：&quot;</span>, status)
+    <span class="fn">read_non_stream</span>(json.<span class="fn">loads</span>(text))
+
+    <span class="c"># 下面这份流式文本由教学接口返回，已经保存在 outputs/stream.txt</span>
+    <span class="c"># 这份文件已经随课程提供，不必另外生成</span>
+    stream_path = <span class="fn">Path</span>(__file__).<span class="fn">resolve</span>().parents[1] / <span class="s">&quot;outputs&quot;</span> / <span class="s">&quot;stream.txt&quot;</span>
+    lines = stream_path.<span class="fn">read_text</span>(encoding=<span class="s">&quot;utf-8&quot;</span>).<span class="fn">splitlines</span>()
+    content, finish, usage = <span class="fn">collect_stream_text</span>(lines)
+    <span class="fn">print</span>(<span class="s">&quot;流式拼接正文：&quot;</span>, content)
+    <span class="fn">print</span>(<span class="s">&quot;流式结束原因：&quot;</span>, finish)
+    <span class="fn">print</span>(<span class="s">&quot;流式用量：&quot;</span>, usage)
+
+    <span class="c"># TODO: 再发一次不带 Authorization 的请求，打印 HTTP 状态码和错误信息</span>
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    <span class="fn">main</span>()</pre></div>
+  <ol class="hw-steps">
+   <li>补全 <code>read_non_stream</code>：取出第一条候选，打印回答角色、回答正文、结束原因，以及三项用量，并检查合计是否等于输入加输出。</li>
+   <li>补全 <code>collect_stream_text</code>：按行读取 <code>outputs/stream.txt</code>，跳过空行和非 <code>data:</code> 行，遇到 <code>[DONE]</code> 停止，收集正文片段、结束原因和用量，并返回拼接后的正文。</li>
+   <li>在 <code>main</code> 末尾补上一次不带教学密钥的请求，打印 HTTP 状态码和错误信息。</li>
+   <li>运行 <code>.venv/bin/python homework/read_response.py</code>。比较流式拼接出来的正文和非流式响应里的正文，用一两句话写下它们是否相同，以及你是根据哪几个字段判断的。</li>
+  </ol>
+  <div class="hint"><b>提示</b><p>非流式的正文在 <code>message</code> 里，流式的新增文字在 <code>delta</code> 里。用量片段的 <code>choices</code> 是空数组。不带密钥时，<code>post</code> 的参数可以参考 <code>steps/05_errors.py</code>。</p></div>
+  <div class="crit"><b>验收标准：</b>
+   <ul>
+    <li>教学接口启动后，作业脚本能运行结束，没有报错。</li>
+    <li>非流式部分打印出回答角色、回答正文、结束原因和三项用量，并打印出合计是否等于输入加输出的检查结果。</li>
+    <li>流式部分打印出拼接后的正文、结束原因和用量；拼接时没有把开始片段的空内容或结束标记当成正文。</li>
+    <li>打印出未带密钥时的 HTTP 状态码和错误信息。</li>
+    <li>有一两句自己的比较记录，说明流式拼接结果和非流式正文是否相同，以及判断依据。</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="think" data-anchor="1" id="sec-think">
+  <span class="lab">思考题 · 留给你自己想</span>
+  <p>如果一次流式调用已经收到了几个正文片段，随后连接中断，没有收到结束原因，也没有收到 [DONE]，程序可以把已经拼起来的文字当作完整回答吗？这时还缺哪些信息，才能判断这段文字能不能用？</p>
+  <small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
+ </div>
+
+ <div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 6 课 · 提示词设计</b></div><p class="d">指令、约束、示例、输出要求。这一课进入第二阶段「提示词与结构化输出」。</p></div><div class="r">下一个工作日</div></div>
+</div>
+</article>

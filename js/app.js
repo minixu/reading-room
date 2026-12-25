@@ -1,3 +1,13 @@
+async function loadText(path) {
+  const bundled = window.READING_ROOM_FILES;
+  if (bundled && Object.prototype.hasOwnProperty.call(bundled, path)) {
+    return bundled[path];
+  }
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path);
+  return res.text();
+}
+
 const state = {
   manifest: null,
   glossary: [],
@@ -52,6 +62,8 @@ function parseRouteParts(parts) {
   if (parts[0] === "course" && parts[1]) return { name: "lesson", id: parts[1] };
   if (parts[0] === "course") return { name: "course" };
   if (parts[0] === "glossary") return { name: "glossary" };
+  if (parts[0] === "english" && parts[1]) return { name: "englishDay", id: parts[1] };
+  if (parts[0] === "english") return { name: "english" };
   return { name: "missing" };
 }
 
@@ -63,7 +75,9 @@ function setActiveNav(route) {
         ? "course"
         : route.name === "glossary"
           ? "glossary"
-          : "home";
+          : route.name === "english" || route.name === "englishDay"
+            ? "english"
+            : "home";
   document.querySelectorAll("[data-nav]").forEach((el) => {
     el.classList.toggle("is-active", el.dataset.nav === key);
   });
@@ -245,6 +259,7 @@ function renderHome() {
       <a href="#/course">全部课程</a>
     </div>
     ${renderCourseRows(courseArchive())}
+    ${englishHomeSection()}
   `;
 }
 
@@ -407,10 +422,7 @@ async function renderBriefing(id) {
   document.title = `${formatDate(item.date)} ${item.title} · 阅览室`;
   let paper = "";
   if (item.html) {
-    paper = await fetch(item.html).then((res) => {
-      if (!res.ok) throw new Error("briefing page");
-      return res.text();
-    });
+    paper = await loadText(item.html);
     if (parseRoute().name !== "briefing" || parseRoute().id !== id) return;
   } else {
     paper = renderSheets(item.pages, `${formatDate(item.date)} ${item.title}`, { zoom: false });
@@ -445,10 +457,7 @@ async function renderLesson(id) {
     next = [...lessons].sort((a, b) => a.number - b.number)[0] || null;
   }
   const title = item.kind === "outline" ? item.title : `第 ${item.number} 课 · ${item.title}`;
-  const pageHtml = await fetch(item.page).then((res) => {
-    if (!res.ok) throw new Error("course page");
-    return res.text();
-  });
+  const pageHtml = await loadText(item.page);
   if (parseRoute().name !== "lesson" || parseRoute().id !== id) return;
   document.title = `${title} · 阅览室`;
   main.innerHTML = `
@@ -764,7 +773,288 @@ lightboxStage.addEventListener(
   { passive: true }
 );
 
+/* ---------- 英语栏目 ---------- */
+
+function englishDays() {
+  const days = state.manifest.english?.days || [];
+  return [...days].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function weekdayOf(iso) {
+  const names = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  const [y, m, d] = iso.split("-").map(Number);
+  return names[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+}
+
+const SPEAKER_ICON = `<svg class="say-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.2L11.5 18V6L7.2 9.5H4z" fill="currentColor"/><path class="say-wave say-wave-1" d="M14.6 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="say-wave say-wave-2" d="M17.2 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+function sayButton(src, text, label, extra = "") {
+  if (!src && !text) return "";
+  return `<button type="button" class="say-btn ${extra}" data-say="${escapeHtml(src || "")}" data-text="${escapeHtml(text || "")}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">${SPEAKER_ICON}</button>`;
+}
+
+function englishHomeSection() {
+  const days = englishDays();
+  if (!days.length) return "";
+  return `<div class="section-head">
+      <h2>每日英语</h2>
+      <a href="#/english">全部日期</a>
+    </div>
+    ${renderEnglishRows(days.slice(0, 3))}`;
+}
+
+function renderEnglishRows(days) {
+  if (!days.length) return `<div class="empty"><p>英语栏目还没有内容。</p></div>`;
+  return `<div class="issue-list english-list">${days
+    .map(
+      (item) => `<a class="issue-row english-row" href="#/english/${escapeHtml(item.id)}">
+        <span class="english-tile" aria-hidden="true"><small>DAY</small><b>${escapeHtml(String(item.day ?? ""))}</b><small>英语</small></span>
+        <div>
+          <h3>${escapeHtml(formatDate(item.date))} · 第 ${escapeHtml(String(item.day ?? ""))} 天</h3>
+          <p class="english-row-words">${(item.words || []).map((w) => escapeHtml(w)).join(" · ")}</p>
+        </div>
+        <div class="row-side"><span class="badge">${(item.words || []).length} 词</span></div>
+      </a>`
+    )
+    .join("")}</div>`;
+}
+
+function renderEnglishArchive() {
+  document.title = "每日英语 · 阅览室";
+  const days = englishDays();
+  const total = days.reduce((n, d) => n + (d.words || []).length, 0);
+  main.innerHTML = `
+    <header class="page-head">
+      <p class="page-kicker">英语</p>
+      <h1 class="page-title">每日英语</h1>
+      <p class="page-lead">每天 10 个单词，挑的是工作和软考高项里最常用的词，每个词配高频搭配和例句。点小喇叭可以听读音。已学 ${days.length} 天，共 ${total} 个词，按日期从新到旧排列。</p>
+    </header>
+    ${renderEnglishRows(days)}
+  `;
+}
+
+function renderEnglishWord(w, i) {
+  const n = String(i + 1).padStart(2, "0");
+  return `<article class="vocab-card" id="word-${i + 1}" data-anchor>
+    <div class="vocab-head">
+      <span class="vocab-no" aria-hidden="true">${n}</span>
+      <div class="vocab-title">
+        <div class="vocab-word-line">
+          <h2 class="vocab-word" lang="en">${escapeHtml(w.word)}</h2>
+          ${sayButton(w.audio, w.word, `播放 ${w.word} 的读音`, "say-lg")}
+        </div>
+        <p class="vocab-phon">
+          ${w.ipa ? `<span class="vocab-ipa" lang="en">${escapeHtml(w.ipa)}</span>` : ""}
+          ${w.pos ? `<span class="vocab-pos">${escapeHtml(w.pos)}</span>` : ""}
+          ${w.topic ? `<span class="vocab-topic">${escapeHtml(w.topic)}</span>` : ""}
+        </p>
+      </div>
+    </div>
+    <p class="vocab-zh">${escapeHtml(w.zh)}</p>
+    ${w.note ? `<p class="vocab-note">${escapeHtml(w.note)}</p>` : ""}
+    <div class="colloc">
+      <p class="colloc-title">常用搭配</p>
+      <ul class="colloc-list">
+        ${(w.collocations || [])
+          .map(
+            (c) => `<li class="colloc-item">
+              <div class="colloc-line">
+                ${sayButton(c.audio, c.en, `播放搭配 ${c.en} 的读音`)}
+                <span class="colloc-en" lang="en">${escapeHtml(c.en)}</span>
+                <span class="colloc-zh">${escapeHtml(c.zh)}</span>
+              </div>
+              ${
+                c.ex
+                  ? `<div class="colloc-ex">
+                      ${sayButton(c.exAudio, c.ex, `播放例句：${c.ex}`, "say-sm")}
+                      <p><span class="ex-en" lang="en">${escapeHtml(c.ex)}</span><span class="ex-zh">${escapeHtml(c.exZh || "")}</span></p>
+                    </div>`
+                  : ""
+              }
+            </li>`
+          )
+          .join("")}
+      </ul>
+    </div>
+  </article>`;
+}
+
+async function renderEnglishDay(id) {
+  const days = englishDays();
+  const meta = days.find((d) => d.id === id);
+  if (!meta) return renderMissing();
+  const data = JSON.parse(await loadText(meta.file));
+  const index = days.findIndex((d) => d.id === id);
+  const newer = days[index - 1];
+  const older = days[index + 1];
+  document.title = `每日英语 · ${formatDate(meta.date)} · 阅览室`;
+  const words = data.words || [];
+  main.innerHTML = `
+    <div class="english-page">
+      <header class="english-hero">
+        <p class="english-hero-kicker">每日英语 · 第 ${escapeHtml(String(meta.day ?? ""))} 天</p>
+        <h1 class="english-hero-title">${escapeHtml(formatDate(meta.date))} <span>${escapeHtml(meta.weekday || weekdayOf(meta.date))}</span></h1>
+        <p class="english-hero-lead">今天学 ${words.length} 个单词。每个词有中文意思、音标和常用搭配，点 <span class="say-inline">${SPEAKER_ICON}</span> 听读音。</p>
+        <nav class="word-jump" aria-label="今日单词">
+          ${words.map((w, i) => `<button type="button" class="word-jump-btn" data-jump="word-${i + 1}"><span>${i + 1}</span><b lang="en">${escapeHtml(w.word)}</b></button>`).join("")}
+        </nav>
+        <div class="english-tools">
+          <button type="button" class="play-all" data-play-all>${SPEAKER_ICON}<span>按顺序朗读今天的 ${words.length} 个单词</span></button>
+          <button type="button" class="stop-all" data-stop-all hidden>停止</button>
+        </div>
+      </header>
+      <div class="vocab-list">
+        ${words.map(renderEnglishWord).join("")}
+      </div>
+      <nav class="pager english-pager" aria-label="前后日期">
+        ${older ? `<a href="#/english/${escapeHtml(older.id)}">← ${escapeHtml(formatDate(older.date))} · 第 ${escapeHtml(String(older.day ?? ""))} 天</a>` : `<span>这是第一天</span>`}
+        <a href="#/english">全部日期</a>
+        ${newer ? `<a href="#/english/${escapeHtml(newer.id)}">${escapeHtml(formatDate(newer.date))} · 第 ${escapeHtml(String(newer.day ?? ""))} 天 →</a>` : `<span>已是最新一天</span>`}
+      </nav>
+    </div>
+  `;
+  bindEnglishAudio();
+}
+
+const speech = {
+  audio: null,
+  button: null,
+  queue: [],
+  token: 0,
+};
+
+function clearPlaying() {
+  document.querySelectorAll(".say-btn.is-playing, .play-all.is-playing").forEach((b) => b.classList.remove("is-playing"));
+  speech.button = null;
+}
+
+function stopSpeech() {
+  speech.token += 1;
+  speech.queue = [];
+  if (speech.audio) {
+    speech.audio.pause();
+    speech.audio = null;
+  }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearPlaying();
+  const stop = main.querySelector("[data-stop-all]");
+  if (stop) stop.hidden = true;
+}
+
+function speakFallback(text, done) {
+  if (!text || !window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") {
+    done(false);
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.9;
+  const voice = window.speechSynthesis.getVoices().find((v) => /^en[-_]US/i.test(v.lang));
+  if (voice) u.voice = voice;
+  let finished = false;
+  const finish = (ok) => {
+    if (finished) return;
+    finished = true;
+    done(ok);
+  };
+  u.onend = () => finish(true);
+  u.onerror = () => finish(false);
+  window.speechSynthesis.speak(u);
+}
+
+// 播放一段：先播本地音频文件；文件打不开时改用浏览器朗读。只在点击后调用。
+function playClip(src, text, button, token, done) {
+  clearPlaying();
+  if (button) {
+    button.classList.add("is-playing");
+    speech.button = button;
+  }
+  let fellBack = false;
+  const fallback = () => {
+    if (token !== speech.token || fellBack) return;
+    fellBack = true;
+    speakFallback(text, (ok) => {
+      if (token !== speech.token) return;
+      if (!ok && button) button.classList.add("is-failed");
+      done();
+    });
+  };
+  if (!src) return fallback();
+  const audio = new Audio(src);
+  speech.audio = audio;
+  audio.onended = () => {
+    if (token !== speech.token) return;
+    speech.audio = null;
+    done();
+  };
+  audio.onerror = () => {
+    if (token !== speech.token) return;
+    speech.audio = null;
+    fallback();
+  };
+  const p = audio.play();
+  if (p && p.catch) {
+    p.catch(() => {
+      if (token !== speech.token) return;
+      speech.audio = null;
+      fallback();
+    });
+  }
+}
+
+function playQueue(items, token) {
+  const next = items.shift();
+  if (!next) {
+    clearPlaying();
+    const stop = main.querySelector("[data-stop-all]");
+    if (stop) stop.hidden = true;
+    const all = main.querySelector("[data-play-all]");
+    if (all) all.classList.remove("is-playing");
+    return;
+  }
+  if (next.card) next.card.scrollIntoView({ behavior: "smooth", block: "center" });
+  playClip(next.src, next.text, next.button, token, () => {
+    if (token !== speech.token) return;
+    setTimeout(() => {
+      if (token === speech.token) playQueue(items, token);
+    }, 450);
+  });
+}
+
+function bindEnglishAudio() {
+  main.querySelectorAll("[data-say]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const again = speech.button === btn;
+      stopSpeech();
+      if (again) return;
+      btn.classList.remove("is-failed");
+      const token = speech.token;
+      playClip(btn.dataset.say, btn.dataset.text, btn, token, () => clearPlaying());
+    });
+  });
+  main.querySelectorAll("[data-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => scrollToAnchor(btn.dataset.jump, true));
+  });
+  const all = main.querySelector("[data-play-all]");
+  const stop = main.querySelector("[data-stop-all]");
+  if (all) {
+    all.addEventListener("click", () => {
+      stopSpeech();
+      const items = [...main.querySelectorAll(".vocab-card")].map((card) => {
+        const b = card.querySelector(".say-lg");
+        return { src: b?.dataset.say || "", text: b?.dataset.text || "", button: b, card };
+      });
+      const token = speech.token;
+      all.classList.add("is-playing");
+      if (stop) stop.hidden = false;
+      playQueue(items, token);
+    });
+  }
+  if (stop) stop.addEventListener("click", () => stopSpeech());
+}
+
 async function render() {
+  stopSpeech();
   const route = parseRoute();
   setActiveNav(route);
   main.innerHTML = `<div class="empty"><p>正在打开阅览室…</p></div>`;
@@ -775,6 +1065,8 @@ async function render() {
     else if (route.name === "course") renderCourseArchive();
     else if (route.name === "lesson") renderLesson(route.id);
     else if (route.name === "glossary") renderGlossary();
+    else if (route.name === "english") renderEnglishArchive();
+    else if (route.name === "englishDay") await renderEnglishDay(route.id);
     else renderMissing();
   } catch (error) {
     main.innerHTML = `<div class="error"><p>内容暂时无法打开，请稍后重试。</p></div>`;
@@ -794,13 +1086,10 @@ async function render() {
 }
 
 async function boot() {
-  const manifest = await fetch("content/manifest.json").then((res) => {
-    if (!res.ok) throw new Error("manifest");
-    return res.json();
-  });
+  const manifest = JSON.parse(await loadText("content/manifest.json"));
   state.manifest = manifest;
   if (manifest.glossary) {
-    const glossaryText = await fetch(manifest.glossary).then((res) => res.text());
+    const glossaryText = await loadText(manifest.glossary);
     state.glossary = parseGlossary(glossaryText);
   }
   if (!location.hash) location.hash = "#/";

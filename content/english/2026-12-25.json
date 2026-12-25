@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-25",
+  "date": "2026-12-25",
+  "weekday": "星期五",
+  "day": 2,
+  "title": "第 2 天 · 缺陷、验收与项目基线",
+  "words": [
+    {
+      "word": "defect",
+      "ipa": "/ˈdiːfekt/",
+      "pos": "n. 名词",
+      "zh": "缺陷",
+      "note": "软件里的缺陷，就是程序出错、没有按要求工作的地方。作名词时重音在前面：DE-fect。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "software defect",
+          "zh": "软件缺陷",
+          "ex": "This is a software defect.",
+          "exZh": "这是一个软件缺陷。",
+          "audio": "content/english/audio/2026-12-25/01-defect-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/01-defect-c1-ex.mp3"
+        },
+        {
+          "en": "fix a defect",
+          "zh": "修复一个缺陷",
+          "ex": "We need to fix a defect.",
+          "exZh": "我们需要修复一个缺陷。",
+          "audio": "content/english/audio/2026-12-25/01-defect-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/01-defect-c2-ex.mp3"
+        },
+        {
+          "en": "defect report",
+          "zh": "缺陷报告",
+          "ex": "Please write a defect report.",
+          "exZh": "请写一份缺陷报告。",
+          "audio": "content/english/audio/2026-12-25/01-defect-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/01-defect-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/01-defect.mp3"
+    },
+    {
+      "word": "regression",
+      "ipa": "/rɪˈɡreʃn/",
+      "pos": "n. 名词",
+      "zh": "回归；倒退",
+      "note": "在软件测试里，regression 常和 testing 一起用，指回归测试：改完代码后，把原来能用的功能再测一遍，确认没有被改坏。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "regression testing",
+          "zh": "回归测试",
+          "ex": "Regression testing starts today.",
+          "exZh": "回归测试今天开始。",
+          "audio": "content/english/audio/2026-12-25/02-regression-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/02-regression-c1-ex.mp3"
+        },
+        {
+          "en": "regression test",
+          "zh": "回归测试",
+          "ex": "Please run a regression test.",
+          "exZh": "请做一次回归测试。",
+          "audio": "content/english/audio/2026-12-25/02-regression-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/02-regression-c2-ex.mp3"
+        },
+        {
+          "en": "regression bug",
+          "zh": "回归缺陷（改动后原来的功能出了错）",
+          "ex": "We found a regression bug.",
+          "exZh": "我们发现了一个回归缺陷。",
+          "audio": "content/english/audio/2026-12-25/02-regression-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/02-regression-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/02-regression.mp3"
+    },
+    {
+      "word": "acceptance",
+      "ipa": "/əkˈseptəns/",
+      "pos": "n. 名词",
+      "zh": "验收；接受",
+      "note": "项目管理里，客户或用户检查成果、确认可以接收，就是验收。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "acceptance criteria",
+          "zh": "验收标准",
+          "ex": "Please check the acceptance criteria.",
+          "exZh": "请查看验收标准。",
+          "audio": "content/english/audio/2026-12-25/03-acceptance-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/03-acceptance-c1-ex.mp3"
+        },
+        {
+          "en": "acceptance testing",
+          "zh": "验收测试",
+          "ex": "Acceptance testing starts today.",
+          "exZh": "验收测试今天开始。",
+          "audio": "content/english/audio/2026-12-25/03-acceptance-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/03-acceptance-c2-ex.mp3"
+        },
+        {
+          "en": "user acceptance",
+          "zh": "用户验收",
+          "ex": "We need user acceptance testing.",
+          "exZh": "我们需要用户验收测试。",
+          "audio": "content/english/audio/2026-12-25/03-acceptance-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/03-acceptance-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/03-acceptance.mp3"
+    },
+    {
+      "word": "specification",
+      "ipa": "/ˌspesɪfɪˈkeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "规格说明；详细说明",
+      "note": "把需求或做法写得很具体的说明文件，常简称 spec。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "requirement specification",
+          "zh": "需求规格说明",
+          "ex": "Read the requirement specification.",
+          "exZh": "请阅读需求规格说明。",
+          "audio": "content/english/audio/2026-12-25/04-specification-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/04-specification-c1-ex.mp3"
+        },
+        {
+          "en": "technical specification",
+          "zh": "技术规格说明",
+          "ex": "This is a technical specification.",
+          "exZh": "这是一份技术规格说明。",
+          "audio": "content/english/audio/2026-12-25/04-specification-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/04-specification-c2-ex.mp3"
+        },
+        {
+          "en": "write a specification",
+          "zh": "写一份规格说明",
+          "ex": "I will write a specification.",
+          "exZh": "我会写一份规格说明。",
+          "audio": "content/english/audio/2026-12-25/04-specification-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/04-specification-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/04-specification.mp3"
+    },
+    {
+      "word": "iteration",
+      "ipa": "/ˌɪtəˈreɪʃn/",
+      "pos": "n. 名词",
+      "zh": "迭代",
+      "note": "把工作分成一轮一轮来做，每一轮做出一部分、再改进，这一轮就叫一次迭代。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "next iteration",
+          "zh": "下一次迭代",
+          "ex": "We will fix it in the next iteration.",
+          "exZh": "我们会在下一次迭代里修好它。",
+          "audio": "content/english/audio/2026-12-25/05-iteration-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/05-iteration-c1-ex.mp3"
+        },
+        {
+          "en": "current iteration",
+          "zh": "当前这一轮迭代",
+          "ex": "This task is in the current iteration.",
+          "exZh": "这个任务在当前这一轮迭代里。",
+          "audio": "content/english/audio/2026-12-25/05-iteration-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/05-iteration-c2-ex.mp3"
+        },
+        {
+          "en": "iteration plan",
+          "zh": "迭代计划",
+          "ex": "Please update the iteration plan.",
+          "exZh": "请更新迭代计划。",
+          "audio": "content/english/audio/2026-12-25/05-iteration-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/05-iteration-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/05-iteration.mp3"
+    },
+    {
+      "word": "migration",
+      "ipa": "/maɪˈɡreɪʃn/",
+      "pos": "n. 名词",
+      "zh": "迁移",
+      "note": "把数据或文件从旧的地方搬到新的地方，就叫迁移。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data migration",
+          "zh": "数据迁移",
+          "ex": "The data migration is done.",
+          "exZh": "数据迁移完成了。",
+          "audio": "content/english/audio/2026-12-25/06-migration-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/06-migration-c1-ex.mp3"
+        },
+        {
+          "en": "template migration",
+          "zh": "模板迁移",
+          "ex": "Template migration starts today.",
+          "exZh": "模板迁移今天开始。",
+          "audio": "content/english/audio/2026-12-25/06-migration-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/06-migration-c2-ex.mp3"
+        },
+        {
+          "en": "migration rules",
+          "zh": "迁移规则",
+          "ex": "Please follow the migration rules.",
+          "exZh": "请按照迁移规则来做。",
+          "audio": "content/english/audio/2026-12-25/06-migration-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/06-migration-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/06-migration.mp3"
+    },
+    {
+      "word": "deliverable",
+      "ipa": "/dɪˈlɪvərəbl/",
+      "pos": "n. 名词",
+      "zh": "可交付成果",
+      "note": "项目要交给客户或团队的成果，比如一份报告、一个做好的看板。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project deliverable",
+          "zh": "项目可交付成果",
+          "ex": "The report is a project deliverable.",
+          "exZh": "这份报告是一项项目可交付成果。",
+          "audio": "content/english/audio/2026-12-25/07-deliverable-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/07-deliverable-c1-ex.mp3"
+        },
+        {
+          "en": "key deliverable",
+          "zh": "关键可交付成果",
+          "ex": "The dashboard is a key deliverable.",
+          "exZh": "这个看板是一项关键可交付成果。",
+          "audio": "content/english/audio/2026-12-25/07-deliverable-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/07-deliverable-c2-ex.mp3"
+        },
+        {
+          "en": "deliverable list",
+          "zh": "可交付成果清单",
+          "ex": "Please update the deliverable list.",
+          "exZh": "请更新可交付成果清单。",
+          "audio": "content/english/audio/2026-12-25/07-deliverable-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/07-deliverable-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/07-deliverable.mp3"
+    },
+    {
+      "word": "baseline",
+      "ipa": "/ˈbeɪslaɪn/",
+      "pos": "n. 名词",
+      "zh": "基线",
+      "note": "经过批准、作为比较标准的计划。以后实际进度和它比，就能看出有没有偏差。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "scope baseline",
+          "zh": "范围基线",
+          "ex": "Do not change the scope baseline.",
+          "exZh": "不要改动范围基线。",
+          "audio": "content/english/audio/2026-12-25/08-baseline-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/08-baseline-c1-ex.mp3"
+        },
+        {
+          "en": "schedule baseline",
+          "zh": "进度基线",
+          "ex": "The schedule baseline is approved.",
+          "exZh": "进度基线已经批准了。",
+          "audio": "content/english/audio/2026-12-25/08-baseline-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/08-baseline-c2-ex.mp3"
+        },
+        {
+          "en": "cost baseline",
+          "zh": "成本基线",
+          "ex": "Please check the cost baseline.",
+          "exZh": "请查看成本基线。",
+          "audio": "content/english/audio/2026-12-25/08-baseline-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/08-baseline-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/08-baseline.mp3"
+    },
+    {
+      "word": "budget",
+      "ipa": "/ˈbʌdʒɪt/",
+      "pos": "n. 名词",
+      "zh": "预算",
+      "note": "预算是事先定好、准备花多少钱。它和成本有关，但预算是计划，成本是实际花掉的。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project budget",
+          "zh": "项目预算",
+          "ex": "The project budget is limited.",
+          "exZh": "项目预算有限。",
+          "audio": "content/english/audio/2026-12-25/09-budget-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/09-budget-c1-ex.mp3"
+        },
+        {
+          "en": "within budget",
+          "zh": "在预算之内",
+          "ex": "The work is within budget.",
+          "exZh": "这项工作在预算之内。",
+          "audio": "content/english/audio/2026-12-25/09-budget-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/09-budget-c2-ex.mp3"
+        },
+        {
+          "en": "over budget",
+          "zh": "超出预算",
+          "ex": "The project is over budget.",
+          "exZh": "这个项目超出了预算。",
+          "audio": "content/english/audio/2026-12-25/09-budget-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/09-budget-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/09-budget.mp3"
+    },
+    {
+      "word": "communication",
+      "ipa": "/kəˌmjuːnɪˈkeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "沟通；交流",
+      "note": "项目管理里的沟通，指把信息及时告诉该知道的人，并确认对方听懂了。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "communication plan",
+          "zh": "沟通计划",
+          "ex": "Please follow the communication plan.",
+          "exZh": "请按照沟通计划来做。",
+          "audio": "content/english/audio/2026-12-25/10-communication-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-25/10-communication-c1-ex.mp3"
+        },
+        {
+          "en": "clear communication",
+          "zh": "清楚的沟通",
+          "ex": "Clear communication saves time.",
+          "exZh": "清楚的沟通能节省时间。",
+          "audio": "content/english/audio/2026-12-25/10-communication-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-25/10-communication-c2-ex.mp3"
+        },
+        {
+          "en": "team communication",
+          "zh": "团队沟通",
+          "ex": "Team communication is important.",
+          "exZh": "团队沟通很重要。",
+          "audio": "content/english/audio/2026-12-25/10-communication-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-25/10-communication-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-25/10-communication.mp3"
+    }
+  ]
+}

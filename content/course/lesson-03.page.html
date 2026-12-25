@@ -144,7 +144,7 @@
 </div>
 <div class="body">
  <div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol>
-  <li><em>1</em><span>为项目建立独立的虚拟环境，说清依赖为什么要隔离，以及 venv + pip 与 uv 各自适合什么情况</span></li>
+  <li><em>1</em><span>为项目建立独立的虚拟环境，说清依赖为什么要隔离，并用 Python 自带的 venv 和 pip 管理依赖</span></li>
   <li><em>2</em><span>用列表和字典存下一份中心数据，并解释从 CSV 读出来的数字为什么是字符串</span></li>
   <li><em>3</em><span>写出带类型标注的函数来计算入组率、筛选落后中心，分清返回值和打印，并知道类型标注本身不会在运行时强制检查</span></li>
   <li><em>4</em><span>把程序拆成模块和包，理解导入时 Python 去哪里找模块，以及 <code>if __name__ == "__main__":</code> 的作用</span></li>
@@ -170,18 +170,32 @@
  <div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>先准备一个独立的运行环境</h2></div>
  <p>写代码之前，先决定「用哪个 Python 来运行」。一台电脑上往往同时装着好几个项目，每个项目依赖的第三方库版本可能不同。所谓<strong>依赖</strong>，就是你的代码需要用到、但不是你自己写的库，比如后面要用的类型检查工具 mypy。如果所有项目都把库装进同一个 Python，就会互相影响。</p>
  <p>先看一个真实的例子。假设某个环境里先装了 fastapi 0.115.0，它会顺带装上 pydantic 2.14.4；接着另一个项目需要 pydantic 1.10.13，于是在同一个环境里安装：</p>
- <div class="cb term"><div class="cap"><span>终端 · 两个项目共用一个环境</span><b>演示</b></div><pre><span class="p">$</span> uv pip install --python .venv/bin/python "fastapi==0.115.0"
- + fastapi==0.115.0
- + pydantic==2.14.4
- ...（其余依赖省略）
-<span class="p">$</span> python -c "import fastapi, pydantic; print(fastapi.__version__, pydantic.__version__)"
+ <div class="cb term"><div class="cap"><span>终端 · 两个项目共用一个环境</span><b>演示</b></div><pre><span class="p">$</span> .venv/bin/python -m pip install "fastapi==0.115.0"
+...（下载过程省略）
+Installing collected packages: typing-extensions, idna, annotated-types,
+  typing-inspection, pydantic-core, anyio, starlette, pydantic, fastapi
+
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 fastapi-0.115.0 idna-3.22
+  pydantic-2.14.4 pydantic-core-2.50.5 starlette-0.38.6 typing-extensions-4.16.0
+  typing-inspection-0.4.5
+<span class="p">$</span> .venv/bin/python -c "import fastapi, pydantic; print(fastapi.__version__, pydantic.__version__)"
 0.115.0 2.14.4
-<span class="p">$</span> uv pip install --python .venv/bin/python "pydantic==1.10.13"
- - pydantic==2.14.4
- + pydantic==1.10.13
-<span class="p">$</span> python -c "import fastapi"
+<span class="p">$</span> .venv/bin/python -m pip install "pydantic==1.10.13"
+Collecting pydantic==1.10.13
+...（下载过程省略）
+Requirement already satisfied: typing-extensions&gt;=4.2.0 in
+  ./.venv/lib/python3.13/site-packages (from pydantic==1.10.13) (4.16.0)
+Installing collected packages: pydantic
+  Attempting uninstall: pydantic
+    Found existing installation: pydantic 2.14.4
+    Uninstalling pydantic-2.14.4:
+      Successfully uninstalled pydantic-2.14.4
+Successfully installed pydantic-1.10.13
+<span class="p">$</span> .venv/bin/python -c "import fastapi"
+Traceback (most recent call last):
+  ...（中间的调用过程省略）
 TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'recursive_guard'</pre></div>
- <p>注意第二步的输出：<code>- pydantic==2.14.4</code> 和 <code>+ pydantic==1.10.13</code>，意思是旧版本被卸掉、换成了新装的版本。一个环境里同一个库只能有一个版本，后安装的会覆盖先安装的。结果是第一个项目的 fastapi 突然导入失败，而报错信息完全没提「版本被换掉了」，排查起来很费时间。这里用的是本机的 uv 0.13.8，它在执行 <code>uv pip install</code> 时只处理这一次命令涉及的包，没有阻止这次覆盖。</p>
+ <p>注意第二次安装的输出：pip 先写着 <code>Found existing installation: pydantic 2.14.4</code>，接着 <code>Successfully uninstalled pydantic-2.14.4</code>，最后 <code>Successfully installed pydantic-1.10.13</code>。意思是环境里原有的 pydantic 2.14.4 被卸掉，换成了新装的 1.10.13。一个环境里同一个库只能有一个版本，后安装的会覆盖先安装的。结果是第一个项目的 fastapi 突然导入失败，而报错信息完全没提「版本被换掉了」，排查起来很费时间。这个演示是在一个临时的虚拟环境里用 pip 实际操作的：pip 只按这一次命令的要求安装，发现已经装着另一个版本时，会把旧版本卸掉再装新版本，并不会因为第一个项目还需要旧版本就拒绝覆盖。</p>
  <p><strong>虚拟环境</strong>就是为了解决这个问题。它是项目目录下的一个文件夹（习惯叫 <code>.venv</code>），里面有一个指向某个 Python 解释器的入口，以及一个专门给这个项目放第三方库的目录。用这个环境里的 Python 运行程序时，Python 只会到这个环境里找第三方库，不会碰到别的项目装的东西。</p>
  <div class="fig"><div class="ft">示意图 · 每个项目一个虚拟环境，第三方库各装各的</div>
   <div class="envs">
@@ -195,36 +209,34 @@ TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'rec
   </div>
   <div class="sysbar">系统 Python（/usr）：两个虚拟环境都从它创建，但第三方库互不影响</div>
  </div>
- <p>本机有 uv，我们用它来创建虚拟环境。下面所有命令都在本课的代码目录 <code>code/</code> 下执行：</p>
- <div class="cb term"><div class="cap"><span>终端 · 创建虚拟环境</span><b>code/</b></div><pre><span class="p">$</span> uv venv .venv --python 3.13
-Using CPython 3.13.5 interpreter at: /usr/bin/python3.13
-Creating virtual environment at: .venv
-Activate with: source .venv/bin/activate</pre></div>
- <p><code>uv venv .venv --python 3.13</code> 的意思是：找一个 3.13 版本的 Python，用它在当前目录创建名为 <code>.venv</code> 的虚拟环境。怎么确认程序真的用上了这个环境？看 <code>sys.prefix</code>，它表示当前 Python 认为自己的「安装位置」：</p>
+ <p>创建虚拟环境用 Python 自带的 <code>venv</code> 模块就可以，不需要另外安装工具。下面所有命令都在本课的代码目录 <code>code/</code> 下执行：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 创建虚拟环境</span><b>code/</b></div><pre><span class="p">$</span> python3 -m venv .venv</pre></div>
+ <p><code>python3 -m venv .venv</code> 的意思是：用 <code>python3</code> 这个命令对应的 Python，运行它自带的 <code>venv</code> 模块，在当前目录创建名为 <code>.venv</code> 的虚拟环境。这条命令成功时不会打印任何内容，执行完后当前目录里会多出一个 <code>.venv</code> 文件夹。用这种方式创建的虚拟环境默认会带上 pip，后面安装库就用这个环境里的 pip。怎么确认程序真的用上了这个环境？看 <code>sys.prefix</code>，它表示当前 Python 认为自己的「安装位置」：</p>
  <div class="cb term"><div class="cap"><span>终端 · 对比两个 Python 的 sys.prefix</span><b>code/</b></div><pre><span class="p">$</span> python3 -c "import sys; print(sys.prefix)"
 /usr
 <span class="p">$</span> .venv/bin/python -c "import sys; print(sys.prefix)"
 /workspace/agent-course/lessons/lesson-03/code/.venv</pre></div>
  <p>直接运行 <code>python3</code>，位置是系统的 <code>/usr</code>；运行 <code>.venv/bin/python</code>，位置变成了项目里的 <code>.venv</code>。以后在课程里写 <code>python</code>，都指虚拟环境里的这个 Python。也可以先「激活」环境：执行 <code>source .venv/bin/activate</code> 后，在这个终端里输入 <code>python</code> 就会指向 <code>.venv/bin/python</code>，用完执行 <code>deactivate</code> 退出。激活只影响当前终端窗口，不激活、直接写 <code>.venv/bin/python</code> 效果一样。</p>
- <p>接着安装类型检查工具 mypy。有一点要注意：uv 创建的虚拟环境默认<strong>不带 pip</strong>（<code>.venv/bin/python -m pip</code> 会提示 <code>No module named pip</code>），所以这里用 <code>uv pip install</code> 来安装：</p>
- <div class="cb term"><div class="cap"><span>终端 · 安装 mypy</span><b>code/</b></div><pre><span class="p">$</span> uv pip install --python .venv/bin/python mypy
-Resolved 6 packages in 3ms
-Installed 6 packages in 167ms
- + ast-serialize==0.13.1
- + librt==0.17.0
- + mypy==2.5.0
- + mypy-extensions==1.2.0
- + pathspec==1.1.1
- + typing-extensions==4.16.0</pre></div>
- <p>我们只要求安装 mypy，却装进来 6 个包。原因是 mypy 自己也依赖别的库，安装工具会把这些依赖一起装上。输出里每个包后面都有精确的版本号，这很重要：同一份代码，换一个库版本，行为可能不一样。把这些版本记下来，别人才能重建出一模一样的环境：</p>
- <div class="cb term"><div class="cap"><span>终端 · 导出已安装的版本</span><b>code/</b></div><pre><span class="p">$</span> uv pip freeze --python .venv/bin/python
-ast-serialize==0.13.1
+ <p>接着安装类型检查工具 mypy。安装时写成 <code>.venv/bin/python -m pip install</code>：意思是用 <code>.venv</code> 里的这个 Python 去运行 pip。这样 pip 会把库装进 <code>.venv</code> 自己的库目录，而不会装到别的 Python 里：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 安装 mypy</span><b>code/</b></div><pre><span class="p">$</span> .venv/bin/python -m pip install mypy
+Collecting mypy
+...（下载过程省略）
+Collecting typing_extensions&gt;=4.6.0 (from mypy)
+...（其余依赖的下载过程省略）
+Installing collected packages: typing_extensions, pathspec, mypy_extensions,
+  ast-serialize, librt, mypy
+
+Successfully installed ast-serialize-0.13.1 librt-0.17.0 mypy-2.5.0
+  mypy_extensions-1.2.0 pathspec-1.1.1 typing_extensions-4.16.0</pre></div>
+ <p>我们只要求安装 mypy，最后却装进来 6 个包（见最后一行 <code>Successfully installed</code> 后面列出的名字）。原因是 mypy 自己也依赖别的库，pip 会把这些依赖一起装上；中间那些 <code>Collecting ... (from mypy)</code> 就是 pip 在找这些依赖。输出里每个包后面都有精确的版本号，这很重要：同一份代码，换一个库版本，行为可能不一样。把这些版本记下来，别人才能重建出一模一样的环境：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 导出已安装的版本</span><b>code/</b></div><pre><span class="p">$</span> .venv/bin/python -m pip freeze
+ast_serialize==0.13.1
 librt==0.17.0
 mypy==2.5.0
-mypy-extensions==1.2.0
+mypy_extensions==1.2.0
 pathspec==1.1.1
-typing-extensions==4.16.0</pre></div>
- <p>这份清单后来和 pyright 的版本一起保存在 <code>code/requirements.lock.txt</code>。拿到项目的人可以用 <code>uv pip install --python .venv/bin/python -r requirements.lock.txt</code> 按同样的版本装回来。本课的计算只用到 Python 自带的标准库 <code>csv</code>，mypy 只在检查类型时使用，程序运行时并不需要它。</p>
+typing_extensions==4.16.0</pre></div>
+ <p>这份清单后来和 pyright 的版本一起保存在 <code>code/requirements.lock.txt</code>。拿到项目的人可以先用 <code>python3 -m venv .venv</code> 建好自己的虚拟环境，再用 <code>.venv/bin/python -m pip install -r requirements.lock.txt</code> 按同样的版本装回来。另外注意，<code>pip freeze</code> 输出里有几个包名写成了下划线，比如 <code>typing_extensions</code>，而清单文件里写的是连字符 <code>typing-extensions</code>；对 pip 来说这两种写法是同一个包，照清单安装不受影响。本课的计算只用到 Python 自带的标准库 <code>csv</code>，mypy 只在检查类型时使用，程序运行时并不需要它。</p>
  <div class="call why"><div class="t">小结一下这一步</div><p>环境准备好之后，后面每段代码都以 <code>.venv/bin/python 文件名</code> 运行，并在 <code>code/</code> 目录下执行。为什么强调「在哪个目录执行」，第八节讲模块导入时会看到原因。</p></div>
 
  <div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>把中心数据存起来：列表和字典</h2></div>
@@ -549,16 +561,10 @@ FileNotFoundError: [Errno 2] No such file or directory: 'data/centers.csv'</pre>
  <div class="call wrong"><div class="t">不要用标准库模块的名字命名自己的文件</div><p>如果把自己的文件命名为 <code>csv.py</code>，在它所在的目录里执行 <code>import csv</code>，Python 会先找到这个文件，而不是标准库的 <code>csv</code>。实际运行时得到：<code>AttributeError: module 'csv' has no attribute 'DictReader'</code>，错误信息后面还提示考虑重命名这个文件。同理，不要把自己的文件命名为 <code>random.py</code>、<code>types.py</code> 等。</p></div>
 
  <div class="sec" data-anchor="1" id="sec-9"><div class="n">九</div><h2>方案取舍</h2></div>
- <h3>依赖管理：venv + pip，还是 uv</h3>
- <p>创建虚拟环境、安装依赖，常见有两类做法。一类是 Python 自带的 <code>venv</code> 模块加 <code>pip</code>：<code>python3 -m venv .venv</code> 创建环境，再用 <code>.venv/bin/python -m pip install ...</code> 安装。它随 Python 一起提供，不需要额外安装工具，资料最多。另一类是 uv，它把创建环境、安装、锁定版本、管理 Python 版本等功能合在一个工具里，安装速度通常快很多，并且可以用 <code>uv.lock</code> 锁文件记录所有依赖的确切版本。</p>
- <div class="tw"><table class="cmp">
-  <tr><th style="width:150px">比较</th><th>venv + pip</th><th>uv</th></tr>
-  <tr><td>获取方式</td><td data-label="venv + pip">Python 自带（部分 Linux 发行版需要另装 venv 或 pip 组件）</td><td data-label="uv">需要单独安装</td></tr>
-  <tr><td>依赖记录</td><td data-label="venv + pip">常用 <code>requirements.txt</code>；默认不生成锁文件，精确锁定需要额外工具或手动 freeze</td><td data-label="uv">项目模式下用 <code>pyproject.toml</code> 声明依赖，并生成 <code>uv.lock</code> 锁文件</td></tr>
-  <tr><td>适合情况</td><td data-label="venv + pip">环境受限、不能安装新工具，或团队已统一使用 pip</td><td data-label="uv">新建项目、希望快速安装并严格锁定版本</td></tr>
-  <tr><td>代价与限制</td><td data-label="venv + pip">依赖较多时解析较慢；不同时间安装可能得到不同版本</td><td data-label="uv">多一个需要安装和了解的工具；团队成员都要用同一套流程</td></tr>
- </table></div>
- <p>本机没有单独的 <code>pip</code> 命令，uv 创建的 <code>.venv</code> 里也没有 pip，所以本课统一用 uv，同时也用 <code>requirements.lock.txt</code> 记录版本。两种做法都能得到隔离的环境，关键是<strong>每个项目一个环境，并记录依赖版本</strong>，而不是选了哪一个工具。</p>
+ <h3>依赖管理：为什么用 Python 自带的 venv 和 pip</h3>
+ <p>创建虚拟环境、安装依赖，本课统一用 Python 自带的 <code>venv</code> 模块和 <code>pip</code>：先用 <code>python3 -m venv .venv</code> 创建环境，再用 <code>.venv/bin/python -m pip install 库名</code> 安装。它们随 Python 一起提供，不需要额外安装任何工具，网上能查到的资料也最多。用 <code>python3 -m venv</code> 建出来的环境默认带有 pip，所以即使电脑上没有单独的 <code>pip</code> 命令，也可以通过 <code>.venv/bin/python -m pip</code> 调用这个环境里的 pip。</p>
+ <p>记录依赖版本，常用做法是把 <code>.venv/bin/python -m pip freeze</code> 的结果保存成 <code>requirements.txt</code> 或 <code>requirements.lock.txt</code> 这样的清单文件。别人拿到项目后，先建好自己的虚拟环境，再执行 <code>.venv/bin/python -m pip install -r requirements.lock.txt</code>，就能按清单里的版本装回来。这种做法的限制是：pip 默认不会自动生成这样的清单，需要自己运行 freeze 保存；而且如果清单里没写死版本，不同时间安装可能得到不同的版本，所以清单里最好写明精确版本号。</p>
+ <p>另外也有 uv 这类需要单独安装的第三方工具，它能把创建环境、安装依赖等步骤合在一起，安装速度通常更快。本课程不使用它，也不需要安装；你只要会用上面的 venv 和 pip 命令就够了。不管用哪种工具，关键都是<strong>每个项目一个环境，并记录依赖版本</strong>。</p>
  <h3>类型标注：只写标注，还是配合类型检查工具</h3>
  <div class="tw"><table class="cmp">
   <tr><th style="width:150px">比较</th><th>只写类型标注</th><th>标注 + mypy / pyright</th></tr>

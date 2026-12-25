@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-24",
+  "date": "2026-12-24",
+  "weekday": "星期四",
+  "day": 1,
+  "title": "第 1 天 · 需求、干系人与项目基础",
+  "words": [
+    {
+      "word": "requirement",
+      "ipa": "/rɪˈkwaɪərmənt/",
+      "pos": "n. 名词",
+      "zh": "需求；要求",
+      "note": "复数 requirements 很常见，意思是「各项需求」。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "user requirement",
+          "zh": "用户需求",
+          "ex": "This is a user requirement.",
+          "exZh": "这是一条用户需求。",
+          "audio": "content/english/audio/2026-12-24/01-requirement-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/01-requirement-c1-ex.mp3"
+        },
+        {
+          "en": "meet the requirements",
+          "zh": "满足要求",
+          "ex": "The chart meets the requirements.",
+          "exZh": "这个图表满足了要求。",
+          "audio": "content/english/audio/2026-12-24/01-requirement-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/01-requirement-c2-ex.mp3"
+        },
+        {
+          "en": "requirement document",
+          "zh": "需求文档",
+          "ex": "Please read the requirement document.",
+          "exZh": "请阅读需求文档。",
+          "audio": "content/english/audio/2026-12-24/01-requirement-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/01-requirement-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/01-requirement.mp3"
+    },
+    {
+      "word": "configuration",
+      "ipa": "/kənˌfɪɡjəˈreɪʃn/",
+      "pos": "n. 名词",
+      "zh": "配置；设置",
+      "note": "配置就是把系统或组件的各项设置安排好，比如看板组件显示哪些数据。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart configuration",
+          "zh": "图表配置",
+          "ex": "Please check the chart configuration.",
+          "exZh": "请检查图表配置。",
+          "audio": "content/english/audio/2026-12-24/02-configuration-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/02-configuration-c1-ex.mp3"
+        },
+        {
+          "en": "default configuration",
+          "zh": "默认配置",
+          "ex": "The component uses the default configuration.",
+          "exZh": "这个组件使用默认配置。",
+          "audio": "content/english/audio/2026-12-24/02-configuration-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/02-configuration-c2-ex.mp3"
+        },
+        {
+          "en": "configuration file",
+          "zh": "配置文件",
+          "ex": "Open the configuration file.",
+          "exZh": "打开配置文件。",
+          "audio": "content/english/audio/2026-12-24/02-configuration-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/02-configuration-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/02-configuration.mp3"
+    },
+    {
+      "word": "dashboard",
+      "ipa": "/ˈdæʃbɔːrd/",
+      "pos": "n. 名词",
+      "zh": "看板；仪表盘",
+      "note": "在 BI 产品里，dashboard 通常指把多个图表放在一起的看板。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data dashboard",
+          "zh": "数据看板",
+          "ex": "The data dashboard shows enrollment.",
+          "exZh": "这个数据看板显示入组情况。",
+          "audio": "content/english/audio/2026-12-24/03-dashboard-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/03-dashboard-c1-ex.mp3"
+        },
+        {
+          "en": "dashboard component",
+          "zh": "看板组件",
+          "ex": "This dashboard component is new.",
+          "exZh": "这个看板组件是新的。",
+          "audio": "content/english/audio/2026-12-24/03-dashboard-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/03-dashboard-c2-ex.mp3"
+        },
+        {
+          "en": "open the dashboard",
+          "zh": "打开看板",
+          "ex": "Please open the dashboard.",
+          "exZh": "请打开看板。",
+          "audio": "content/english/audio/2026-12-24/03-dashboard-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/03-dashboard-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/03-dashboard.mp3"
+    },
+    {
+      "word": "integration",
+      "ipa": "/ˌɪntɪˈɡreɪʃn/",
+      "pos": "n. 名词",
+      "zh": "整合；集成",
+      "note": "把分开的部分合在一起，让它们能一起工作，就叫整合或集成。软考高项里有「项目整合管理」。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "system integration",
+          "zh": "系统集成",
+          "ex": "System integration starts next week.",
+          "exZh": "系统集成下周开始。",
+          "audio": "content/english/audio/2026-12-24/04-integration-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/04-integration-c1-ex.mp3"
+        },
+        {
+          "en": "data integration",
+          "zh": "数据集成",
+          "ex": "Data integration is important for reports.",
+          "exZh": "数据集成对报表很重要。",
+          "audio": "content/english/audio/2026-12-24/04-integration-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/04-integration-c2-ex.mp3"
+        },
+        {
+          "en": "integration testing",
+          "zh": "集成测试",
+          "ex": "Integration testing found a problem.",
+          "exZh": "集成测试发现了一个问题。",
+          "audio": "content/english/audio/2026-12-24/04-integration-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/04-integration-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/04-integration.mp3"
+    },
+    {
+      "word": "deploy",
+      "ipa": "/dɪˈplɔɪ/",
+      "pos": "v. 动词",
+      "zh": "部署；发布上线",
+      "note": "把做好的程序放到服务器上，让别人能用，就叫 deploy。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "deploy to the test environment",
+          "zh": "部署到测试环境",
+          "ex": "We deploy to the test environment.",
+          "exZh": "我们部署到测试环境。",
+          "audio": "content/english/audio/2026-12-24/05-deploy-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/05-deploy-c1-ex.mp3"
+        },
+        {
+          "en": "deploy the frontend",
+          "zh": "部署前端",
+          "ex": "Please deploy the frontend.",
+          "exZh": "请部署前端。",
+          "audio": "content/english/audio/2026-12-24/05-deploy-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/05-deploy-c2-ex.mp3"
+        },
+        {
+          "en": "deployment",
+          "zh": "部署（名词形式）",
+          "ex": "The deployment is done.",
+          "exZh": "部署完成了。",
+          "audio": "content/english/audio/2026-12-24/05-deploy-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/05-deploy-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/05-deploy.mp3"
+    },
+    {
+      "word": "stakeholder",
+      "ipa": "/ˈsteɪkhoʊldər/",
+      "pos": "n. 名词",
+      "zh": "干系人；利益相关者",
+      "note": "项目管理里，所有会影响项目、或被项目影响的人，都叫 stakeholder，比如客户、项目经理、测试人员。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "key stakeholder",
+          "zh": "关键干系人",
+          "ex": "The client is a key stakeholder.",
+          "exZh": "客户是关键干系人。",
+          "audio": "content/english/audio/2026-12-24/06-stakeholder-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/06-stakeholder-c1-ex.mp3"
+        },
+        {
+          "en": "identify stakeholders",
+          "zh": "识别干系人",
+          "ex": "We need to identify stakeholders.",
+          "exZh": "我们需要识别干系人。",
+          "audio": "content/english/audio/2026-12-24/06-stakeholder-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/06-stakeholder-c2-ex.mp3"
+        },
+        {
+          "en": "stakeholder engagement",
+          "zh": "干系人参与",
+          "ex": "Stakeholder engagement is important.",
+          "exZh": "干系人参与很重要。",
+          "audio": "content/english/audio/2026-12-24/06-stakeholder-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/06-stakeholder-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/06-stakeholder.mp3"
+    },
+    {
+      "word": "scope",
+      "ipa": "/skoʊp/",
+      "pos": "n. 名词",
+      "zh": "范围",
+      "note": "项目管理里的「范围」，指项目要做哪些事、不做哪些事。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project scope",
+          "zh": "项目范围",
+          "ex": "This change is in the project scope.",
+          "exZh": "这个变更在项目范围内。",
+          "audio": "content/english/audio/2026-12-24/07-scope-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/07-scope-c1-ex.mp3"
+        },
+        {
+          "en": "scope creep",
+          "zh": "范围蔓延（范围悄悄变大）",
+          "ex": "Scope creep can delay the project.",
+          "exZh": "范围蔓延会让项目延期。",
+          "audio": "content/english/audio/2026-12-24/07-scope-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/07-scope-c2-ex.mp3"
+        },
+        {
+          "en": "define the scope",
+          "zh": "定义范围",
+          "ex": "First, define the scope.",
+          "exZh": "首先，定义范围。",
+          "audio": "content/english/audio/2026-12-24/07-scope-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/07-scope-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/07-scope.mp3"
+    },
+    {
+      "word": "procurement",
+      "ipa": "/prəˈkjʊrmənt/",
+      "pos": "n. 名词",
+      "zh": "采购",
+      "note": "项目管理里的采购，指从外面买来项目需要的产品或服务，比如购买软件或请外部团队。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "procurement plan",
+          "zh": "采购计划",
+          "ex": "Please update the procurement plan.",
+          "exZh": "请更新采购计划。",
+          "audio": "content/english/audio/2026-12-24/08-procurement-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/08-procurement-c1-ex.mp3"
+        },
+        {
+          "en": "procurement process",
+          "zh": "采购流程",
+          "ex": "The procurement process takes two weeks.",
+          "exZh": "采购流程需要两周。",
+          "audio": "content/english/audio/2026-12-24/08-procurement-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/08-procurement-c2-ex.mp3"
+        },
+        {
+          "en": "procurement management",
+          "zh": "采购管理",
+          "ex": "Procurement management is part of the project.",
+          "exZh": "采购管理是项目的一部分。",
+          "audio": "content/english/audio/2026-12-24/08-procurement-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/08-procurement-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/08-procurement.mp3"
+    },
+    {
+      "word": "constraint",
+      "ipa": "/kənˈstreɪnt/",
+      "pos": "n. 名词",
+      "zh": "约束；限制条件",
+      "note": "约束是限制项目怎么做的条件，比如时间不够、人手不够、预算有限。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "time constraint",
+          "zh": "时间约束",
+          "ex": "We have a time constraint.",
+          "exZh": "我们有时间上的限制。",
+          "audio": "content/english/audio/2026-12-24/09-constraint-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/09-constraint-c1-ex.mp3"
+        },
+        {
+          "en": "budget constraint",
+          "zh": "预算约束",
+          "ex": "The budget constraint is strict.",
+          "exZh": "预算限制很严格。",
+          "audio": "content/english/audio/2026-12-24/09-constraint-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/09-constraint-c2-ex.mp3"
+        },
+        {
+          "en": "project constraint",
+          "zh": "项目约束",
+          "ex": "List every project constraint.",
+          "exZh": "列出每一个项目约束。",
+          "audio": "content/english/audio/2026-12-24/09-constraint-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/09-constraint-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/09-constraint.mp3"
+    },
+    {
+      "word": "milestone",
+      "ipa": "/ˈmaɪlstoʊn/",
+      "pos": "n. 名词",
+      "zh": "里程碑",
+      "note": "项目里的重要节点，比如「需求评审完成」「测试完成」。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project milestone",
+          "zh": "项目里程碑",
+          "ex": "Testing is a project milestone.",
+          "exZh": "测试是一个项目里程碑。",
+          "audio": "content/english/audio/2026-12-24/10-milestone-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-24/10-milestone-c1-ex.mp3"
+        },
+        {
+          "en": "reach a milestone",
+          "zh": "到达一个里程碑",
+          "ex": "We reached a milestone today.",
+          "exZh": "我们今天到达了一个里程碑。",
+          "audio": "content/english/audio/2026-12-24/10-milestone-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-24/10-milestone-c2-ex.mp3"
+        },
+        {
+          "en": "milestone review",
+          "zh": "里程碑评审",
+          "ex": "The milestone review is on Friday.",
+          "exZh": "里程碑评审在周五。",
+          "audio": "content/english/audio/2026-12-24/10-milestone-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-24/10-milestone-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-24/10-milestone.mp3"
+    }
+  ]
+}

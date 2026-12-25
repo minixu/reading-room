@@ -1,9 +1,31 @@
 {
   "site": {
     "title": "阅览室",
-    "subtitle": "AI 前沿简报与 Agent 开发课"
+    "subtitle": "AI 前沿简报、Agent 开发课与每日英语"
   },
   "briefings": [
+    {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "weekday": "星期五",
+      "title": "AI 前沿简报",
+      "pages": [
+        {
+          "src": "content/briefings/2026-12-25/page-1.png",
+          "width": 1600,
+          "height": 3084,
+          "label": "第 1 版"
+        },
+        {
+          "src": "content/briefings/2026-12-25/page-2.png",
+          "width": 1600,
+          "height": 2752,
+          "label": "第 2 版"
+        }
+      ],
+      "sources": "content/briefings/2026-12-25/sources.md",
+      "html": "content/briefings/2026-12-25/paper.html"
+    },
     {
       "id": "2026-12-24",
       "date": "2026-12-24",
@@ -89,6 +111,41 @@
   ],
   "course": [
     {
+      "id": "lesson-05",
+      "kind": "lesson",
+      "number": 5,
+      "title": "第一次调用模型 API",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-05.page.html",
+      "goals": [
+        "说清一次模型 API 调用里，程序发出什么、收回什么，并能指出请求体和响应体里的主要字段",
+        "分清 system、developer、user、assistant 这些消息角色各自放什么，并说明多轮对话为什么要把上一轮的 assistant 回答再发回去",
+        "会从非流式响应里取出正文、结束原因和用量，也会把流式返回的片段按顺序拼回完整正文",
+        "能读懂 prompt_tokens、completion_tokens 和 total_tokens，并知道本课教学接口的计数规则和真实接口可能不同"
+      ],
+      "summary": "第一次调用模型接口：看懂请求与响应、消息角色、流式输出和用量统计"
+    },
+    {
+      "id": "lesson-04",
+      "kind": "lesson",
+      "number": 4,
+      "title": "大模型基础",
+      "stage": "第一阶段 · 基础与整体框架",
+      "image": {
+        "src": "content/course/lesson-04.png",
+        "width": 2160,
+        "height": 56319
+      },
+      "page": "content/course/lesson-04.page.html",
+      "goals": [
+        "说清 token 是什么，能用分词器亲眼看到一段中文和数据被切成了哪些 token，并知道不同分词器切出来的结果不同",
+        "理解上下文窗口是模型一次能处理的 token 总量，会估算一次请求的输入占多少，并给输出留出空间",
+        "理解模型是一个 token 一个 token 生成回答的，解释温度和 top_p 怎样改变下一个 token 的选择，以及它们各自的适用情况",
+        "说清幻觉是什么、常见的来源有哪些，以及为什么「把数据给它」「让它给出依据」「让程序来算」能降低幻觉但不能保证消除"
+      ],
+      "summary": "围绕「本月入组进度落后的中心有哪些」，用一个连续的例子讲清 token、上下文窗口、采样参数和幻觉"
+    },
+    {
       "id": "lesson-03",
       "kind": "lesson",
       "number": 3,
@@ -97,11 +154,11 @@
       "image": {
         "src": "content/course/lesson-03.png",
         "width": 2160,
-        "height": 68387
+        "height": 69553
       },
       "page": "content/course/lesson-03.page.html",
       "goals": [
-        "为项目建立独立的虚拟环境，说清依赖为什么要隔离，以及 venv + pip 与 uv 各自适合什么情况",
+        "为项目建立独立的虚拟环境，说清依赖为什么要隔离，并用 Python 自带的 venv 和 pip 管理依赖",
         "用列表和字典存下一份中心数据，并解释从 CSV 读出来的数字为什么是字符串",
         "写出带类型标注的函数来计算入组率、筛选落后中心，分清返回值和打印，并知道类型标注本身不会在运行时强制检查",
         "把程序拆成模块和包，理解导入时 Python 去哪里找模块，以及 if __name__ == \"__main__\": 的作用"
@@ -162,5 +219,50 @@
       "summary": "从认识 Agent 开始，一步步做出一个临床数据 BI 分析助手"
     }
   ],
-  "glossary": "content/glossary-history.md"
+  "glossary": "content/glossary-history.md",
+  "english": {
+    "days": [
+      {
+        "id": "2026-12-25",
+        "date": "2026-12-25",
+        "weekday": "星期五",
+        "day": 2,
+        "title": "第 2 天 · 缺陷、验收与项目基线",
+        "file": "content/english/2026-12-25.json",
+        "words": [
+          "defect",
+          "regression",
+          "acceptance",
+          "specification",
+          "iteration",
+          "migration",
+          "deliverable",
+          "baseline",
+          "budget",
+          "communication"
+        ]
+      },
+      {
+        "id": "2026-12-24",
+        "date": "2026-12-24",
+        "weekday": "星期四",
+        "day": 1,
+        "title": "第 1 天 · 需求、干系人与项目基础",
+        "file": "content/english/2026-12-24.json",
+        "words": [
+          "requirement",
+          "configuration",
+          "dashboard",
+          "integration",
+          "deploy",
+          "stakeholder",
+          "scope",
+          "procurement",
+          "constraint",
+          "milestone"
+        ]
+      }
+    ],
+    "wordIndex": "content/english/word-index.json"
+  }
 }

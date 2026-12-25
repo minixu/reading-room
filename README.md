@@ -1,16 +1,18 @@
 # 阅览室
 
-Mini 的阅读网站，收录 **AI 前沿简报** 和 **Agent 开发课**。页面为简体中文，简报和课程都用网页排版阅读，文字可以选中复制。
+Mini 的阅读网站，收录 **AI 前沿简报**、**Agent 开发课** 和 **每日英语**。页面为简体中文，简报和课程都用网页排版阅读，文字可以选中复制。
 
 ## 本地打开
 
-在项目根目录启动静态服务：
+直接用浏览器打开 `index.html` 即可。文字内容已经写进 `js/content-data.js`，不需要启动网页服务。
+
+新增或修改简报、课程、名词解释、每日英语之后，运行：
 
 ```bash
-python3 -m http.server 4173 --bind 127.0.0.1
+python3 ops/bundle-content.py
 ```
 
-浏览器访问 `http://127.0.0.1:4173`。
+这样 `js/content-data.js` 会跟上最新内容。
 
 ## 每日更新
 
@@ -34,3 +36,8 @@ python3 -m http.server 4173 --bind 127.0.0.1
 刷新网站即可看到新一期。首页会自动显示日期最新的简报，以及课号最大的一课。
 
 每日更新的具体做法以 `ops/DAILY-UPDATE.md` 为准。网站上的 Agent 开发课用网页排版，不用课程长图。
+
+## 每日英语
+
+`content/english/YYYY-MM-DD.json` 是一天的 10 个单词，读音文件在 `content/english/audio/YYYY-MM-DD/`。`content/english/word-index.json` 记录已经教过的单词。清单在 `content/manifest.json` 的 `english.days`。栏目地址是 `#/english` 和 `#/english/YYYY-MM-DD`。
+
