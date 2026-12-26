@@ -151,7 +151,7 @@
  </ol></div>
 
  <div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
- <p>前两课我们认识了 Agent：它不只是回答问题，还会围绕目标调用工具、查看结果，再决定下一步。ClinSight 数据分析助手以后要回答的，就是这样一类问题：</p>
+ <p>前两课我们认识了 Agent：它不只是回答问题，还会围绕目标调用工具、查看结果，再决定下一步。数据可视化助手以后要回答的，就是这样一类问题：</p>
  <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？」</span></div>
  <p>这个问题听起来是在考大模型，但在模型开口之前，有一件事必须先有人做对：<strong>把中心数据存起来，把入组率算出来</strong>。如果这一步用错了数据结构、把字符串当成数字去除、或者函数其实什么都没返回，那么不管模型多聪明，后面拿到的都是错的或者空的结果。到了第三阶段，我们会把这类计算包装成模型可以调用的「工具」；工具里面跑的，就是本课这样的 Python 代码。</p>
  <p>所以这一课先不碰模型，只做一件事：<strong>用 Python 写一个小程序，读入一份中心入组数据，算出每个中心的入组率，找出落后的中心</strong>。我们会从头走到尾，依次经过四个主题：先准备一个独立的运行环境（环境与依赖），再用合适的结构把数据装起来（数据结构），然后把计算写成函数并标上类型（函数与类型标注），最后把代码拆成几个文件（模块）。每一步都会看到程序真实的输出，也会专门看一看做错时会发生什么。</p>
@@ -460,13 +460,13 @@ print(add_behind("S04"))</pre></div>
  <div class="tree">code/
 ├── data/
 │   └── centers.csv        <span class="tc">虚构的中心入组数据</span>
-├── clinsight/             <span class="tc">包</span>
+├── viz_assistant/             <span class="tc">包</span>
 │   ├── __init__.py        <span class="tc">空文件，表明这是一个包</span>
 │   ├── data.py            <span class="tc">模块：读取 CSV</span>
 │   └── metrics.py         <span class="tc">模块：计算入组率、筛选落后中心</span>
 ├── main.py                <span class="tc">入口：组织流程并打印结果</span>
 └── .venv/                 <span class="tc">虚拟环境</span></div>
- <div class="fig"><div class="ft">示意图 · 入口文件 main.py 从包 clinsight 的两个模块中导入函数</div>
+ <div class="fig"><div class="ft">示意图 · 入口文件 main.py 从包 viz_assistant 的两个模块中导入函数</div>
   <div class="mods">
    <div class="mbox" style="--c:#2f6db5;--bg:#f4f8fd"><b>main.py</b><span>读取命令行参数<br>调用函数、打印结果<br><code>if __name__ == "__main__":</code></span></div>
    <svg width="60" height="230" viewBox="0 0 60 230" aria-hidden="true">
@@ -474,19 +474,19 @@ print(add_behind("S04"))</pre></div>
     <path d="M60 176 H32 V115" fill="none" stroke="#6b46c1" stroke-width="2.5"/>
     <path d="M12 108 L3 115 L12 122 Z" fill="#6b46c1"/>
    </svg>
-   <div class="pkg"><div class="ph">clinsight /</div>
+   <div class="pkg"><div class="ph">viz_assistant /</div>
     <div class="mbox" style="--c:#23845a;--bg:#fff"><b>data.py</b><span><code>load_sites(path)</code>：读取 CSV，把数字列转成 int</span></div>
     <div class="mbox" style="--c:#c27a12;--bg:#fff"><b>metrics.py</b><span><code>enrollment_rate(...)</code>：计算入组率<br><code>find_behind(...)</code>：筛选并按入组率排序</span></div>
    </div>
   </div>
-  <div class="lnote">箭头从两个模块指向 main.py，表示 main.py 通过 <code>from clinsight.data import load_sites</code> 和 <code>from clinsight.metrics import enrollment_rate, find_behind</code> 使用它们。<code>metrics.py</code> 不依赖 <code>data.py</code>，可以单独测试。</div>
+  <div class="lnote">箭头从两个模块指向 main.py，表示 main.py 通过 <code>from viz_assistant.data import load_sites</code> 和 <code>from viz_assistant.metrics import enrollment_rate, find_behind</code> 使用它们。<code>metrics.py</code> 不依赖 <code>data.py</code>，可以单独测试。</div>
  </div>
- <p><code>clinsight/data.py</code> 就是第四节的 <code>load_sites</code>，<code>clinsight/metrics.py</code> 就是第七节的 <code>enrollment_rate</code> 和 <code>find_behind</code>，内容不变，只是换了位置。新写的是入口文件：</p>
- <div class="cb"><div class="cap"><span>代码</span><b>main.py</b></div><pre><span class="s">"""ClinSight 数据分析助手的第一个小程序：找出入组进度落后的中心。"""</span>
+ <p><code>viz_assistant/data.py</code> 就是第四节的 <code>load_sites</code>，<code>viz_assistant/metrics.py</code> 就是第七节的 <code>enrollment_rate</code> 和 <code>find_behind</code>，内容不变，只是换了位置。新写的是入口文件：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>main.py</b></div><pre><span class="s">"""数据可视化助手的第一个小程序：找出入组进度落后的中心。"""</span>
 <span class="k">import</span> sys
 
-<span class="k">from</span> clinsight.data <span class="k">import</span> load_sites
-<span class="k">from</span> clinsight.metrics <span class="k">import</span> enrollment_rate, find_behind
+<span class="k">from</span> viz_assistant.data <span class="k">import</span> load_sites
+<span class="k">from</span> viz_assistant.metrics <span class="k">import</span> enrollment_rate, find_behind
 
 
 <span class="k">def</span> <span class="fn">main</span>() -> None:
@@ -547,17 +547,17 @@ report.py 被执行，__name__ = report
  <p>导入时，<code>report.py</code> 里那句 <code>print</code> 照样执行了，但此时 <code>__name__</code> 是 <code>report</code>，所以 <code>if</code> 条件不成立，<code>build_report()</code> 没有被打印。如果把打印报告那一行写在 <code>if</code> 外面，那么别的文件只是想借用 <code>build_report</code>，也会顺带把报告打印出来（实际运行时确实多出了一行 <code>落后中心：S05、S02、S04</code>）。所以 <code>main.py</code> 把 <code>main()</code> 放进这个判断里：直接运行时执行，被导入时只提供函数。</p>
  <h3>导入时 Python 去哪里找模块</h3>
  <p>执行 <code>import</code> 时，Python 会按顺序在一组位置里查找模块，这组位置保存在 <code>sys.path</code> 里。用 <code>python 文件名</code> 运行脚本时，排在第一位的是<strong>这个脚本所在的目录</strong>；用 <code>python -c "..."</code> 执行一小段代码时，排在第一位的是<strong>当前所在的目录</strong>。所以「在哪个目录执行」「脚本放在哪里」会影响能不能找到模块。</p>
- <div class="cb err"><div class="cap"><span>错误示例 · 在 steps/ 目录下导入</span><b>ModuleNotFoundError</b></div><pre><span class="c"># 当前目录是 code/steps/，code/ 下才有 clinsight 包</span>
-<span class="p">$</span> ../.venv/bin/python -c "from clinsight.data import load_sites"
-ModuleNotFoundError: No module named 'clinsight'</pre></div>
- <div class="cb err"><div class="cap"><span>错误示例 · 模块名写错</span><b>ModuleNotFoundError</b></div><pre><span class="p">$</span> .venv/bin/python -c "from clinsight.loader import load_sites"
-ModuleNotFoundError: No module named 'clinsight.loader'</pre></div>
- <p>第一条是因为当前目录 <code>steps/</code> 下没有 <code>clinsight</code>，Python 在搜索路径里找不到它。第二条是在 <code>code/</code> 下执行的，包找到了，但包里没有叫 <code>loader</code> 的模块。两条报错很像，区别在于：前者连包都没找到，后者找到了包但没找到里面的模块。模块名和包名区分大小写，文件名写错一个字母也会找不到。</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · 在 steps/ 目录下导入</span><b>ModuleNotFoundError</b></div><pre><span class="c"># 当前目录是 code/steps/，code/ 下才有 viz_assistant 包</span>
+<span class="p">$</span> ../.venv/bin/python -c "from viz_assistant.data import load_sites"
+ModuleNotFoundError: No module named 'viz_assistant'</pre></div>
+ <div class="cb err"><div class="cap"><span>错误示例 · 模块名写错</span><b>ModuleNotFoundError</b></div><pre><span class="p">$</span> .venv/bin/python -c "from viz_assistant.loader import load_sites"
+ModuleNotFoundError: No module named 'viz_assistant.loader'</pre></div>
+ <p>第一条是因为当前目录 <code>steps/</code> 下没有 <code>viz_assistant</code>，Python 在搜索路径里找不到它。第二条是在 <code>code/</code> 下执行的，包找到了，但包里没有叫 <code>loader</code> 的模块。两条报错很像，区别在于：前者连包都没找到，后者找到了包但没找到里面的模块。模块名和包名区分大小写，文件名写错一个字母也会找不到。</p>
  <p>还有一种相关但不同的错误：模块找到了，文件路径却找不到。</p>
  <div class="cb err"><div class="cap"><span>错误示例 · 在 steps/ 目录下运行 main.py</span><b>FileNotFoundError</b></div><pre><span class="p">$</span> cd steps
 <span class="p">$</span> ../.venv/bin/python ../main.py
 FileNotFoundError: [Errno 2] No such file or directory: 'data/centers.csv'</pre></div>
- <p>这次导入成功了，因为 <code>main.py</code> 在 <code>code/</code> 下，Python 把 <code>code/</code> 放在搜索路径第一位，找到了 <code>clinsight</code>。失败的是打开数据文件：<code>"data/centers.csv"</code> 是<strong>相对路径</strong>，它相对于<strong>运行命令时所在的目录</strong>，而不是相对于脚本所在的目录。在 <code>steps/</code> 下运行，它找的是 <code>steps/data/centers.csv</code>，自然不存在。所以本课统一在 <code>code/</code> 目录下运行。</p>
+ <p>这次导入成功了，因为 <code>main.py</code> 在 <code>code/</code> 下，Python 把 <code>code/</code> 放在搜索路径第一位，找到了 <code>viz_assistant</code>。失败的是打开数据文件：<code>"data/centers.csv"</code> 是<strong>相对路径</strong>，它相对于<strong>运行命令时所在的目录</strong>，而不是相对于脚本所在的目录。在 <code>steps/</code> 下运行，它找的是 <code>steps/data/centers.csv</code>，自然不存在。所以本课统一在 <code>code/</code> 目录下运行。</p>
  <div class="call wrong"><div class="t">不要用标准库模块的名字命名自己的文件</div><p>如果把自己的文件命名为 <code>csv.py</code>，在它所在的目录里执行 <code>import csv</code>，Python 会先找到这个文件，而不是标准库的 <code>csv</code>。实际运行时得到：<code>AttributeError: module 'csv' has no attribute 'DictReader'</code>，错误信息后面还提示考虑重命名这个文件。同理，不要把自己的文件命名为 <code>random.py</code>、<code>types.py</code> 等。</p></div>
 
  <div class="sec" data-anchor="1" id="sec-9"><div class="n">九</div><h2>方案取舍</h2></div>
@@ -633,7 +633,7 @@ AttributeError: 'Site' object has no attribute 'enrolld'. Did you mean: 'enrolle
   <p><b class="l z">解决办法</b>计算函数用 <code>return</code> 交出结果；另外留意 <code>sort()</code>、<code>append()</code> 这类方法会原地修改列表并返回 <code>None</code>，不要写成 <code>sites = sites.sort(...)</code>。</p></div></div>
 
  <div class="pit"><div class="ph"><em>6</em><b>模块找不到，或数据文件找不到</b></div><div class="pb">
-  <p><b class="l x">现象</b><code>ModuleNotFoundError: No module named 'clinsight'</code>，或者 <code>FileNotFoundError: ... 'data/centers.csv'</code>。</p>
+  <p><b class="l x">现象</b><code>ModuleNotFoundError: No module named 'viz_assistant'</code>，或者 <code>FileNotFoundError: ... 'data/centers.csv'</code>。</p>
   <p><b class="l y">原因</b>导入时的搜索路径和脚本位置、当前目录有关；相对路径相对于运行命令时所在的目录。自己的文件与标准库模块同名时，也会导入到错误的模块。</p>
   <p><b class="l z">解决办法</b>固定在项目根目录运行入口脚本；分清是「模块没找到」还是「文件没找到」；不要用 <code>csv.py</code> 这类标准库名字命名自己的文件。</p></div></div>
 
@@ -702,7 +702,7 @@ AttributeError: 'Site' object has no attribute 'enrolld'. Did you mean: 'enrolle
 
  <div class="think" data-anchor="1" id="sec-think">
   <span class="lab">思考题 · 留给你自己想</span>
-  <p>以后 ClinSight 数据分析助手会把「找出落后中心」包装成模型可以调用的工具。如果传给工具的数据里，目标入组数是字符串 "0"，或者某个中心缺少 enrolled 字段，你希望这个工具怎样表现？哪些检查应该放在读取数据的地方，哪些应该放在计算的函数里？</p>
+  <p>以后数据可视化助手会把「找出落后中心」包装成模型可以调用的工具。如果传给工具的数据里，目标入组数是字符串 "0"，或者某个中心缺少 enrolled 字段，你希望这个工具怎样表现？哪些检查应该放在读取数据的地方，哪些应该放在计算的函数里？</p>
   <small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
  </div>
 

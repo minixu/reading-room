@@ -171,7 +171,7 @@
       "image": {
         "src": "content/course/lesson-04.png",
         "width": 2160,
-        "height": 56319
+        "height": 56237
       },
       "page": "content/course/lesson-04.page.html",
       "goals": [
@@ -247,13 +247,13 @@
       "image": {
         "src": "content/course/outline.png",
         "width": 2160,
-        "height": 9697
+        "height": 12449
       },
       "page": "content/course/outline.page.html",
       "goals": [
-        "从认识 Agent 开始，一步步做出一个临床数据 BI 分析助手"
+        "从认识 Agent 开始，一步步做出一个数据可视化助手，第 41 课起精读开源项目"
       ],
-      "summary": "从认识 Agent 开始，一步步做出一个临床数据 BI 分析助手"
+      "summary": "从认识 Agent 开始，一步步做出一个数据可视化助手，第 41 课起精读开源项目"
     }
   ],
   "glossary": "content/glossary-history.md",

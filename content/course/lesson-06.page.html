@@ -214,7 +214,7 @@
   </ol></div>
 
   <div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
-  <p>上一课我们已经能发出一次模型接口请求，也读得懂返回里的正文、结束原因和用量。可是，请求里的 <code>messages</code> 到底该写什么，还没有认真设计。ClinSight 数据分析助手面对的，仍然是同一个问题：</p>
+  <p>上一课我们已经能发出一次模型接口请求，也读得懂返回里的正文、结束原因和用量。可是，请求里的 <code>messages</code> 到底该写什么，还没有认真设计。数据可视化助手面对的，仍然是同一个问题：</p>
   <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？请给出依据。」</span></div>
   <p>数据仍是那份虚构的中心入组表，口径也不变：<strong>入组率 = 实际入组数 ÷ 目标入组数</strong>，<strong>入组率低于 80% 的中心算作「落后」</strong>。按这个口径，正确答案应当是 S05（44.4%）、S02（56.0%）、S04（65.0%），一共 3 个，并且最好按入组率从低到高排列，写出可核对的算式。</p>
   <table class="dt">
@@ -251,7 +251,7 @@ HTTP 200 teaching_case= empty
   <p>指令回答两个问题：助手扮演什么角色，这一次任务是什么。没有指令时，模型只能从用户那句口语里猜。猜错了，就会变成闲聊式建议，而不是按数据做判断。</p>
   <p>本课给「仅指令」案例写的 system 是：</p>
   <div class="cb"><div class="cap"><span>system · 仅指令</span><b>INSTRUCTION</b></div>
-<pre>你是 ClinSight 数据分析助手。
+<pre>你是数据可视化助手。
 任务：根据用户提供的中心入组数据，找出入组进度落后的中心，并给出依据。</pre></div>
   <p><code>user</code> 这边不再只丢一句话，而是带上 CSV 数据和原问题。程序实际发出去后，教学接口返回：</p>
   <div class="cb out"><div class="cap"><span>返回</span><b>teaching_case=instruction</b></div>
