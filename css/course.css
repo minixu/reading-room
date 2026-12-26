@@ -1384,9 +1384,16 @@
 .course-doc .rg .ar {
   display: none;
 }
+/* 窄屏单列：源文件为蛇形顺序 一 二 三 六 五 四 七 八 九，这里排回一到九。 */
+.course-doc .road .rg:nth-child(1) { order: 1; }
+.course-doc .road .rg:nth-child(2) { order: 2; }
+.course-doc .road .rg:nth-child(3) { order: 3; }
 .course-doc .road .rg:nth-child(4) { order: 6; }
 .course-doc .road .rg:nth-child(5) { order: 5; }
 .course-doc .road .rg:nth-child(6) { order: 4; }
+.course-doc .road .rg:nth-child(7) { order: 7; }
+.course-doc .road .rg:nth-child(8) { order: 8; }
+.course-doc .road .rg:nth-child(9) { order: 9; }
 
 .course-doc table.ex {
   width: 100%;

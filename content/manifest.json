@@ -223,6 +223,26 @@
   "english": {
     "days": [
       {
+        "id": "2026-12-26",
+        "date": "2026-12-26",
+        "weekday": "星期六",
+        "day": 3,
+        "title": "第 3 天 · 原型、依赖与应急准备",
+        "file": "content/english/2026-12-26.json",
+        "words": [
+          "prototype",
+          "validation",
+          "rollback",
+          "compatibility",
+          "permission",
+          "dependency",
+          "assumption",
+          "feasibility",
+          "mitigation",
+          "contingency"
+        ]
+      },
+      {
         "id": "2026-12-25",
         "date": "2026-12-25",
         "weekday": "星期五",

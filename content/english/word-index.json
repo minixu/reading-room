@@ -80,6 +80,46 @@
     {
       "word": "communication",
       "date": "2026-12-25"
+    },
+    {
+      "word": "prototype",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "validation",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "rollback",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "compatibility",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "permission",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "dependency",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "assumption",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "feasibility",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "mitigation",
+      "date": "2026-12-26"
+    },
+    {
+      "word": "contingency",
+      "date": "2026-12-26"
     }
   ]
 }

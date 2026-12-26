@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-26",
+  "date": "2026-12-26",
+  "weekday": "星期六",
+  "day": 3,
+  "title": "第 3 天 · 原型、依赖与应急准备",
+  "words": [
+    {
+      "word": "prototype",
+      "ipa": "/ˈproʊtətaɪp/",
+      "pos": "n. 名词",
+      "zh": "原型",
+      "note": "正式开发之前，先做出来给大家看效果、确认需求的样品，就叫原型。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "product prototype",
+          "zh": "产品原型",
+          "ex": "This is a product prototype.",
+          "exZh": "这是一个产品原型。",
+          "audio": "content/english/audio/2026-12-26/01-prototype-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/01-prototype-c1-ex.mp3"
+        },
+        {
+          "en": "prototype review",
+          "zh": "原型评审",
+          "ex": "The prototype review is today.",
+          "exZh": "原型评审在今天。",
+          "audio": "content/english/audio/2026-12-26/01-prototype-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/01-prototype-c2-ex.mp3"
+        },
+        {
+          "en": "build a prototype",
+          "zh": "做一个原型",
+          "ex": "We will build a prototype.",
+          "exZh": "我们会做一个原型。",
+          "audio": "content/english/audio/2026-12-26/01-prototype-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/01-prototype-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/01-prototype.mp3"
+    },
+    {
+      "word": "validation",
+      "ipa": "/ˌvælɪˈdeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "验证",
+      "note": "检查做出来的东西是不是符合要求、能不能正确使用，就叫验证。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data validation",
+          "zh": "数据验证",
+          "ex": "Please run data validation.",
+          "exZh": "请做一次数据验证。",
+          "audio": "content/english/audio/2026-12-26/02-validation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/02-validation-c1-ex.mp3"
+        },
+        {
+          "en": "requirement validation",
+          "zh": "需求验证",
+          "ex": "Requirement validation starts today.",
+          "exZh": "需求验证今天开始。",
+          "audio": "content/english/audio/2026-12-26/02-validation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/02-validation-c2-ex.mp3"
+        },
+        {
+          "en": "validation rule",
+          "zh": "验证规则",
+          "ex": "Check the validation rule.",
+          "exZh": "请检查验证规则。",
+          "audio": "content/english/audio/2026-12-26/02-validation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/02-validation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/02-validation.mp3"
+    },
+    {
+      "word": "rollback",
+      "ipa": "/ˈroʊlbæk/",
+      "pos": "n. 名词",
+      "zh": "回滚",
+      "note": "发布出了问题以后，把系统退回到上一个能正常使用的版本，就叫回滚。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "rollback plan",
+          "zh": "回滚方案",
+          "ex": "Please prepare a rollback plan.",
+          "exZh": "请准备一份回滚方案。",
+          "audio": "content/english/audio/2026-12-26/03-rollback-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/03-rollback-c1-ex.mp3"
+        },
+        {
+          "en": "perform a rollback",
+          "zh": "执行一次回滚",
+          "ex": "We performed a rollback.",
+          "exZh": "我们执行了一次回滚。",
+          "audio": "content/english/audio/2026-12-26/03-rollback-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/03-rollback-c2-ex.mp3"
+        },
+        {
+          "en": "rollback to the previous version",
+          "zh": "回滚到上一个版本",
+          "ex": "Rollback to the previous version.",
+          "exZh": "回滚到上一个版本。",
+          "audio": "content/english/audio/2026-12-26/03-rollback-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/03-rollback-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/03-rollback.mp3"
+    },
+    {
+      "word": "compatibility",
+      "ipa": "/kəmˌpætəˈbɪləti/",
+      "pos": "n. 名词",
+      "zh": "兼容性",
+      "note": "不同的浏览器、设备或版本能不能正常一起使用，说的就是兼容性。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "browser compatibility",
+          "zh": "浏览器兼容性",
+          "ex": "Check browser compatibility.",
+          "exZh": "请检查浏览器兼容性。",
+          "audio": "content/english/audio/2026-12-26/04-compatibility-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/04-compatibility-c1-ex.mp3"
+        },
+        {
+          "en": "mobile compatibility",
+          "zh": "移动端兼容性",
+          "ex": "Mobile compatibility is important.",
+          "exZh": "移动端兼容性很重要。",
+          "audio": "content/english/audio/2026-12-26/04-compatibility-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/04-compatibility-c2-ex.mp3"
+        },
+        {
+          "en": "compatibility issue",
+          "zh": "兼容性问题",
+          "ex": "We found a compatibility issue.",
+          "exZh": "我们发现了一个兼容性问题。",
+          "audio": "content/english/audio/2026-12-26/04-compatibility-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/04-compatibility-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/04-compatibility.mp3"
+    },
+    {
+      "word": "permission",
+      "ipa": "/pərˈmɪʃn/",
+      "pos": "n. 名词",
+      "zh": "权限；许可",
+      "note": "系统里谁能查看、谁能修改，由权限来决定。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "user permission",
+          "zh": "用户权限",
+          "ex": "Please check the user permission.",
+          "exZh": "请检查用户权限。",
+          "audio": "content/english/audio/2026-12-26/05-permission-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/05-permission-c1-ex.mp3"
+        },
+        {
+          "en": "edit permission",
+          "zh": "编辑权限",
+          "ex": "I do not have edit permission.",
+          "exZh": "我没有编辑权限。",
+          "audio": "content/english/audio/2026-12-26/05-permission-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/05-permission-c2-ex.mp3"
+        },
+        {
+          "en": "permission settings",
+          "zh": "权限设置",
+          "ex": "Open the permission settings.",
+          "exZh": "打开权限设置。",
+          "audio": "content/english/audio/2026-12-26/05-permission-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/05-permission-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/05-permission.mp3"
+    },
+    {
+      "word": "dependency",
+      "ipa": "/dɪˈpendənsi/",
+      "pos": "n. 名词",
+      "zh": "依赖；依赖关系",
+      "note": "一件事要等另一件事做完才能开始，这两件事之间就有依赖关系。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "task dependency",
+          "zh": "任务依赖",
+          "ex": "This task dependency is important.",
+          "exZh": "这个任务依赖很重要。",
+          "audio": "content/english/audio/2026-12-26/06-dependency-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/06-dependency-c1-ex.mp3"
+        },
+        {
+          "en": "external dependency",
+          "zh": "外部依赖",
+          "ex": "We have an external dependency.",
+          "exZh": "我们有一个外部依赖。",
+          "audio": "content/english/audio/2026-12-26/06-dependency-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/06-dependency-c2-ex.mp3"
+        },
+        {
+          "en": "dependency list",
+          "zh": "依赖清单",
+          "ex": "Please update the dependency list.",
+          "exZh": "请更新依赖清单。",
+          "audio": "content/english/audio/2026-12-26/06-dependency-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/06-dependency-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/06-dependency.mp3"
+    },
+    {
+      "word": "assumption",
+      "ipa": "/əˈsʌmpʃn/",
+      "pos": "n. 名词",
+      "zh": "假设",
+      "note": "项目管理里，还没有被证实、但先当作成立的条件，叫假设。如果假设后来不成立，就可能带来风险。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project assumption",
+          "zh": "项目假设",
+          "ex": "This is a project assumption.",
+          "exZh": "这是一个项目假设。",
+          "audio": "content/english/audio/2026-12-26/07-assumption-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/07-assumption-c1-ex.mp3"
+        },
+        {
+          "en": "key assumption",
+          "zh": "关键假设",
+          "ex": "Please check the key assumption.",
+          "exZh": "请检查这个关键假设。",
+          "audio": "content/english/audio/2026-12-26/07-assumption-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/07-assumption-c2-ex.mp3"
+        },
+        {
+          "en": "assumption log",
+          "zh": "假设日志（记录各项假设的清单）",
+          "ex": "Update the assumption log.",
+          "exZh": "请更新假设日志。",
+          "audio": "content/english/audio/2026-12-26/07-assumption-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/07-assumption-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/07-assumption.mp3"
+    },
+    {
+      "word": "feasibility",
+      "ipa": "/ˌfiːzəˈbɪləti/",
+      "pos": "n. 名词",
+      "zh": "可行性",
+      "note": "一件事能不能做成、值不值得做，就是它的可行性。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "feasibility study",
+          "zh": "可行性研究",
+          "ex": "The feasibility study is done.",
+          "exZh": "可行性研究完成了。",
+          "audio": "content/english/audio/2026-12-26/08-feasibility-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/08-feasibility-c1-ex.mp3"
+        },
+        {
+          "en": "technical feasibility",
+          "zh": "技术可行性",
+          "ex": "Check the technical feasibility.",
+          "exZh": "请检查技术可行性。",
+          "audio": "content/english/audio/2026-12-26/08-feasibility-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/08-feasibility-c2-ex.mp3"
+        },
+        {
+          "en": "feasibility analysis",
+          "zh": "可行性分析",
+          "ex": "We need a feasibility analysis.",
+          "exZh": "我们需要一份可行性分析。",
+          "audio": "content/english/audio/2026-12-26/08-feasibility-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/08-feasibility-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/08-feasibility.mp3"
+    },
+    {
+      "word": "mitigation",
+      "ipa": "/ˌmɪtɪˈɡeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "缓解；减轻",
+      "note": "在问题或风险真正造成损失之前，先采取措施，让它更不容易发生、影响也更小，就叫缓解。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "risk mitigation",
+          "zh": "风险缓解",
+          "ex": "Risk mitigation starts now.",
+          "exZh": "风险缓解现在开始。",
+          "audio": "content/english/audio/2026-12-26/09-mitigation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/09-mitigation-c1-ex.mp3"
+        },
+        {
+          "en": "mitigation plan",
+          "zh": "缓解计划",
+          "ex": "Please write a mitigation plan.",
+          "exZh": "请写一份缓解计划。",
+          "audio": "content/english/audio/2026-12-26/09-mitigation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/09-mitigation-c2-ex.mp3"
+        },
+        {
+          "en": "mitigation action",
+          "zh": "缓解措施",
+          "ex": "This is a mitigation action.",
+          "exZh": "这是一项缓解措施。",
+          "audio": "content/english/audio/2026-12-26/09-mitigation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/09-mitigation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/09-mitigation.mp3"
+    },
+    {
+      "word": "contingency",
+      "ipa": "/kənˈtɪndʒənsi/",
+      "pos": "n. 名词",
+      "zh": "应急；意外情况",
+      "note": "为可能发生的意外提前做的准备，比如留出备用的时间或资金。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "contingency plan",
+          "zh": "应急计划",
+          "ex": "Please prepare a contingency plan.",
+          "exZh": "请准备一份应急计划。",
+          "audio": "content/english/audio/2026-12-26/10-contingency-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-26/10-contingency-c1-ex.mp3"
+        },
+        {
+          "en": "contingency reserve",
+          "zh": "应急储备",
+          "ex": "Keep a contingency reserve.",
+          "exZh": "保留一笔应急储备。",
+          "audio": "content/english/audio/2026-12-26/10-contingency-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-26/10-contingency-c2-ex.mp3"
+        },
+        {
+          "en": "contingency budget",
+          "zh": "应急预算",
+          "ex": "The contingency budget is small.",
+          "exZh": "应急预算不多。",
+          "audio": "content/english/audio/2026-12-26/10-contingency-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-26/10-contingency-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-26/10-contingency.mp3"
+    }
+  ]
+}
