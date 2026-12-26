@@ -5,6 +5,28 @@
   },
   "briefings": [
     {
+      "id": "2026-12-26",
+      "date": "2026-12-26",
+      "weekday": "星期六",
+      "title": "AI 前沿简报",
+      "pages": [
+        {
+          "src": "content/briefings/2026-12-26/page-1.png",
+          "width": 1600,
+          "height": 3478,
+          "label": "第 1 版"
+        },
+        {
+          "src": "content/briefings/2026-12-26/page-2.png",
+          "width": 1600,
+          "height": 3586,
+          "label": "第 2 版"
+        }
+      ],
+      "sources": "content/briefings/2026-12-26/sources.md",
+      "html": "content/briefings/2026-12-26/paper.html"
+    },
+    {
       "id": "2026-12-25",
       "date": "2026-12-25",
       "weekday": "星期五",
@@ -110,6 +132,21 @@
     }
   ],
   "course": [
+    {
+      "id": "lesson-06",
+      "kind": "lesson",
+      "number": 6,
+      "title": "提示词设计",
+      "stage": "第二阶段 · 提示词与结构化输出",
+      "page": "content/course/lesson-06.page.html",
+      "goals": [
+        "能把提示词拆成指令、约束、示例、输出要求四块，并说明每一块各自管什么",
+        "会把这四块写进 messages，并说清为什么不要只丢一句模糊的用户提问",
+        "能对照同一问题的几种提示词，指出哪种更容易跑偏，哪种更容易得到可核对的结果",
+        "知道提示词不能代替程序侧校验，也知道示例和约束互相打架时会出什么问题"
+      ],
+      "summary": "提示词设计：用指令、约束、示例、输出要求把同一问题一步步写清楚"
+    },
     {
       "id": "lesson-05",
       "kind": "lesson",

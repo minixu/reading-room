@@ -1,0 +1,414 @@
+<article class="course-doc course-lesson-06">
+<style>
+/* 第 6 课页面专用样式：全部限定在 .course-lesson-06 内，不影响第 1、2 课 */
+.course-lesson-06{--l6-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-06 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-06 .body > p strong{color:#1d2433}
+.course-lesson-06 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-06 code{font-family:var(--l6-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-06 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-06 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-06 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-06 .cb .cap b{font-family:var(--l6-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-06 .cb pre{margin:0;font-family:var(--l6-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-06 .cb.term{border-color:#1b2745}
+.course-lesson-06 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-06 .cb.term .cap b{color:#f6c970}
+.course-lesson-06 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-06 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-06 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-06 .cb.err{border-color:#e6bcb8}
+.course-lesson-06 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-06 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-06 .p{color:#f2b84b;user-select:none}
+.course-lesson-06 .c{color:#7d8aa3}
+.course-lesson-06 .k{color:#8a4fc4}
+.course-lesson-06 .s{color:#b5651d}
+.course-lesson-06 .fn{color:#2b6cb0}
+.course-lesson-06 .term .c{color:#8d9ab5}
+.course-lesson-06 .term .k{color:#c9a3f5}
+.course-lesson-06 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-06 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-06 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-06 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-06 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-06 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-06 table.dt td.num,.course-lesson-06 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-06 table.dt td.mono{font-family:var(--l6-mono);color:#1d2f5c}
+.course-lesson-06 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-06 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-06 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-06 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-06 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-06 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-06 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-06 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-06 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-06 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-06 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-06 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-06 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-06 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-06 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-06 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l6-mono)}
+.course-lesson-06 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-06 .envrow span:first-child{font-family:var(--l6-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-06 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-06 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-06 .lod{display:flex;align-items:stretch}
+.course-lesson-06 .lvar{align-self:center;font-family:var(--l6-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-06 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-06 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-06 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-06 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-06 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l6-mono);font-size:13px;padding:2px 0}
+.course-lesson-06 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l6-mono);font-size:12px;line-height:1.65}
+.course-lesson-06 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-06 .li dl div:last-child{border-bottom:0}
+.course-lesson-06 .li dl dt{color:#6b46c1}
+.course-lesson-06 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-06 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-06 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-06 .mods > svg{width:60px;height:230px}
+.course-lesson-06 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-06 .mbox b{display:block;font-family:var(--l6-mono);font-size:15px;color:var(--c)}
+.course-lesson-06 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-06 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-06 .pkg .ph{font-family:var(--l6-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-06 .pkg .mbox{margin-top:8px}
+.course-lesson-06 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-06 .tree{margin:4px 0 16px;font-family:var(--l6-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-06 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-06 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-06 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-06 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-06 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-06 .pit .pb{padding:12px 16px 2px}
+.course-lesson-06 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-06 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-06 .pit .pb p b.x{background:#b3402f}
+.course-lesson-06 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-06 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-06 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-06 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-06 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-06 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-06 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-06 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-06 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-06 .crit li{margin-bottom:3px}
+.course-lesson-06 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-06 .body{padding:0 28px}
+  .course-lesson-06 .body > p{font-size:16.5px}
+  .course-lesson-06 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-06 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-06 .lod{flex-direction:column;gap:6px}
+  .course-lesson-06 .lvar{align-self:flex-start}
+  .course-lesson-06 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-06 .envs{grid-template-columns:1fr}
+  .course-lesson-06 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-06 .mods > svg{display:none}
+  .course-lesson-06 .mods::after{content:none}
+  .course-lesson-06 table.dt th,.course-lesson-06 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-06 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-06 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-06 .tree .tc::before{content:"— "}
+  .course-lesson-06 .tw{overflow:visible}
+  .course-lesson-06 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-06 table.cmp tr{display:block}
+  .course-lesson-06 table.cmp tr:first-child{display:none}
+  .course-lesson-06 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-06 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-06 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-06 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+
+
+.course-lesson-06 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-06 .body > p strong{color:#1d2433}
+.course-lesson-06 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-06 code{font-family:var(--l6-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-06 pre code{background:none;padding:0}
+.course-lesson-06 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-06 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-06 .cb .cap b{font-family:var(--l6-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-06 .cb pre{margin:0;font-family:var(--l6-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-06 .cb.term{border-color:#1b2745}
+.course-lesson-06 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-06 .cb.term .cap b{color:#f6c970}
+.course-lesson-06 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-06 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-06 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-06 .p{color:#f2b84b;user-select:none}
+.course-lesson-06 .c{color:#7d8aa3}
+.course-lesson-06 .k{color:#8a4fc4}
+.course-lesson-06 .s{color:#b5651d}
+.course-lesson-06 .fn{color:#2b6cb0}
+.course-lesson-06 .term .c{color:#8d9ab5}
+.course-lesson-06 .term .k{color:#c9a3f5}
+.course-lesson-06 .term .s{color:#f0b37e}
+.course-lesson-06 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-06 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-06 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-06 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-06 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-06 table.dt td.num,.course-lesson-06 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-06 table.dt td.mono{font-family:var(--l6-mono);color:#1d2f5c}
+.course-lesson-06 table.dt tr.low td{background:#fdf3f1}
+.course-lesson-06 table.dt td.low{color:#b3402f;font-weight:700}
+.course-lesson-06 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-06 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-06 table.cmp td{padding:8px 12px;border-top:1px solid #ece7dc;vertical-align:top}
+.course-lesson-06 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 4px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c,#2f6db5)}
+.course-lesson-06 .call .t{font-weight:700;font-size:15px;color:var(--c,#2f6db5);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-06 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-06 .pit{margin:8px 0 14px;border-radius:14px;padding:12px 16px;background:#fff;border:1px solid #ece7dc}
+.course-lesson-06 .pit p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.course-lesson-06 .pit .l{display:inline-block;min-width:4.5em;font-weight:700;margin-right:6px}
+.course-lesson-06 .pit .x{color:#b3402f}
+.course-lesson-06 .pit .y{color:#9a7b3c}
+.course-lesson-06 .pit .z{color:#2f6db5}
+.course-lesson-06 .sum{margin:8px 0 18px;border-radius:14px;padding:8px 16px;background:#f7f9fd;border:1px solid #d9e4f3}
+.course-lesson-06 .sum p{margin:10px 0;font-size:15px;line-height:1.8}
+.course-lesson-06 .hw-steps{margin:8px 0 14px 1.2em;padding:0}
+.course-lesson-06 .hw-steps li{margin:0 0 8px;font-size:15px;line-height:1.75}
+.course-lesson-06 .crit{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#f7f9fd;border:1px solid #d9e4f3}
+.course-lesson-06 .crit ul{margin:8px 0 0 1.1em;padding:0}
+.course-lesson-06 .crit li{margin:0 0 6px;font-size:15px;line-height:1.7}
+.course-lesson-06 .tree{font-family:var(--l6-mono);font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;background:#fbfaf6;border:1px solid #e3dccf;border-radius:12px;padding:12px 14px;margin:8px 0 16px}
+.course-lesson-06 .tree .tc{color:#5b6575}
+@container (max-width: 599px){
+  .course-lesson-06 table.cmp{min-width:0}
+  .course-lesson-06 table.cmp thead{display:none}
+  .course-lesson-06 table.cmp tr{display:block;border-top:1px solid #ece7dc;padding:8px 0}
+  .course-lesson-06 table.cmp td{display:block;border:0;padding:4px 12px}
+  .course-lesson-06 table.cmp td:not(:first-child)::before{content:attr(data-label) "：";font-weight:700;color:#1d2f5c}
+}
+
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>提示词设计</h1>
+</div>
+<div class="body">
+  <div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol>
+   <li><em>1</em><span>能把提示词拆成指令、约束、示例、输出要求四块，并说明每一块各自管什么</span></li>
+   <li><em>2</em><span>会把这四块写进 messages，并说清为什么不要只丢一句模糊的用户提问</span></li>
+   <li><em>3</em><span>能对照同一问题的几种提示词，指出哪种更容易跑偏，哪种更容易得到可核对的结果</span></li>
+   <li><em>4</em><span>知道提示词不能代替程序侧校验，也知道示例和约束互相打架时会出什么问题</span></li>
+  </ol></div>
+
+  <div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
+  <p>上一课我们已经能发出一次模型接口请求，也读得懂返回里的正文、结束原因和用量。可是，请求里的 <code>messages</code> 到底该写什么，还没有认真设计。ClinSight 数据分析助手面对的，仍然是同一个问题：</p>
+  <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？请给出依据。」</span></div>
+  <p>数据仍是那份虚构的中心入组表，口径也不变：<strong>入组率 = 实际入组数 ÷ 目标入组数</strong>，<strong>入组率低于 80% 的中心算作「落后」</strong>。按这个口径，正确答案应当是 S05（44.4%）、S02（56.0%）、S04（65.0%），一共 3 个，并且最好按入组率从低到高排列，写出可核对的算式。</p>
+  <table class="dt">
+   <caption>虚构数据 · data/centers.csv</caption>
+   <tr><th>中心</th><th>名称</th><th class="num">目标入组</th><th class="num">实际入组</th><th class="num">入组率</th></tr>
+   <tr><td class="mono">S01</td><td>虚构中心甲</td><td class="num">40</td><td class="num">36</td><td class="num">90.0%</td></tr>
+   <tr class="low"><td class="mono">S02</td><td>虚构中心乙</td><td class="num">50</td><td class="num">28</td><td class="num low">56.0%</td></tr>
+   <tr><td class="mono">S03</td><td>虚构中心丙</td><td class="num">30</td><td class="num">30</td><td class="num">100.0%</td></tr>
+   <tr class="low"><td class="mono">S04</td><td>虚构中心丁</td><td class="num">60</td><td class="num">39</td><td class="num low">65.0%</td></tr>
+   <tr class="low"><td class="mono">S05</td><td>虚构中心戊</td><td class="num">45</td><td class="num">20</td><td class="num low">44.4%</td></tr>
+  </table>
+  <p>如果程序几乎不写开发者指令，只把用户那句话发出去，会发生什么？我们先看一次「空提示」的结果。本课继续使用本地<strong>教学接口</strong>，地址换成 <code>http://127.0.0.1:8766/v1/chat/completions</code>。它<strong>不是大模型</strong>，也不会根据数据推理。它只根据我们事先放进文本里的教学标记，返回对应的预写回答，用来对照「提示词缺了哪一块时，典型会错成什么样」。真实模型的具体措辞会不同，但下面这些失败类型在真实调用里同样常见。</p>
+  <div class="cb term"><div class="cap"><span>终端</span><b>python steps/02_compare_cases.py · 空提示</b></div>
+<pre>空提示
+HTTP 200 teaching_case= empty
+回答：
+最近不少中心进度一般。建议关注 S06、S08，必要时也可以再看看 S01 的入组情况。</pre></div>
+  <p>对照正确答案，这段回答至少坏在三处。第一，数据表里根本没有 S06、S08，它却写出来了，这就是在编造。第二，S01 的入组率是 90.0%，并不落后，却被「建议关注」。第三，它没有给出任何可核对的入组率算式，只剩含糊建议。程序如果把这段文字直接展示给业务同事，同事无法判断依据；如果再拿去自动汇总，错误还会被放大。</p>
+  <p>这一课要做的，就是沿着这一个问题，把提示词从「几乎空白」补到「指令 + 约束 + 示例 + 输出要求」齐全。每补一块，就再看一次返回，说明模型或教学接口「看到了什么、产出了什么、为什么还不够」。最后讨论方案取舍和常见工程坑。</p>
+
+  <div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>提示词在请求里是什么</h2></div>
+  <p>在聊天产品里，你感觉自己只打了一句话。在程序里，发出去的是 <code>messages</code> 数组。数组里通常至少有两类内容：</p>
+  <div class="tw"><table class="cmp">
+   <tr><th>放哪里</th><th>谁写的</th><th>本课里放什么</th></tr>
+   <tr><td><code>system</code></td><td data-label="谁写的">开发者</td><td data-label="本课里放什么">指令、约束、示例、输出要求</td></tr>
+   <tr><td><code>user</code></td><td data-label="谁写的">用户或程序代用户拼好</td><td data-label="本课里放什么">当次数据 + 当次问题</td></tr>
+  </table></div>
+  <p>提示词设计，主要就是设计开发者写进请求里的那部分，以及决定数据和问题怎样放进 <code>user</code>。它不是另起一个神秘文件格式。上一课学过：多轮对话要把 <code>assistant</code> 的上一轮回答再塞回去；这一课还没到多轮策略，先把「第一轮该怎样写清楚」做稳。</p>
+  <p>本课五个案例都会在 <code>system</code> 里带一个教学标记，例如 <code>【教学案例：空提示】</code>。教学接口<strong>只看标记</strong>决定返回哪一段预写回答，并不理解中文约束。标记是为了让五种对照可重复，不是真实项目里的写法。真实项目不会、也不该依赖这种标记。</p>
+  <div class="call why"><div class="t">为什么还要用教学接口</div>
+   <p>提示词改好改坏，真实模型每次措辞都可能略有差别，不方便一课一课核对。教学接口把「缺指令 / 缺约束 / 缺示例 / 缺输出要求」四种典型失败，和「四块齐全」的可用结果，固定成可重复文本，方便你看清每一块补上之后解决了什么。它不能证明某个真实模型一定这样答；它只能帮你练「怎样写、怎样对照」。</p></div>
+
+  <div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>指令：先说清你是谁、要完成什么</h2></div>
+  <p>指令回答两个问题：助手扮演什么角色，这一次任务是什么。没有指令时，模型只能从用户那句口语里猜。猜错了，就会变成闲聊式建议，而不是按数据做判断。</p>
+  <p>本课给「仅指令」案例写的 system 是：</p>
+  <div class="cb"><div class="cap"><span>system · 仅指令</span><b>INSTRUCTION</b></div>
+<pre>你是 ClinSight 数据分析助手。
+任务：根据用户提供的中心入组数据，找出入组进度落后的中心，并给出依据。</pre></div>
+  <p><code>user</code> 这边不再只丢一句话，而是带上 CSV 数据和原问题。程序实际发出去后，教学接口返回：</p>
+  <div class="cb out"><div class="cap"><span>返回</span><b>teaching_case=instruction</b></div>
+<pre>入组进度落后的中心包括 S02、S04、S05，另外 S01 也建议关注一下。整体还需要继续跟进。</pre></div>
+  <p>和空提示相比，进步很明显：至少点到了 S02、S04、S05。但它仍然有问题。S01 并不落后，却被「建议关注」；也没有写出 28/50、20/45 这种算式；还多了一句空泛的「继续跟进」。原因很简单：指令只告诉它「要找落后中心」，没有告诉它<strong>什么叫落后</strong>，也没有禁止它把「差不多也行」的中心塞进来。</p>
+  <p>所以，指令是必要的起点，但通常不够。缺了边界，模型仍会用常识去补全，而业务口径往往不是常识。</p>
+
+  <div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>约束：把不能做的事和口径写死</h2></div>
+  <p>约束专门回答：哪些数据能用，哪些结论不能下，口径怎么算，边界情况怎么说。本课加上的约束是：</p>
+  <div class="cb"><div class="cap"><span>system · 约束</span><b>CONSTRAINTS</b></div>
+<pre>约束：
+1. 只能使用用户消息里给出的数据，不得编造中心、数字或名称。
+2. 入组率 = 实际入组数 ÷ 目标入组数。
+3. 入组率低于 80% 的中心算作落后；达到或超过 80% 的不要列入。
+4. 数据里没有的信息，就明确说数据中没有。</pre></div>
+  <p>加上约束后再调用，教学接口返回：</p>
+  <div class="cb out"><div class="cap"><span>返回</span><b>teaching_case=constraints</b></div>
+<pre>落后中心：S05 入组率约四成多，S02 一半左右，S04 六成多。以上仅依据给定数据。</pre></div>
+  <p>这一次，编造的 S06、S08 没了，不该出现的「把 S01 当落后」也没了。三个落后中心都在。约束起了作用：它把「能不能编」「怎样算落后」钉住了。</p>
+  <p>但这段文字仍然不好用。「约四成多」「一半左右」「六成多」是约数，人工还能猜，程序很难稳定解析，验收时也不方便逐条对表。也就是说：约束解决了「对不对」的一部分，还没有解决「好不好核对、好不好继续处理」。</p>
+
+  <div class="sec" data-anchor="1" id="sec-5"><div class="n">五</div><h2>示例：给一个对的样子看</h2></div>
+  <p>示例不是再解释一遍规则，而是展示一条<strong>符合规则的完整输出样子</strong>。模型很擅长模仿身边的格式。如果只用抽象句子说「请条理清晰」，不同次调用仍可能写出完全不同的版式；给一个短示例，版式会稳定很多。</p>
+  <p>本课的示例故意使用<strong>虚构的示例中心 S99、S98</strong>，避免和当次真实（本课里也是虚构的）数据编号撞车，防止模型把示例里的编号抄进正文：</p>
+  <div class="cb"><div class="cap"><span>system · 示例</span><b>EXAMPLE</b></div>
+<pre>输出示例（格式照此，数字换成本次数据）：
+落后中心共 2 个，按入组率从低到高：
+1. S99 示例中心：10/40 = 25.0%
+2. S98 示例中心：20/40 = 50.0%
+口径：入组率 = 实际入组数 ÷ 目标入组数；低于 80% 算落后。</pre></div>
+  <p>加上示例后，教学接口返回：</p>
+  <div class="cb out"><div class="cap"><span>返回</span><b>teaching_case=example</b></div>
+<pre>落后中心如下：
+- S05：44.4%
+- S02：56.0%
+- S04：65.0%</pre></div>
+  <p>数字已经变成可核对的百分数，三个中心也按从低到高排好了。和「只有约束」相比，可读性和稳定性都好了。它还缺一点：没有写出 20/45 这种算式，也没有明确声明「未使用数据之外的中心」，标题写法也和示例不完全一致。示例可以带动格式，但不等于把所有验收条件都写全了。</p>
+  <p>下一课会专门讲少样本示例怎么组织、示例要几条、推理步骤要不要写出来。这一课先建立一点：<strong>至少给一个不和约束打架的正例</strong>，比只说「请规范输出」可靠。</p>
+
+  <div class="sec" data-anchor="1" id="sec-6"><div class="n">六</div><h2>输出要求：把验收标准写进提示词</h2></div>
+  <p>输出要求把「怎样才算答完」写成可检查的条目。它和约束不同：约束偏「不准做什么」，输出要求偏「必须交出什么形状的结果」。</p>
+  <div class="cb"><div class="cap"><span>system · 输出要求</span><b>OUTPUT_REQ</b></div>
+<pre>输出要求：
+1. 第一行写清落后中心的个数。
+2. 接着按入组率从低到高逐条列出：中心编号、名称、实际/目标、入组率（保留一位小数并带 %）。
+3. 最后一行重复口径，并写明未使用数据之外的中心。
+4. 不要写与入组落后无关的建议。</pre></div>
+  <p>四块都齐了之后，教学接口返回：</p>
+  <div class="cb out"><div class="cap"><span>返回</span><b>teaching_case=full</b></div>
+<pre>落后中心共 3 个，按入组率从低到高：
+1. S05 虚构中心戊：20/45 = 44.4%
+2. S02 虚构中心乙：28/50 = 56.0%
+3. S04 虚构中心丁：39/60 = 65.0%
+口径：入组率 = 实际入组数 ÷ 目标入组数；低于 80% 算落后。未使用数据之外的中心。</pre></div>
+  <p>对照表内计算：20÷45≈44.4%，28÷50=56.0%，39÷60=65.0%，顺序也是从低到高。这段文字已经可以给人看，也可以当作后续程序解析前的输入样例。它仍然不是最终的结构化输出——那是第 8 课 JSON Schema 要解决的事——但作为自然语言回答，它已经满足本课的验收形状。</p>
+
+  <div class="sec" data-anchor="1" id="sec-7"><div class="n">七</div><h2>把四块拼进一次请求</h2></div>
+  <p>代码里不要把这四块散落在多个临时字符串里拼到看不清。本课把它们放在 <code>steps/common.py</code>，再用 <code>build_messages(case)</code> 按案例组装。完整案例的 <code>system</code> 顺序是：教学标记 → 指令 → 约束 → 示例 → 输出要求；<code>user</code> 放 CSV 和原问题。</p>
+  <div class="tree">code/
+├── server/teaching_api.py     <span class="tc">教学接口（127.0.0.1:8766）</span>
+├── data/centers.csv           <span class="tc">虚构中心数据</span>
+├── steps/common.py            <span class="tc">四种提示词块 + 组装</span>
+├── steps/01_show_prompts.py   <span class="tc">打印五种 messages</span>
+├── steps/02_compare_cases.py  <span class="tc">依次调用并对照</span>
+├── steps/03_conflict_example.py 示例与约束冲突说明
+└── homework/compare_prompts.py 作业骨架</div>
+  <p>实际运行前，先在一个终端启动教学接口：</p>
+  <div class="cb term"><div class="cap"><span>终端 1</span><b>启动教学接口</b></div>
+<pre><span class="p">$</span> cd lessons/lesson-06/code
+<span class="p">$</span> python3 -m venv .venv
+<span class="p">$</span> .venv/bin/pip install -r requirements.txt
+<span class="p">$</span> .venv/bin/python server/teaching_api.py
+lesson-06 teaching API on http://127.0.0.1:8766/v1/chat/completions</pre></div>
+  <p>另一个终端运行对照脚本。本课实测五种案例的用量如下（教学接口用 o200k_base 只统计消息 content 的 token，不含消息格式开销；真实接口可能不同）：</p>
+  <table class="dt">
+   <caption>五种提示词对照 · 本课实测</caption>
+   <tr><th>案例</th><th>主要变化</th><th class="num">prompt</th><th class="num">completion</th><th>典型问题是否还在</th></tr>
+   <tr><td>空提示</td><td>几乎无开发者指令</td><td class="num">23</td><td class="num">28</td><td>编造 S06/S08，误提 S01</td></tr>
+   <tr><td>仅指令</td><td>角色 + 任务</td><td class="num">136</td><td class="num">33</td><td>仍把 S01 算进关注</td></tr>
+   <tr><td>指令+约束</td><td>口径与禁止编造</td><td class="num">220</td><td class="num">33</td><td>中心对了，但是约数</td></tr>
+   <tr><td>再加示例</td><td>给正例格式</td><td class="num">314</td><td class="num">29</td><td>百分数可用，缺算式</td></tr>
+   <tr><td>再加输出要求</td><td>验收形状</td><td class="num">401</td><td class="num">112</td><td>与本课预期一致</td></tr>
+  </table>
+  <p>从空提示到完整提示词，输入用量从 23 升到 401。这不是说越长越好，而是：把口径、边界和验收条件写清楚，本身就要占用上下文。省掉这些字，省下的是 token，花掉的是错答和返工。后面做上下文裁剪时，要裁的是重复和无关文本，不是把约束裁没。</p>
+
+  <div class="sec" data-anchor="1" id="sec-8"><div class="n">八</div><h2>方案取舍</h2></div>
+  <h3>1. 四块都放进 system，还是一部分放进 user？</h3>
+  <p><strong>做法 A</strong>：指令、约束、示例、输出要求都放 <code>system</code>，<code>user</code> 只放当次数据和问题。本课完整案例就是这样做的。</p>
+  <p><strong>做法 B</strong>：<code>system</code> 只放稳定的角色与总规则，把当次输出要求和数据一起放进 <code>user</code>。</p>
+  <p>做法 A 的好处是：开发者规则集中，多轮对话时 system 通常始终带着，不容易丢。做法 B 的好处是：当次任务变化大时，改 user 更直接，不必重写整段 system。若规则长期稳定、问题形态相近，优先 A；若同一助手要服务很多种提问模板，可以把「总规则」留在 system，把「这一问的输出形状」放进 user。无论哪种，都不要把关键规则拆到两处还写得互相矛盾。</p>
+  <h3>2. 用提示词约束，还是用程序校验？</h3>
+  <p>提示词能降低明显跑偏的概率，但不能保证每次都对。程序仍应做最低限度校验：例如解析出的中心编号是否都在表内、入组率是否低于 80%、个数是否匹配。提示词负责「生成时尽量对」，程序负责「不对就发现」。只信提示词、不做校验，上线后遇到一次编造中心就会直接伤到业务。</p>
+  <h3>3. 先写长提示词，还是先写短提示词再补？</h3>
+  <p>本课的演示顺序是从短到长，便于看清每一块的贡献。真实项目里更常见的是：先写出能通过几条验收用例的完整提示词，再删掉被证明没用的句子。不要为了「看起来简洁」提前删约束。简洁应当来自删掉空话，而不是删掉口径。</p>
+
+  <div class="sec" data-anchor="1" id="sec-9"><div class="n">九</div><h2>常见工程坑</h2></div>
+  <p>下面这些问题是写提示词时公认常见的情况，也和本课示例直接相关。每条按现象、原因和解决办法来写。</p>
+  <div class="pit">
+   <p><b class="l x">现象</b>回答里出现数据中不存在的中心或数字。</p>
+   <p><b class="l y">原因</b>没有写清「只能使用给定数据」，或数据根本没放进 messages。</p>
+   <p><b class="l z">解决办法</b>约束里写明禁止编造；user 里附上当次数据；程序侧再校验编号是否属于已知集合。</p>
+  </div>
+  <div class="pit">
+   <p><b class="l x">现象</b>口径每次理解都不一样，有时用 80%，有时又把 90% 也算落后。</p>
+   <p><b class="l y">原因</b>只说了「找出落后中心」，没有定义落后；或定义写在很长一段话的中间，被其他句子淹没。</p>
+   <p><b class="l z">解决办法</b>把口径写成单独、靠前、可引用的短句；重要阈值不要只出现一次口语同义说法。</p>
+  </div>
+  <div class="pit">
+   <p><b class="l x">现象</b>示例和约束打架：约束说低于 80% 才落后，示例却把 90% 的中心列进去。</p>
+   <p><b class="l y">原因</b>写示例时随手编了个「看起来像输出」的样子，没有按约束检查示例本身。</p>
+   <p><b class="l z">解决办法</b>示例必须先通过约束。本课 <code>steps/03_conflict_example.py</code> 演示了这种冲突文本；教学接口不会真的「学会」冲突，但真实模型可能时而学示例、时而守约束，结果不稳定。改示例，不要指望模型自动仲裁。</p>
+  </div>
+  <div class="pit">
+   <p><b class="l x">现象</b>同一次任务，有时输出段落，有时输出清单，后续解析经常失败。</p>
+   <p><b class="l y">原因</b>只有模糊的「请条理清晰」，没有示例，也没有输出要求。</p>
+   <p><b class="l z">解决办法</b>至少给一个正例，并写明必填字段和顺序。若下游是程序，第 8 课起应改用结构化输出，而不是从散文里抠字段。</p>
+  </div>
+  <div class="pit">
+   <p><b class="l x">现象</b>提示词越写越长，费用升高，有效规则反而更难被遵守。</p>
+   <p><b class="l y">原因</b>把历史讨论、重复解释、和当前任务无关的产品口号都塞进 system。</p>
+   <p><b class="l z">解决办法</b>保留指令、约束、必要示例和输出要求；删空话；用评测集确认删改后效果没有变差（第 9 课会讲版本与回归）。</p>
+  </div>
+
+  <div class="sec" data-anchor="1" id="sec-10"><div class="n">十</div><h2>小结</h2></div>
+  <div class="sum">
+   <p>提示词不是神秘技巧，它就是你写进 <code>messages</code> 里、用来约束这一次生成的开发者文本，再加上当次的数据和问题。</p>
+   <p>可以先按四块来写：<strong>指令</strong>说明角色与任务，<strong>约束</strong>钉住口与边界，<strong>示例</strong>给出正确样子，<strong>输出要求</strong>写清验收形状。</p>
+   <p>同一问题下，空提示会编造，仅指令会越界，加上约束后内容更稳，再加示例和输出要求后才容易核对。提示词仍不能替代程序校验。</p>
+   <p>本课教学接口只按标记返回预写回答，用来对照，不是大模型。真实效果要以真实接口和评测为准。</p>
+  </div>
+
+  <div class="sec" data-anchor="1" id="sec-11"><div class="n">十一</div><h2>动手作业</h2></div>
+  <div class="hw">
+   <p>比较「仅指令」和「完整提示词」两次调用的回答，并完成核对与短评。</p>
+   <p>起始代码在课程示例代码目录 <code>lessons/lesson-06/code/homework/compare_prompts.py</code>。它已经帮你调了两个案例，并把两段回答打印出来。你要补的是对照逻辑和自己的比较文字。</p>
+   <p><b>步骤：</b></p>
+   <ol class="hw-steps">
+    <li>进入课程示例代码目录 <code>lessons/lesson-06/code</code>，若还没有虚拟环境，执行 <code>python3 -m venv .venv</code> 和 <code>.venv/bin/pip install -r requirements.txt</code>。</li>
+    <li>一个终端运行 <code>.venv/bin/python server/teaching_api.py</code>，保持启动。</li>
+    <li>另一个终端运行 <code>.venv/bin/python homework/compare_prompts.py</code>。</li>
+    <li>按文件里的 TODO：检查是否出现数据中不存在的中心编号；检查完整提示词回答是否包含 S05、S02、S04，且按入组率从低到高；再用自己的话写 3 到 5 行比较。</li>
+   </ol>
+   <div class="crit"><b>验收标准：</b>
+    <ul>
+     <li>教学接口启动后，作业脚本能运行结束，没有报错。</li>
+     <li>能指出「仅指令」回答里至少一处与口径或数据不符的问题，或明确写清「未发现编造编号，但仍有何种不足」。</li>
+     <li>能核对完整提示词回答含 S05、S02、S04，并说明顺序是否从低到高。</li>
+     <li>有 3 到 5 行自己的比较文字，说明完整提示词多解决了什么问题；不要粘贴本课正文原文充数。</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="think" data-anchor="1" id="sec-think">
+   <span class="lab">思考题 · 留给你自己想</span>
+   <p>如果业务同事说「落后」有时指入组率低于 80%，有时又指「本月新增入组少于 5 人」，而提示词里只写了前一种口径，助手按提示词答了，同事却说答错了。这时该改提示词、改用户提问方式，还是先改业务口径文档？你更愿意让哪一层成为唯一标准，为什么？</p>
+   <small>不用回复，想清楚即可。后面做指标口径和评测时会回到这类问题。</small>
+  </div>
+
+  <div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 7 课 · 少样本示例与推理步骤的组织</b></div><p class="d">示例要几条、怎么排，推理步骤写不写、写到什么粒度。继续第二阶段「提示词与结构化输出」。</p></div><div class="r">每日更新</div></div>
+</article>
