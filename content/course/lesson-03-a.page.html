@@ -1,0 +1,357 @@
+<article class="course-doc course-lesson-03">
+<style>
+/* 第 3 课页面专用样式：全部限定在 .course-lesson-03 内，不影响第 1、2 课 */
+.course-lesson-03{--l3-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-03 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-03 .body > p strong{color:#1d2433}
+.course-lesson-03 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-03 code{font-family:var(--l3-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-03 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-03 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-03 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-03 .cb .cap b{font-family:var(--l3-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-03 .cb pre{margin:0;font-family:var(--l3-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-03 .cb.term{border-color:#1b2745}
+.course-lesson-03 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-03 .cb.term .cap b{color:#f6c970}
+.course-lesson-03 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-03 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-03 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-03 .cb.err{border-color:#e6bcb8}
+.course-lesson-03 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-03 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-03 .p{color:#f2b84b;user-select:none}
+.course-lesson-03 .c{color:#7d8aa3}
+.course-lesson-03 .k{color:#8a4fc4}
+.course-lesson-03 .s{color:#b5651d}
+.course-lesson-03 .fn{color:#2b6cb0}
+.course-lesson-03 .term .c{color:#8d9ab5}
+.course-lesson-03 .term .k{color:#c9a3f5}
+.course-lesson-03 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-03 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-03 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-03 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-03 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-03 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-03 table.dt td.num,.course-lesson-03 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-03 table.dt td.mono{font-family:var(--l3-mono);color:#1d2f5c}
+.course-lesson-03 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-03 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-03 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-03 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-03 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-03 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-03 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-03 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-03 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-03 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-03 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-03 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-03 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-03 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-03 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-03 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l3-mono)}
+.course-lesson-03 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-03 .envrow span:first-child{font-family:var(--l3-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-03 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-03 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-03 .lod{display:flex;align-items:stretch}
+.course-lesson-03 .lvar{align-self:center;font-family:var(--l3-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-03 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-03 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-03 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-03 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-03 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l3-mono);font-size:13px;padding:2px 0}
+.course-lesson-03 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l3-mono);font-size:12px;line-height:1.65}
+.course-lesson-03 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-03 .li dl div:last-child{border-bottom:0}
+.course-lesson-03 .li dl dt{color:#6b46c1}
+.course-lesson-03 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-03 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-03 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-03 .mods > svg{width:60px;height:230px}
+.course-lesson-03 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-03 .mbox b{display:block;font-family:var(--l3-mono);font-size:15px;color:var(--c)}
+.course-lesson-03 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-03 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-03 .pkg .ph{font-family:var(--l3-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-03 .pkg .mbox{margin-top:8px}
+.course-lesson-03 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-03 .tree{margin:4px 0 16px;font-family:var(--l3-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-03 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-03 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-03 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-03 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-03 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-03 .pit .pb{padding:12px 16px 2px}
+.course-lesson-03 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-03 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-03 .pit .pb p b.x{background:#b3402f}
+.course-lesson-03 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-03 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-03 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-03 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-03 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-03 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-03 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-03 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-03 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-03 .crit li{margin-bottom:3px}
+.course-lesson-03 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-03 .body{padding:0 28px}
+  .course-lesson-03 .body > p{font-size:16.5px}
+  .course-lesson-03 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-03 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-03 .lod{flex-direction:column;gap:6px}
+  .course-lesson-03 .lvar{align-self:flex-start}
+  .course-lesson-03 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-03 .envs{grid-template-columns:1fr}
+  .course-lesson-03 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-03 .mods > svg{display:none}
+  .course-lesson-03 .mods::after{content:none}
+  .course-lesson-03 table.dt th,.course-lesson-03 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-03 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-03 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-03 .tree .tc::before{content:"— "}
+  .course-lesson-03 .tw{overflow:visible}
+  .course-lesson-03 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-03 table.cmp tr{display:block}
+  .course-lesson-03 table.cmp tr:first-child{display:none}
+  .course-lesson-03 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-03 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-03 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-03 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>Python 起步（上）</h1>
+<p class="sub">独立运行环境、列表和字典、从 CSV 读数据</p></div>
+<div class="body">
+<div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol><li><em>1</em><span>为项目建立独立的虚拟环境，说清依赖为什么要隔离，并用 Python 自带的 venv 和 pip 管理依赖</span></li><li><em>2</em><span>用列表和字典存下一份中心数据，并解释从 CSV 读出来的数字为什么是字符串</span></li><li><em>3</em><span>能亲手从 CSV 读出中心数据，并把目标入组数、实际入组数转成整数</span></li></ol></div>
+
+<div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
+ <p>前两课我们认识了 Agent：它不只是回答问题，还会围绕目标调用工具、查看结果，再决定下一步。数据可视化助手以后要回答的，就是这样一类问题：</p>
+ <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？」</span></div>
+ <p>这个问题听起来是在考大模型，但在模型开口之前，有一件事必须先有人做对：<strong>把中心数据存起来，把入组率算出来</strong>。如果这一步用错了数据结构、把字符串当成数字去除、或者函数其实什么都没返回，那么不管模型多聪明，后面拿到的都是错的或者空的结果。到了第三阶段，我们会把这类计算包装成模型可以调用的「工具」；工具里面跑的，就是本课这样的 Python 代码。</p>
+ <p>所以这一课先不碰模型，只做一件事：<strong>用 Python 写一个小程序，读入一份中心入组数据，算出每个中心的入组率，找出落后的中心</strong>。我们会从头走到尾，依次经过四个主题：先准备一个独立的运行环境（环境与依赖），再用合适的结构把数据装起来（数据结构），然后把计算写成函数并标上类型（函数与类型标注），最后把代码拆成几个文件（模块）。每一步都会看到程序真实的输出，也会专门看一看做错时会发生什么。</p>
+ <p>下面是本课使用的虚构数据，一共 5 个中心，保存在 <code>data/centers.csv</code> 里。CSV 是一种用逗号分隔各列的纯文本表格，第一行是列名。</p>
+ <table class="dt">
+  <caption>data/centers.csv · 全部为虚构数据</caption>
+  <tr><th>中心编号 site_id</th><th>中心名称 site_name</th><th class="num">目标入组数 target</th><th class="num">实际入组数 enrolled</th></tr>
+  <tr><td class="mono">S01</td><td>虚构中心甲</td><td class="num">40</td><td class="num">36</td></tr>
+  <tr><td class="mono">S02</td><td>虚构中心乙</td><td class="num">50</td><td class="num">28</td></tr>
+  <tr><td class="mono">S03</td><td>虚构中心丙</td><td class="num">30</td><td class="num">30</td></tr>
+  <tr><td class="mono">S04</td><td>虚构中心丁</td><td class="num">60</td><td class="num">39</td></tr>
+  <tr><td class="mono">S05</td><td>虚构中心戊</td><td class="num">45</td><td class="num">20</td></tr>
+ </table>
+ <p>本课约定一个教学口径：<strong>入组率 = 实际入组数 ÷ 目标入组数</strong>，<strong>入组率低于 80% 的中心算作「落后」</strong>。真实项目里「落后」的定义可能还要考虑时间进度等因素，这里先用这个简单规则，把注意力放在 Python 本身。</p>
+
+<div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>先准备一个独立的运行环境</h2></div>
+ <p>写代码之前，先决定「用哪个 Python 来运行」。一台电脑上往往同时装着好几个项目，每个项目依赖的第三方库版本可能不同。所谓<strong>依赖</strong>，就是你的代码需要用到、但不是你自己写的库，比如后面要用的类型检查工具 mypy。如果所有项目都把库装进同一个 Python，就会互相影响。</p>
+ <p>先看一个真实的例子。假设某个环境里先装了 fastapi 0.115.0，它会顺带装上 pydantic 2.14.4；接着另一个项目需要 pydantic 1.10.13，于是在同一个环境里安装：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 两个项目共用一个环境</span><b>演示</b></div><pre><span class="p">$</span> .venv/bin/python -m pip install "fastapi==0.115.0"
+...（下载过程省略）
+Installing collected packages: typing-extensions, idna, annotated-types,
+  typing-inspection, pydantic-core, anyio, starlette, pydantic, fastapi
+
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 fastapi-0.115.0 idna-3.22
+  pydantic-2.14.4 pydantic-core-2.50.5 starlette-0.38.6 typing-extensions-4.16.0
+  typing-inspection-0.4.5
+<span class="p">$</span> .venv/bin/python -c "import fastapi, pydantic; print(fastapi.__version__, pydantic.__version__)"
+0.115.0 2.14.4
+<span class="p">$</span> .venv/bin/python -m pip install "pydantic==1.10.13"
+Collecting pydantic==1.10.13
+...（下载过程省略）
+Requirement already satisfied: typing-extensions&gt;=4.2.0 in
+  ./.venv/lib/python3.13/site-packages (from pydantic==1.10.13) (4.16.0)
+Installing collected packages: pydantic
+  Attempting uninstall: pydantic
+    Found existing installation: pydantic 2.14.4
+    Uninstalling pydantic-2.14.4:
+      Successfully uninstalled pydantic-2.14.4
+Successfully installed pydantic-1.10.13
+<span class="p">$</span> .venv/bin/python -c "import fastapi"
+Traceback (most recent call last):
+  ...（中间的调用过程省略）
+TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'recursive_guard'</pre></div>
+ <p>注意第二次安装的输出：pip 先写着 <code>Found existing installation: pydantic 2.14.4</code>，接着 <code>Successfully uninstalled pydantic-2.14.4</code>，最后 <code>Successfully installed pydantic-1.10.13</code>。意思是环境里原有的 pydantic 2.14.4 被卸掉，换成了新装的 1.10.13。一个环境里同一个库只能有一个版本，后安装的会覆盖先安装的。结果是第一个项目的 fastapi 突然导入失败，而报错信息完全没提「版本被换掉了」，排查起来很费时间。这个演示是在一个临时的虚拟环境里用 pip 实际操作的：pip 只按这一次命令的要求安装，发现已经装着另一个版本时，会把旧版本卸掉再装新版本，并不会因为第一个项目还需要旧版本就拒绝覆盖。</p>
+ <p><strong>虚拟环境</strong>就是为了解决这个问题。它是项目目录下的一个文件夹（习惯叫 <code>.venv</code>），里面有一个指向某个 Python 解释器的入口，以及一个专门给这个项目放第三方库的目录。用这个环境里的 Python 运行程序时，Python 只会到这个环境里找第三方库，不会碰到别的项目装的东西。</p>
+ <div class="fig"><div class="ft">示意图 · 每个项目一个虚拟环境，第三方库各装各的</div>
+  <div class="envs">
+   <div class="envbox" style="--c:#2f6db5;--bg:#f4f8fd"><div class="eh">项目 A / .venv</div>
+    <div class="envrow"><span>bin/python</span><span>Python 3.13.5</span></div>
+    <div class="envrow"><span>fastapi</span><span>0.115.0</span></div>
+    <div class="envrow"><span>pydantic</span><span>2.14.4</span></div></div>
+   <div class="envbox" style="--c:#23845a;--bg:#f1f9f4"><div class="eh">项目 B / .venv</div>
+    <div class="envrow"><span>bin/python</span><span>Python 3.13.5</span></div>
+    <div class="envrow"><span>pydantic</span><span>1.10.13</span></div></div>
+  </div>
+  <div class="sysbar">系统 Python（/usr）：两个虚拟环境都从它创建，但第三方库互不影响</div>
+ </div>
+ <p>创建虚拟环境用 Python 自带的 <code>venv</code> 模块就可以，不需要另外安装工具。下面所有命令都在本课的代码目录 <code>code/</code> 下执行：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 创建虚拟环境</span><b>code/</b></div><pre><span class="p">$</span> python3 -m venv .venv</pre></div>
+ <p><code>python3 -m venv .venv</code> 的意思是：用 <code>python3</code> 这个命令对应的 Python，运行它自带的 <code>venv</code> 模块，在当前目录创建名为 <code>.venv</code> 的虚拟环境。这条命令成功时不会打印任何内容，执行完后当前目录里会多出一个 <code>.venv</code> 文件夹。用这种方式创建的虚拟环境默认会带上 pip，后面安装库就用这个环境里的 pip。怎么确认程序真的用上了这个环境？看 <code>sys.prefix</code>，它表示当前 Python 认为自己的「安装位置」：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 对比两个 Python 的 sys.prefix</span><b>code/</b></div><pre><span class="p">$</span> python3 -c "import sys; print(sys.prefix)"
+/usr
+<span class="p">$</span> .venv/bin/python -c "import sys; print(sys.prefix)"
+/workspace/agent-course/lessons/lesson-03/code/.venv</pre></div>
+ <p>直接运行 <code>python3</code>，位置是系统的 <code>/usr</code>；运行 <code>.venv/bin/python</code>，位置变成了项目里的 <code>.venv</code>。以后在课程里写 <code>python</code>，都指虚拟环境里的这个 Python。也可以先「激活」环境：执行 <code>source .venv/bin/activate</code> 后，在这个终端里输入 <code>python</code> 就会指向 <code>.venv/bin/python</code>，用完执行 <code>deactivate</code> 退出。激活只影响当前终端窗口，不激活、直接写 <code>.venv/bin/python</code> 效果一样。</p>
+ <p>接着安装类型检查工具 mypy。安装时写成 <code>.venv/bin/python -m pip install</code>：意思是用 <code>.venv</code> 里的这个 Python 去运行 pip。这样 pip 会把库装进 <code>.venv</code> 自己的库目录，而不会装到别的 Python 里：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 安装 mypy</span><b>code/</b></div><pre><span class="p">$</span> .venv/bin/python -m pip install mypy
+Collecting mypy
+...（下载过程省略）
+Collecting typing_extensions&gt;=4.6.0 (from mypy)
+...（其余依赖的下载过程省略）
+Installing collected packages: typing_extensions, pathspec, mypy_extensions,
+  ast-serialize, librt, mypy
+
+Successfully installed ast-serialize-0.13.1 librt-0.17.0 mypy-2.5.0
+  mypy_extensions-1.2.0 pathspec-1.1.1 typing_extensions-4.16.0</pre></div>
+ <p>我们只要求安装 mypy，最后却装进来 6 个包（见最后一行 <code>Successfully installed</code> 后面列出的名字）。原因是 mypy 自己也依赖别的库，pip 会把这些依赖一起装上；中间那些 <code>Collecting ... (from mypy)</code> 就是 pip 在找这些依赖。输出里每个包后面都有精确的版本号，这很重要：同一份代码，换一个库版本，行为可能不一样。把这些版本记下来，别人才能重建出一模一样的环境：</p>
+ <div class="cb term"><div class="cap"><span>终端 · 导出已安装的版本</span><b>code/</b></div><pre><span class="p">$</span> .venv/bin/python -m pip freeze
+ast_serialize==0.13.1
+librt==0.17.0
+mypy==2.5.0
+mypy_extensions==1.2.0
+pathspec==1.1.1
+typing_extensions==4.16.0</pre></div>
+ <p>这份清单后来和 pyright 的版本一起保存在 <code>code/requirements.lock.txt</code>。拿到项目的人可以先用 <code>python3 -m venv .venv</code> 建好自己的虚拟环境，再用 <code>.venv/bin/python -m pip install -r requirements.lock.txt</code> 按同样的版本装回来。另外注意，<code>pip freeze</code> 输出里有几个包名写成了下划线，比如 <code>typing_extensions</code>，而清单文件里写的是连字符 <code>typing-extensions</code>；对 pip 来说这两种写法是同一个包，照清单安装不受影响。本课的计算只用到 Python 自带的标准库 <code>csv</code>，mypy 只在检查类型时使用，程序运行时并不需要它。</p>
+ <div class="call why"><div class="t">小结一下这一步</div><p>环境准备好之后，后面每段代码都以 <code>.venv/bin/python 文件名</code> 运行，并在 <code>code/</code> 目录下执行。为什么强调「在哪个目录执行」，第八节讲模块导入时会看到原因。</p></div>
+
+<div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>把中心数据存起来：列表和字典</h2></div>
+ <p>环境好了，开始处理数据。5 个中心，每个中心有编号、名称、目标入组数、实际入组数。Python 里最常用的两种容器正好对应这两种关系：</p>
+ <p><strong>字典</strong>（<code>dict</code>）用「键」找「值」，写作 <code>{"site_id": "S01", "target": 40}</code>。一个中心的几个字段放在一个字典里，之后用 <code>site["target"]</code> 按字段名取值，读代码的人一眼就知道取的是什么。<strong>列表</strong>（<code>list</code>）按顺序存放多个元素，写作 <code>[a, b, c]</code>，用从 0 开始的下标取值，比如 <code>centers[0]</code> 是第一个元素。把每个中心的字典依次放进一个列表，就得到了「一组中心」。</p>
+ <div class="fig"><div class="ft">示意图 · 列表 centers 里按顺序放着 5 个字典，每个字典是一个中心</div>
+  <div class="lod"><div class="lvar">centers =</div>
+   <div class="llist"><div class="lh">列表 list · 用下标 0、1、2… 取元素</div>
+    <div class="litems">
+     <div class="li"><div class="ix">[0]</div><dl><div><dt>site_id</dt><dd>S01</dd></div><div><dt>target</dt><dd>40</dd></div><div><dt>enrolled</dt><dd>36</dd></div></dl></div>
+     <div class="li"><div class="ix">[1]</div><dl><div><dt>site_id</dt><dd>S02</dd></div><div><dt>target</dt><dd>50</dd></div><div><dt>enrolled</dt><dd>28</dd></div></dl></div>
+     <div class="li"><div class="ix">[2]</div><dl><div><dt>site_id</dt><dd>S03</dd></div><div><dt>target</dt><dd>30</dd></div><div><dt>enrolled</dt><dd>30</dd></div></dl></div>
+     <div class="li"><div class="ix">[3]</div><dl><div><dt>site_id</dt><dd>S04</dd></div><div><dt>target</dt><dd>60</dd></div><div><dt>enrolled</dt><dd>39</dd></div></dl></div>
+     <div class="li"><div class="ix">[4]</div><dl><div><dt>site_id</dt><dd>S05</dd></div><div><dt>target</dt><dd>45</dd></div><div><dt>enrolled</dt><dd>20</dd></div></dl></div>
+    </div>
+   </div>
+  </div>
+  <div class="lnote">每个小格子是一个字典 dict，左边紫色是键，右边是值（图中省略了 site_name）。取 S02 的实际入组数：先用下标 <code>centers[1]</code> 拿到字典，再用键 <code>["enrolled"]</code>，合起来是 <code>centers[1]["enrolled"]</code>。</div>
+ </div>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/01_list_of_dicts.py</b></div><pre>centers = [
+    {"site_id": "S01", "site_name": "虚构中心甲", "target": 40, "enrolled": 36},
+    {"site_id": "S02", "site_name": "虚构中心乙", "target": 50, "enrolled": 28},
+    {"site_id": "S03", "site_name": "虚构中心丙", "target": 30, "enrolled": 30},
+    {"site_id": "S04", "site_name": "虚构中心丁", "target": 60, "enrolled": 39},
+    {"site_id": "S05", "site_name": "虚构中心戊", "target": 45, "enrolled": 20},
+]
+
+print(len(centers))            <span class="c"># 列表里有几个元素</span>
+print(centers[0])              <span class="c"># 按下标取第 1 个元素（下标从 0 开始）</span>
+print(centers[0]["enrolled"])  <span class="c"># 再按键取出这个中心里的实际入组数</span>
+
+<span class="k">for</span> site <span class="k">in</span> centers:           <span class="c"># 逐个取出列表里的字典</span>
+    print(site["site_id"], site["enrolled"], "/", site["target"])</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/01_list_of_dicts.py</b></div><pre>5
+{'site_id': 'S01', 'site_name': '虚构中心甲', 'target': 40, 'enrolled': 36}
+36
+S01 36 / 40
+S02 28 / 50
+S03 30 / 30
+S04 39 / 60
+S05 20 / 45</pre></div>
+ <p>逐行看输出：<code>len(centers)</code> 得到 5，说明列表里有 5 个中心；<code>centers[0]</code> 打印出整个字典；<code>centers[0]["enrolled"]</code> 得到 36。<code>for site in centers:</code> 是循环，它把列表里的字典一个一个交给变量 <code>site</code>，循环体里每次都对当前这个中心做事。注意打印出来的 40、36 没有引号，它们是整数 <code>int</code>，可以直接做除法。</p>
+ <h3>列表和字典用错，程序看到的是什么</h3>
+ <p>最常见的错误是把两种取值方式混在一起。比如想找编号为 S01 的中心，顺手写成 <code>centers["S01"]</code>：</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · steps/02_wrong_access.py 的运行结果</span><b>TypeError</b></div><pre>Traceback (most recent call last):
+  File "…/code/steps/02_wrong_access.py", line 5, in &lt;module&gt;
+    print(centers["S01"])
+          ~~~~~~~^^^^^^^
+TypeError: list indices must be integers or slices, not str</pre></div>
+ <p>程序出错时打印的这段信息叫<strong>回溯</strong>（traceback），要从下往上看：最后一行是错误类型和原因，上面指出出错的文件、行号和那一行代码。<code>TypeError</code> 表示类型不对，原因写得很清楚：列表的下标必须是整数或切片，不能是字符串。<code>centers</code> 是列表，只能用位置取；<code>"S01"</code> 是字典里的一个值，不是列表的位置。</p>
+ <p>另一种错误是键名写错，比如把 <code>"enrolled"</code> 写成了大写开头的 <code>"Enrolled"</code>：</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · steps/03_wrong_key.py 的运行结果</span><b>KeyError</b></div><pre>    print(centers[0]["Enrolled"])
+          ~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'Enrolled'</pre></div>
+ <p><code>KeyError</code> 表示字典里没有这个键。字典的键区分大小写，<code>"Enrolled"</code> 和 <code>"enrolled"</code> 是两个不同的键。如果希望键不存在时不报错，可以用 <code>site.get("enrolld")</code>，它会返回 <code>None</code>（<code>None</code> 表示「没有值」）；但这样也可能把拼写错误悄悄藏起来，后面计算时才出问题，所以字段名固定的数据，直接用方括号取值、让错误尽早暴露，通常更稳妥。</p>
+ <div class="call mech"><div class="t">列表和字典是「可变」的</div><p>列表和字典创建之后可以修改，比如 <code>append</code> 往列表末尾加元素、给字典的某个键赋新值。还有一个容易忽略的机制：变量保存的是对这个对象的引用。<code>b = a</code> 之后，<code>a</code> 和 <code>b</code> 指向同一个列表，通过 <code>b.append(3)</code> 修改，<code>a</code> 看到的也是修改后的列表（实际运行：<code>a = [1, 2]; b = a; b.append(3); print(a)</code> 输出 <code>[1, 2, 3]</code>）。后面讲可变默认参数时，会再次遇到「多个地方共用同一个列表」的问题。</p></div>
+
+<div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>从 CSV 文件读数据：数字怎么变成了字符串</h2></div>
+ <p>把数据直接写在代码里只适合演示。真实的数据通常来自文件，所以我们改成从 <code>data/centers.csv</code> 读取。标准库 <code>csv</code> 里的 <code>DictReader</code> 会把第一行当作列名，之后每一行变成一个字典，键就是列名：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/04_read_csv.py</b></div><pre><span class="k">import</span> csv
+
+<span class="k">with</span> open("data/centers.csv", encoding="utf-8", newline="") <span class="k">as</span> f:
+    rows = list(csv.DictReader(f))
+
+print(rows[0])
+print(rows[0]["target"], type(rows[0]["target"]))
+print(rows[0]["target"] / rows[0]["enrolled"])</pre></div>
+ <div class="cb err"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/04_read_csv.py</b></div><pre>{'site_id': 'S01', 'site_name': '虚构中心甲', 'target': '40', 'enrolled': '36'}
+40 &lt;class 'str'&gt;
+Traceback (most recent call last):
+  File "…/code/steps/04_read_csv.py", line 8, in &lt;module&gt;
+    print(rows[0]["target"] / rows[0]["enrolled"])
+          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'str'</pre></div>
+ <p>先看前两行输出。和上一节手写的字典对比，这里的 <code>'40'</code>、<code>'36'</code> 带上了引号，<code>type(...)</code> 也明确告诉我们它是 <code>str</code>，也就是字符串。原因是 CSV 是纯文本文件，文件里只有字符，<code>csv</code> 模块不会猜测某一列「看起来像数字」，它把每个单元格都原样作为字符串交给你。第三行做除法时就出错了：两个字符串之间不能做除法。</p>
+ <p>代码里还有两处值得说明。<code>with open(...) as f:</code> 打开文件，离开 <code>with</code> 代码块时会自动关闭文件，即使中间出了错也会关闭。<code>encoding="utf-8"</code> 指定按 UTF-8 解码，文件里有中文时必须和文件实际保存的编码一致，否则中文会变成乱码或直接报错。<code>newline=""</code> 是 <code>csv</code> 模块文档推荐的写法，让换行交给 csv 模块自己处理。</p>
+ <p>解决办法是在读入时就把数字列转换成整数，用 <code>int()</code>：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/05_load_csv.py</b></div><pre><span class="k">import</span> csv
+
+
+<span class="k">def</span> <span class="fn">load_sites</span>(path: str) -> list[dict]:
+    <span class="s">"""读取 CSV，返回列表，每个元素是一个中心的字典，数字字段已转成 int。"""</span>
+    sites = []
+    <span class="k">with</span> open(path, encoding="utf-8", newline="") <span class="k">as</span> f:
+        <span class="k">for</span> row <span class="k">in</span> csv.DictReader(f):
+            sites.append({
+                "site_id": row["site_id"],
+                "site_name": row["site_name"],
+                "target": int(row["target"]),
+                "enrolled": int(row["enrolled"]),
+            })
+    <span class="k">return</span> sites
+
+
+sites = load_sites("data/centers.csv")
+print(sites[0])
+print(sites[0]["target"], type(sites[0]["target"]))</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/05_load_csv.py</b></div><pre>{'site_id': 'S01', 'site_name': '虚构中心甲', 'target': 40, 'enrolled': 36}
+40 &lt;class 'int'&gt;</pre></div>
+ <p>现在 40 没有引号了，类型是 <code>int</code>。这段代码还第一次出现了函数，函数名后面括号里的 <code>path: str</code> 和箭头后的 <code>-&gt; list[dict]</code> 是类型标注。函数和类型标注放到第 3 课（中）再讲清楚。</p>
+
+<div class="sec" data-anchor="1" id="sec-hw"><div class="n">五</div><h2>动手作业</h2></div>
+<div class="task">
+  <div class="hd"><b>建好环境，并读出中心数据</b><span>当天可完成</span></div>
+  <p>起始代码在课程示例代码目录 <code>lessons/lesson-03/code/</code>。今天只做环境和读取，不要求拆模块。</p>
+  <ol class="hw-steps">
+    <li>进入 <code>lessons/lesson-03/code</code>，用 <code>python3 -m venv .venv</code> 建虚拟环境，再用 <code>.venv/bin/python -m pip install -r requirements.txt</code> 安装依赖。</li>
+    <li>运行课内读取 CSV 的示例（或自己写一个小脚本），打印每个中心的 <code>site_id</code>、<code>target</code>、<code>enrolled</code>，并打印 <code>target</code> 转换前后的类型。</li>
+    <li>故意不把数字列转成整数，算一次「入组率」看看会发生什么，用一两句话记下来。</li>
+  </ol>
+  <p><b>验收标准：</b>虚拟环境能用；能打印 5 个中心；你能说清为什么转换前算不出来或算错。</p>
+</div>
+
+<div class="think" data-anchor="1" id="sec-think">
+  <span class="lab">思考题 · 留给你自己想</span>
+  <p>如果以后工具收到的 CSV 里，某一行的目标入组数是空的，你希望程序在「读取」这一步就停下来说明，还是先读进来、算到那一行再报错？为什么？</p>
+  <p class="hint">不用回复，想清楚即可。后面的课程会回到这个问题。</p>
+</div>
+
+<div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 3 课（中） · 函数、返回值和打印、类型标注、筛选和默认参数</b></div><p class="d">接着用同一份中心数据，把计算和筛选写成函数。</p></div><div class="r">每日更新</div></div>
+
+</div>
+</article>

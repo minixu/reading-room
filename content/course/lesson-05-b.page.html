@@ -1,0 +1,373 @@
+<article class="course-doc course-lesson-05">
+<style>
+/* 第 5 课页面专用样式：全部限定在 .course-lesson-05 内，不影响第 1、2 课 */
+.course-lesson-05{--l5-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-05 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-05 .body > p strong{color:#1d2433}
+.course-lesson-05 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-05 code{font-family:var(--l5-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-05 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-05 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-05 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-05 .cb .cap b{font-family:var(--l5-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-05 .cb pre{margin:0;font-family:var(--l5-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-05 .cb.term{border-color:#1b2745}
+.course-lesson-05 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-05 .cb.term .cap b{color:#f6c970}
+.course-lesson-05 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-05 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-05 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-05 .cb.err{border-color:#e6bcb8}
+.course-lesson-05 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-05 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-05 .p{color:#f2b84b;user-select:none}
+.course-lesson-05 .c{color:#7d8aa3}
+.course-lesson-05 .k{color:#8a4fc4}
+.course-lesson-05 .s{color:#b5651d}
+.course-lesson-05 .fn{color:#2b6cb0}
+.course-lesson-05 .term .c{color:#8d9ab5}
+.course-lesson-05 .term .k{color:#c9a3f5}
+.course-lesson-05 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-05 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-05 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-05 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-05 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-05 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-05 table.dt td.num,.course-lesson-05 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-05 table.dt td.mono{font-family:var(--l5-mono);color:#1d2f5c}
+.course-lesson-05 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-05 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-05 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-05 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-05 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-05 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-05 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-05 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-05 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-05 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-05 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-05 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-05 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-05 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-05 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-05 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l5-mono)}
+.course-lesson-05 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-05 .envrow span:first-child{font-family:var(--l5-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-05 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-05 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-05 .lod{display:flex;align-items:stretch}
+.course-lesson-05 .lvar{align-self:center;font-family:var(--l5-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-05 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-05 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-05 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-05 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-05 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l5-mono);font-size:13px;padding:2px 0}
+.course-lesson-05 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l5-mono);font-size:12px;line-height:1.65}
+.course-lesson-05 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-05 .li dl div:last-child{border-bottom:0}
+.course-lesson-05 .li dl dt{color:#6b46c1}
+.course-lesson-05 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-05 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-05 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-05 .mods > svg{width:60px;height:230px}
+.course-lesson-05 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-05 .mbox b{display:block;font-family:var(--l5-mono);font-size:15px;color:var(--c)}
+.course-lesson-05 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-05 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-05 .pkg .ph{font-family:var(--l5-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-05 .pkg .mbox{margin-top:8px}
+.course-lesson-05 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-05 .tree{margin:4px 0 16px;font-family:var(--l5-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-05 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-05 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-05 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-05 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-05 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-05 .pit .pb{padding:12px 16px 2px}
+.course-lesson-05 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-05 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-05 .pit .pb p b.x{background:#b3402f}
+.course-lesson-05 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-05 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-05 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-05 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-05 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-05 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-05 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-05 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-05 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-05 .crit li{margin-bottom:3px}
+.course-lesson-05 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-05 .body{padding:0 28px}
+  .course-lesson-05 .body > p{font-size:16.5px}
+  .course-lesson-05 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-05 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-05 .lod{flex-direction:column;gap:6px}
+  .course-lesson-05 .lvar{align-self:flex-start}
+  .course-lesson-05 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-05 .envs{grid-template-columns:1fr}
+  .course-lesson-05 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-05 .mods > svg{display:none}
+  .course-lesson-05 .mods::after{content:none}
+  .course-lesson-05 table.dt th,.course-lesson-05 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-05 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-05 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-05 .tree .tc::before{content:"— "}
+  .course-lesson-05 .tw{overflow:visible}
+  .course-lesson-05 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-05 table.cmp tr{display:block}
+  .course-lesson-05 table.cmp tr:first-child{display:none}
+  .course-lesson-05 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-05 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-05 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-05 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+
+/* 第 5 课示意图 */
+.course-lesson-05 .roles{display:grid;grid-template-columns:1fr 56px 1fr;gap:8px;align-items:stretch}
+.course-lesson-05 .rolecol{border:1.5px solid #e3dccf;border-radius:16px;padding:14px 14px 12px;background:#fbfaf6}
+.course-lesson-05 .rolecol .rh{font-family:var(--serif);font-size:22px;color:#1d2f5c;margin-bottom:10px;text-align:center}
+.course-lesson-05 .rm{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #e3dccf;border-radius:12px;padding:10px 12px;margin-top:8px}
+.course-lesson-05 .rm b{flex:none;font-family:var(--l5-mono),monospace;font-size:17px;padding:2px 8px;border-radius:8px;color:#fff}
+.course-lesson-05 .rm span{font-size:18px;line-height:1.55;color:#2c3444}
+.course-lesson-05 .rm.sys b{background:#1d2f5c}
+.course-lesson-05 .rm.usr b{background:#2f6db5}
+.course-lesson-05 .rm.ast b{background:#6b46c1}
+.course-lesson-05 .rolearrow{display:flex;align-items:center;justify-content:center;font-size:36px;color:#1d2f5c}
+.course-lesson-05 .stream{display:flex;flex-direction:column;gap:8px}
+.course-lesson-05 .sp{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}
+.course-lesson-05 .sp small{font-family:var(--serif);color:#fff;background:#1d2f5c;border-radius:10px;text-align:center;padding:6px 0;font-size:16px}
+.course-lesson-05 .sp span{font-size:19px;background:#f4f8fd;border:1.5px solid #c9d7ea;border-radius:10px;padding:8px 14px;color:#1d2433}
+.course-lesson-05 .sp.end small{background:#6b46c1}
+.course-lesson-05 .sp.end span{background:#f7f4fc;border-color:#e2daf2}
+.course-lesson-05 .joinline{text-align:center;margin:12px 0 8px;color:#1d2f5c;font-size:18px;font-weight:700}
+.course-lesson-05 .joined{background:#f1f9f4;border:1.5px solid #b7dcc6;border-radius:12px;padding:12px 16px;font-size:19px;line-height:1.7;color:#1d2433}
+.course-lesson-05 .cb pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.course-lesson-05 .nw{white-space:nowrap}
+.course-lesson-05 .fnote{font-size:15px}
+.course-lesson-05 .tk span{font-size:16px;padding:6px 10px}
+.course-lesson-05 .tk small{font-size:12px}
+.course-lesson-05 .bcol .bh{font-size:15px}
+.course-lesson-05 .brow{font-size:14px}
+.course-lesson-05 .win{height:52px}
+.course-lesson-05 .win div{font-size:14px}
+.course-lesson-05 .legend{font-size:14px}
+.course-lesson-05 .grow .gs{font-size:14px}
+.course-lesson-05 .grow .gc{font-size:14px}
+.course-lesson-05 .grow .gp{font-size:14px}
+@container (max-width: 599px){
+  .course-lesson-05 .bars{grid-template-columns:1fr;gap:12px}
+  .course-lesson-05 .grow{grid-template-columns:64px 1fr;gap:8px}
+  .course-lesson-05 .grow .gp{grid-column:2}
+  .course-lesson-05 .win div{font-size:12px;padding:0 2px}
+  .course-lesson-05 .tk span{font-size:14px;padding:5px 8px;min-width:36px}
+}
+
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>第一次调用模型 API（下）</h1>
+<p class="sub">流式输出、用量统计，以及方案取舍、常见工程坑和动手作业</p></div>
+<div class="body">
+<div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol><li><em>1</em><span>会把流式返回的片段按顺序拼回完整正文，并知道结束原因和用量可能在不同事件里到达</span></li><li><em>2</em><span>能读懂 prompt_tokens、completion_tokens 和 total_tokens，并知道本课教学接口的计数规则和真实接口可能不同</span></li><li><em>3</em><span>能说清流式与非流式的方案取舍，并认出常见工程坑</span></li></ol></div>
+
+<p>上一天我们发出了请求，分清了消息角色，也能从非流式响应里取出正文和用量。今天看流式输出怎样一段一段到达，以及用量统计怎样读。</p>
+
+<div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>流式输出：一段一段到达，再拼回完整回答</h2></div>
+ <p>非流式调用要等整段回答生成完，才一次返回。回答较长时，等待期间界面上什么都没有。流式输出换了一种返回方式：请求里加上 <code>"stream": true</code> 后，接口用服务器发送事件（Server-Sent Events，SSE）陆续返回许多小片段。程序可以一边接收一边显示，最后再得到完整正文。</p>
+ <p>流式响应的 <code>Content-Type</code> 不再是普通 JSON，而是 <code>text/event-stream</code>。每一段事件通常以 <code>data:</code> 开头，后面跟一个 JSON 对象，或者跟结束标记 <code>[DONE]</code>。这些对象的 <code>object</code> 是 <code>chat.completion.chunk</code>。片段里没有完整的 <code>message</code>，新增的文字在 <code>delta</code> 里。第一个片段常常只声明角色是 assistant，<code>content</code> 为空字符串。中间片段带来一小段正文。接近结束时，有一个片段的 <code>delta</code> 为空，并带上 <code>finish_reason</code>。</p>
+ <div class="cb"><div class="cap"><span>示例代码</span><b>steps/03_stream.py</b></div><pre><span class="s">&quot;&quot;</span><span class="s">&quot;发送一次流式请求，逐段打印 delta，再把正文拼起来。&quot;</span><span class="s">&quot;&quot;</span>
+<span class="k">import</span> json
+<span class="k">import</span> urllib.request
+<span class="k">from</span> common <span class="k">import</span> TEACHING_KEY, URL, first_messages
+
+payload = {
+    <span class="s">&quot;model&quot;</span>: <span class="s">&quot;teaching-fixture&quot;</span>,
+    <span class="s">&quot;messages&quot;</span>: <span class="fn">first_messages</span>(),
+    <span class="s">&quot;temperature&quot;</span>: 0.2,
+    <span class="s">&quot;stream&quot;</span>: <span class="k">True</span>,
+    <span class="s">&quot;stream_options&quot;</span>: {<span class="s">&quot;include_usage&quot;</span>: <span class="k">True</span>},
+}
+raw = json.<span class="fn">dumps</span>(payload, ensure_ascii=<span class="k">False</span>).<span class="fn">encode</span>(<span class="s">&quot;utf-8&quot;</span>)
+req = urllib.request.<span class="fn">Request</span>(
+    URL,
+    data=raw,
+    headers={
+        <span class="s">&quot;Content-Type&quot;</span>: <span class="s">&quot;application/json&quot;</span>,
+        <span class="s">&quot;Authorization&quot;</span>: f<span class="s">&quot;Bearer {TEACHING_KEY}&quot;</span>,
+    },
+    method=<span class="s">&quot;POST&quot;</span>,
+)
+
+pieces: list[str] = []
+usage = <span class="k">None</span>
+finish = <span class="k">None</span>
+<span class="k">with</span> urllib.request.<span class="fn">urlopen</span>(req, timeout=10) <span class="k">as</span> resp:
+    <span class="fn">print</span>(<span class="s">&quot;HTTP 状态：&quot;</span>, resp.status)
+    <span class="fn">print</span>(<span class="s">&quot;Content-Type：&quot;</span>, resp.headers.<span class="fn">get</span>(<span class="s">&quot;Content-Type&quot;</span>))
+    <span class="k">for</span> raw_line <span class="k">in</span> resp:
+        line = raw_line.<span class="fn">decode</span>(<span class="s">&quot;utf-8&quot;</span>).<span class="fn">strip</span>()
+        <span class="k">if</span> <span class="k">not</span> line:
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="k">not</span> line.<span class="fn">startswith</span>(<span class="s">&quot;data:&quot;</span>):
+            <span class="k">continue</span>
+        data = line[<span class="fn">len</span>(<span class="s">&quot;data:&quot;</span>):].<span class="fn">strip</span>()
+        <span class="k">if</span> data == <span class="s">&quot;[DONE]&quot;</span>:
+            <span class="fn">print</span>(<span class="s">&quot;收到结束标记：[DONE]&quot;</span>)
+            <span class="k">break</span>
+        chunk = json.<span class="fn">loads</span>(data)
+        choices = chunk.<span class="fn">get</span>(<span class="s">&quot;choices&quot;</span>) <span class="k">or</span> []
+        <span class="k">if</span> <span class="k">not</span> choices:
+            usage = chunk.<span class="fn">get</span>(<span class="s">&quot;usage&quot;</span>)
+            <span class="fn">print</span>(<span class="s">&quot;用量片段：&quot;</span>, json.<span class="fn">dumps</span>(usage, ensure_ascii=<span class="k">False</span>))
+            <span class="k">continue</span>
+        choice = choices[0]
+        delta = choice.<span class="fn">get</span>(<span class="s">&quot;delta&quot;</span>) <span class="k">or</span> {}
+        <span class="k">if</span> choice.<span class="fn">get</span>(<span class="s">&quot;finish_reason&quot;</span>):
+            finish = choice[<span class="s">&quot;finish_reason&quot;</span>]
+        <span class="k">if</span> <span class="s">&quot;role&quot;</span> <span class="k">in</span> delta:
+            <span class="fn">print</span>(<span class="s">&quot;开始片段 role=&quot;</span>, delta[<span class="s">&quot;role&quot;</span>], <span class="s">&quot;content=&quot;</span>, <span class="fn">repr</span>(delta.<span class="fn">get</span>(<span class="s">&quot;content&quot;</span>, <span class="s">&quot;&quot;</span>)))
+        <span class="k">if</span> delta.<span class="fn">get</span>(<span class="s">&quot;content&quot;</span>):
+            pieces.<span class="fn">append</span>(delta[<span class="s">&quot;content&quot;</span>])
+            <span class="fn">print</span>(<span class="s">&quot;正文片段：&quot;</span>, delta[<span class="s">&quot;content&quot;</span>])
+
+<span class="fn">print</span>()
+<span class="fn">print</span>(<span class="s">&quot;拼接后的正文：&quot;</span>, <span class="s">&quot;&quot;</span>.<span class="fn">join</span>(pieces))
+<span class="fn">print</span>(<span class="s">&quot;结束原因：&quot;</span>, finish)
+<span class="fn">print</span>(<span class="s">&quot;流式用量：&quot;</span>, json.<span class="fn">dumps</span>(usage, ensure_ascii=<span class="k">False</span>))</pre></div>
+ <p>这段程序按行读取响应。空行跳过，不是以 <code>data:</code> 开头的行也跳过。遇到 <code>[DONE]</code> 就停止。其余行去掉前缀后解析成 JSON。如果 <code>choices</code> 是空列表，就去看这一段里的 <code>usage</code>；否则取出 <code>delta</code> 中的 <code>content</code>，按到达顺序放进列表。最后用空字符串把这些片段连接起来。</p>
+ <div class="cb term"><div class="cap"><span>运行结果</span><b>steps/03_stream.py</b></div><pre>HTTP 状态： 200
+Content-Type： text/event-stream; charset=utf-8
+开始片段 role= assistant content= ''
+正文片段： 入组率低于 80% 的中心有 3 个：
+正文片段： S05（44.4%）、
+正文片段： S02（56.0%）、
+正文片段： S04（65.0%）。
+正文片段： 依据：
+正文片段： 入组率 = 实际入组数 ÷ 目标入组数，
+正文片段： 低于 80% 算落后。
+用量片段： {"prompt_tokens": 148, "completion_tokens": 68, "total_tokens": 216}
+收到结束标记：[DONE]
+
+拼接后的正文： 入组率低于 80% 的中心有 3 个：S05（44.4%）、S02（56.0%）、S04（65.0%）。依据：入组率 = 实际入组数 ÷ 目标入组数，低于 80% 算落后。
+结束原因： stop
+流式用量： {"prompt_tokens": 148, "completion_tokens": 68, "total_tokens": 216}</pre></div>
+ <div class="fig"><div class="ft">示意图 · 流式片段按顺序拼接后，与非流式响应中的正文相同</div>
+  <div class="stream">
+   <div class="sp"><small>开始</small><span>role = assistant，content 为空</span></div>
+   <div class="sp"><small>片段 1</small><span>入组率低于 80% 的中心有 3 个：</span></div>
+   <div class="sp"><small>片段 2</small><span>S05（44.4%）、</span></div>
+   <div class="sp"><small>片段 3</small><span>S02（56.0%）、</span></div>
+   <div class="sp"><small>片段 4</small><span>S04（65.0%）。</span></div>
+   <div class="sp"><small>片段 5</small><span>依据：</span></div>
+   <div class="sp"><small>片段 6</small><span>入组率 = 实际入组数 ÷ 目标入组数，</span></div>
+   <div class="sp"><small>片段 7</small><span>低于 80% 算落后。</span></div>
+   <div class="sp end"><small>结束</small><span>finish_reason = stop，然后是用量片段和 [DONE]</span></div>
+  </div>
+  <div class="joinline">↓ 按顺序拼接 delta.content</div>
+  <div class="joined">入组率低于 80% 的中心有 3 个：S05（44.4%）、S02（56.0%）、S04（65.0%）。依据：入组率 = 实际入组数 ÷ 目标入组数，低于 80% 算落后。</div>
+ </div>
+ <p>把 7 个正文片段按顺序接起来，得到的文字和非流式响应里的 <code>message.content</code> 完全相同。开始片段的空字符串不要当成一段回答，结束片段的空 <code>delta</code> 也不要覆盖已经拼好的文字。如果只显示最后一个正文片段，屏幕上只会留下「低于 80% 算落后。」，前面的中心名单都丢了。</p>
+ <p>教学接口是按标点切开这些片段的，所以每一段看起来都像一句完整的短语。真实服务的片段边界由服务决定，可能切在一个词、一个数字甚至一个标点中间。一个片段也不等于一个 token。程序不应该假设每个片段都能单独阅读，只应该按顺序拼接。</p>
+ <p>还有一个容易忽略的细节：网络一次读到的字节，不一定刚好是一行，也不一定刚好是一个事件。本课按行读取，是因为 Python 在按行迭代响应时会把行收完整。如果自己按固定字节数读取，就要先把不完整的行留到下一次再拼。另外，OpenAI 的流式响应里还可能出现以冒号开头的注释行，用来保持连接；本课的教学接口没有发送这种行，但解析时跳过非 <code>data:</code> 行，可以避免把它当成 JSON。</p>
+ <p>默认情况下，流式片段里不一定带有整次请求的用量。OpenAI 文档说明：只有在 <code>stream</code> 为 true 时才设置 <code>stream_options</code>；其中 <code>include_usage</code> 为 true 时，会在 <code>data: [DONE]</code> 之前额外返回一个片段，这个片段的 <code>choices</code> 是空数组，<code>usage</code> 是整次请求的用量。其他片段上的 <code>usage</code> 为 null。如果流在中途断开，这个用量片段可能收不到。本课的运行结果里，用量片段出现在结束原因之后、<code>[DONE]</code> 之前，和这个顺序一致。</p>
+
+<div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>用量统计：输入、输出和合计</h2></div>
+ <p>非流式响应的 <code>usage</code> 里有三个基本数字。<code>prompt_tokens</code> 是输入用量，<code>completion_tokens</code> 是输出用量，<code>total_tokens</code> 是两者之和。真实接口还可能附带缓存 token、推理 token 等明细，本课先把这三个基本数字读清楚。</p>
+ <p>这一次第一轮的结果是：输入 148，输出 68，合计 216。148 + 68 = 216，合计对得上。输入 148 也和上一课的统计一致。上一课分别数过：系统说明 26、口径说明 35、中心数据 71、用户问题 16，加起来是 148。上一课同时注明，那里只统计文本本身，不含接口为消息格式额外计入的 token。</p>
+ <p>教学接口的计数规则是：用 tiktoken 的 <code>o200k_base</code> 分别计算每条消息 <code>content</code> 的 token 数，再相加，作为 <code>prompt_tokens</code>；用同一套编码计算返回正文的 token 数，作为 <code>completion_tokens</code>。它没有额外计入消息角色和分隔格式。真实服务的 <code>prompt_tokens</code> 往往会把消息格式也算进去，而且所用分词器可能不同。所以这里的 148 能和上一课对上，但不能据此认为某个真实接口对同样内容也一定返回 148。</p>
+ <p>第二轮的输入是 232。它可以这样核对：第一轮输入 148，加上第一轮回答 68，再加上追问「刚才这些落后的中心里，入组率最低的是哪一个？」的 16，得到 232。第二轮输出 13，合计 245。对话继续下去时，历史会被再次计入输入，所以轮次越多，每次请求的 <code>prompt_tokens</code> 通常越大。这就是上一课说的：多轮看起来记得，是因为程序把历史又发了一次；发出去的历史也会计入用量。</p>
+ <p>用量统计有两个直接用途。一是核对这次请求大概处理了多少内容，发现输入异常变长时，回头检查是不是把不需要的历史或数据重复放进去了。二是了解消耗。费用如果按 token 计算，就要以所用服务返回的用量和它的计价规则为准，不能用字符数代替，也不能把教学接口的数字当成账单。</p>
+ <div class="call why"><div class="t">为什么成功返回之后还要看用量和结束原因</div>
+  <p>HTTP 200 只说明接口接受了请求并返回了结果。它不说明回答完整，也不说明回答正确。结束原因是 <code>length</code> 时，正文可能只有前半段。用量可以帮助发现输入是否异常。正文里的数字还要和数据、口径核对。这三件事分别回答「请求有没有成功」「回答有没有写完」「回答有没有依据」，不能互相替代。</p></div>
+
+<div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>方案取舍</h2></div>
+ <h3>非流式，还是流式</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>非流式</td><td data-label="适合的场景">程序要等完整结果再继续处理，例如后面要解析字段、写入记录、做核对</td><td data-label="代价和限制">回答较长时，拿到结果之前没有中间内容；一次得到完整 JSON，读取路径比较直接</td></tr>
+  <tr><td>流式</td><td data-label="适合的场景">需要尽快把已经生成的文字显示出来，减少等待时的空白</td><td data-label="代价和限制">要处理事件格式、片段拼接和中途断开；用量不一定出现在每个片段里，断开时可能拿不到最后的用量</td></tr>
+ </table></div>
+ <p>两种做法拿到的完整正文应当一致，本课的例子里也确实一致。选择取决于程序下一步要不要完整结果，以及使用者是否需要边生成边看到文字。流式不会让回答本身更正确，非流式也不会让回答更正确。</p>
+ <h3>直接发送 HTTP，还是使用官方 SDK</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>用标准库直接发送 HTTP</td><td data-label="适合的场景">第一次学习请求和响应，想亲眼看到请求头、JSON 和流式事件</td><td data-label="代价和限制">错误处理、重试、流式解析都要自己写；不同服务的细节差异也要自己处理</td></tr>
+  <tr><td>使用服务商提供的 SDK</td><td data-label="适合的场景">正式接入某个服务，希望少写底层请求代码</td><td data-label="代价和限制">要安装对应的库，并跟上它的版本变化；SDK 会隐藏一部分原始报文，排查时仍需要知道底层字段</td></tr>
+ </table></div>
+ <p>本课用标准库，是为了把字段暴露出来。这不是说正式项目必须手写 HTTP，也不是说用了 SDK 就可以不理解 <code>messages</code>、<code>choices</code> 和 <code>usage</code>。SDK 最终仍然是在发送这类请求、读取这类响应。</p>
+ <h3>开发者指令用 system，还是用 developer</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>system</td><td data-label="适合的场景">所用接口和模型接受 system，或兼容接口的示例使用 system</td><td data-label="代价和限制">OpenAI 文档写明，当前推理模型上 developer 消息替代 system 消息</td></tr>
+  <tr><td>developer</td><td data-label="适合的场景">所用模型的文档要求或建议使用 developer 来写开发者指令</td><td data-label="代价和限制">换到只按 system 编写的兼容接口时，需要核对该接口是否接受 developer</td></tr>
+ </table></div>
+ <p>两者都是开发者提供的指令，不是用户这一次的提问。选哪一个，以所用模型的文档为准，不要在程序里写死成永远只能用其中一个。</p>
+
+<div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>常见工程坑</h2></div>
+ <p>下面这些问题是调用模型接口时公认常见的情况，也和本课的示例直接相关。每条按现象、原因和解决办法来写。本课还在第一阶段，这些内容不记入贯穿项目的实现记录。</p>
+ <div class="pit"><div class="ph"><em>1</em><b>把密钥写进代码，或者在失败时仍去读取回答</b></div><div class="pb">
+  <p><b class="l x">现象</b>代码或日志里出现真实密钥；或者请求已经返回 401、400，程序却继续按成功响应去取 <code>choices</code>，随后报错或得到空结果。</p>
+  <p><b class="l y">原因</b>密钥写在源文件里，容易被复制和提交。失败响应的正文是错误说明，结构与成功响应不同，里面通常没有可用的 <code>choices[0].message.content</code>。</p>
+  <p><b class="l z">解决办法</b>真实密钥放在环境变量等不随代码传播的地方。先判断 HTTP 状态码，不是成功状态时记录错误信息并停止按成功路径解析。本课的 <code>teaching-local</code> 只是教学字符串。</p></div></div>
+ <div class="pit"><div class="ph"><em>2</em><b>从错误的字段取正文</b></div><div class="pb">
+  <p><b class="l x">现象</b>响应明明成功，程序却取不到回答，或者把整个 JSON 当成了回答。</p>
+  <p><b class="l y">原因</b>非流式正文在 <code>choices[0].message.content</code>，流式新增文字在 <code>choices[0].delta.content</code>。两种响应的路径不同。流式的用量片段里 <code>choices</code> 还是空数组。</p>
+  <p><b class="l z">解决办法</b>先确认这次是非流式还是流式，再按对应路径读取。读取前检查列表是否为空，不要假设每一段都有正文。</p></div></div>
+ <div class="pit"><div class="ph"><em>3</em><b>把某一个流式片段当成完整回答</b></div><div class="pb">
+  <p><b class="l x">现象</b>界面或日志里只出现回答的最后一小段，或者片段顺序乱了，文字接不上。</p>
+  <p><b class="l y">原因</b>流式返回的是增量。一个片段不是完整回答，也不一定是一个完整的词。开始片段还可能只有角色，没有正文。</p>
+  <p><b class="l z">解决办法</b>按到达顺序追加 <code>delta.content</code>，忽略空内容，直到结束标记。需要完整结果时，使用拼接后的全文。</p></div></div>
+ <div class="pit"><div class="ph"><em>4</em><b>只看请求成功，不看回答是否被截断</b></div><div class="pb">
+  <p><b class="l x">现象</b>状态码是 200，回答却停在半句话，后面的中心名单不见了。</p>
+  <p><b class="l y">原因</b>输出达到长度上限时，接口仍可能返回成功状态，但 <code>finish_reason</code> 是 <code>length</code>。本课把上限设为 12 时，正文只剩「入组率低于 80% 的中心有 」。</p>
+  <p><b class="l z">解决办法</b>读取正文的同时检查 <code>finish_reason</code>。如果是 <code>length</code>，不要把这段文字当作完整结论；根据需要提高输出上限，或者缩短要求模型写出的内容。</p></div></div>
+ <div class="pit"><div class="ph"><em>5</em><b>第二轮没有把上一轮的 assistant 回答发回去</b></div><div class="pb">
+  <p><b class="l x">现象</b>追问「刚才这些落后的中心里」时，回答对不上上一轮，或者重新开始回答。</p>
+  <p><b class="l y">原因</b>模型不会自动保留上一轮请求的内容。上一轮的回答要由程序作为 <code>role</code> 为 <code>assistant</code> 的消息，放进下一轮的 <code>messages</code>。</p>
+  <p><b class="l z">解决办法</b>保存需要继续使用的历史，并按原来的角色和顺序放回下一次请求。历史变长后，还要留意输入用量随之增加。</p></div></div>
+
+<div class="sec" data-anchor="1" id="sec-5"><div class="n">五</div><h2>小结</h2></div>
+ <div class="sum">
+  <p>一次模型 API 调用，是程序向接口发送 HTTP 请求。请求体里至少有 <code>model</code> 和 <code>messages</code>，请求头里通常有 JSON 类型和密钥。本课用本地教学接口观察这些结构。教学接口不是大模型，返回的是预先写好的教学文本。</p>
+  <p><code>messages</code> 中的 <code>role</code> 说明每条内容是谁写的。system 和 developer 用于开发者指令，user 用于用户这一侧的内容，assistant 用于模型已经给出的回答。多轮对话要把上一轮的 assistant 回答由程序再发回去。</p>
+  <p>非流式响应的正文在 <code>choices[0].message.content</code>。流式响应按事件陆续返回，新增文字在 <code>delta.content</code>，要按顺序拼接。结束原因 <code>stop</code> 表示正常结束，<code>length</code> 表示可能被截断。</p>
+  <p><code>usage</code> 中的 <code>prompt_tokens</code>、<code>completion_tokens</code> 和 <code>total_tokens</code> 分别是输入、输出和合计。本课第一轮是 148、68、216。教学接口只统计消息文本，真实接口的计数可能包含消息格式，也可能使用不同的分词器。</p>
+ </div>
+
+<div class="sec" data-anchor="1" id="sec-hw"><div class="n">六</div><h2>动手作业</h2></div>
+<div class="task">
+  <div class="hd"><b>拼接流式片段</b><span>当天可完成</span></div>
+  <p>继续使用 <code>lessons/lesson-05/code/homework/read_response.py</code>。流式原文已保存在 <code>outputs/stream.txt</code>。</p>
+  <ol class="hw-steps">
+    <li>补全 <code>collect_stream_text</code>：按行读取 <code>outputs/stream.txt</code>，跳过空行和非 <code>data:</code> 行；遇到 <code>[DONE]</code> 结束；按顺序拼接 <code>delta.content</code>；记下结束原因和用量。</li>
+    <li>运行完整脚本，确认流式拼接正文与非流式正文一致（或按课内说明可核对）。</li>
+  </ol>
+  <p><b>验收标准：</b>流式拼接得到完整正文；结束原因和用量能打印出来；空行与非 data 行被正确跳过。</p>
+</div>
+
+<div class="think" data-anchor="1" id="sec-think">
+  <span class="lab">思考题 · 留给你自己想</span>
+  <p>如果一次流式调用已经收到了几个正文片段，随后连接中断，没有收到结束原因，也没有收到 [DONE]，程序可以把已经拼起来的文字当作完整回答吗？这时还缺哪些信息，才能判断这段文字能不能用？</p>
+  <p class="hint">不用回复，想清楚即可。后面的课程会回到这个问题。</p>
+</div>
+
+<div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 6 课 · 提示词设计</b></div><p class="d">指令、约束、示例、输出要求。进入第二阶段。</p></div><div class="r">每日更新</div></div>
+
+</div>
+</article>

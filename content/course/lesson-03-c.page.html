@@ -1,0 +1,404 @@
+<article class="course-doc course-lesson-03">
+<style>
+/* 第 3 课页面专用样式：全部限定在 .course-lesson-03 内，不影响第 1、2 课 */
+.course-lesson-03{--l3-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-03 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-03 .body > p strong{color:#1d2433}
+.course-lesson-03 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-03 code{font-family:var(--l3-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-03 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-03 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-03 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-03 .cb .cap b{font-family:var(--l3-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-03 .cb pre{margin:0;font-family:var(--l3-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-03 .cb.term{border-color:#1b2745}
+.course-lesson-03 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-03 .cb.term .cap b{color:#f6c970}
+.course-lesson-03 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-03 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-03 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-03 .cb.err{border-color:#e6bcb8}
+.course-lesson-03 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-03 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-03 .p{color:#f2b84b;user-select:none}
+.course-lesson-03 .c{color:#7d8aa3}
+.course-lesson-03 .k{color:#8a4fc4}
+.course-lesson-03 .s{color:#b5651d}
+.course-lesson-03 .fn{color:#2b6cb0}
+.course-lesson-03 .term .c{color:#8d9ab5}
+.course-lesson-03 .term .k{color:#c9a3f5}
+.course-lesson-03 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-03 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-03 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-03 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-03 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-03 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-03 table.dt td.num,.course-lesson-03 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-03 table.dt td.mono{font-family:var(--l3-mono);color:#1d2f5c}
+.course-lesson-03 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-03 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-03 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-03 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-03 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-03 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-03 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-03 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-03 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-03 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-03 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-03 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-03 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-03 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-03 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-03 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l3-mono)}
+.course-lesson-03 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-03 .envrow span:first-child{font-family:var(--l3-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-03 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-03 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-03 .lod{display:flex;align-items:stretch}
+.course-lesson-03 .lvar{align-self:center;font-family:var(--l3-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-03 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-03 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-03 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-03 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-03 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l3-mono);font-size:13px;padding:2px 0}
+.course-lesson-03 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l3-mono);font-size:12px;line-height:1.65}
+.course-lesson-03 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-03 .li dl div:last-child{border-bottom:0}
+.course-lesson-03 .li dl dt{color:#6b46c1}
+.course-lesson-03 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-03 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-03 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-03 .mods > svg{width:60px;height:230px}
+.course-lesson-03 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-03 .mbox b{display:block;font-family:var(--l3-mono);font-size:15px;color:var(--c)}
+.course-lesson-03 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-03 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-03 .pkg .ph{font-family:var(--l3-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-03 .pkg .mbox{margin-top:8px}
+.course-lesson-03 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-03 .tree{margin:4px 0 16px;font-family:var(--l3-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-03 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-03 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-03 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-03 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-03 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-03 .pit .pb{padding:12px 16px 2px}
+.course-lesson-03 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-03 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-03 .pit .pb p b.x{background:#b3402f}
+.course-lesson-03 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-03 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-03 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-03 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-03 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-03 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-03 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-03 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-03 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-03 .crit li{margin-bottom:3px}
+.course-lesson-03 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-03 .body{padding:0 28px}
+  .course-lesson-03 .body > p{font-size:16.5px}
+  .course-lesson-03 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-03 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-03 .lod{flex-direction:column;gap:6px}
+  .course-lesson-03 .lvar{align-self:flex-start}
+  .course-lesson-03 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-03 .envs{grid-template-columns:1fr}
+  .course-lesson-03 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-03 .mods > svg{display:none}
+  .course-lesson-03 .mods::after{content:none}
+  .course-lesson-03 table.dt th,.course-lesson-03 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-03 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-03 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-03 .tree .tc::before{content:"— "}
+  .course-lesson-03 .tw{overflow:visible}
+  .course-lesson-03 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-03 table.cmp tr{display:block}
+  .course-lesson-03 table.cmp tr:first-child{display:none}
+  .course-lesson-03 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-03 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-03 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-03 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>Python 起步（下）</h1>
+<p class="sub">拆成模块，加上方案取舍、常见工程坑和动手作业</p></div>
+<div class="body">
+<div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol><li><em>1</em><span>把程序拆成模块和包，理解导入时 Python 去哪里找模块，以及 if __name__ == "__main__": 的作用</span></li><li><em>2</em><span>能说清本课里依赖管理、类型标注和数据结构的方案取舍</span></li><li><em>3</em><span>补全访视完成率的小程序（三个文件），并用 mypy 检查</span></li></ol></div>
+
+<p>前两天我们已经能读数据、写函数、做筛选。今天把小程序拆成几个文件，看看方案取舍和常见坑，并完成完整的动手作业。</p>
+
+<div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>拆成模块：把小程序组织成几个文件</h2></div>
+ <p>到现在为止，读取、计算、筛选都写在一个文件里。程序再长大一些，一个文件会越来越难找、难改。<strong>模块</strong>就是一个 <code>.py</code> 文件，里面的函数可以被别的文件导入使用；装着若干模块的文件夹，如果里面有 <code>__init__.py</code>，就可以作为一个<strong>包</strong>（在常见的导入方式下是这样；没有 <code>__init__.py</code> 的文件夹在某些情况下也能作为命名空间包导入，这里不展开）。我们把程序拆成下面的结构：</p>
+ <div class="tree">code/
+├── data/
+│   └── centers.csv        <span class="tc">虚构的中心入组数据</span>
+├── viz_assistant/             <span class="tc">包</span>
+│   ├── __init__.py        <span class="tc">空文件，表明这是一个包</span>
+│   ├── data.py            <span class="tc">模块：读取 CSV</span>
+│   └── metrics.py         <span class="tc">模块：计算入组率、筛选落后中心</span>
+├── main.py                <span class="tc">入口：组织流程并打印结果</span>
+└── .venv/                 <span class="tc">虚拟环境</span></div>
+ <div class="fig"><div class="ft">示意图 · 入口文件 main.py 从包 viz_assistant 的两个模块中导入函数</div>
+  <div class="mods">
+   <div class="mbox" style="--c:#2f6db5;--bg:#f4f8fd"><b>main.py</b><span>读取命令行参数<br>调用函数、打印结果<br><code>if __name__ == "__main__":</code></span></div>
+   <svg width="60" height="230" viewBox="0 0 60 230" aria-hidden="true">
+    <path d="M60 62 H32 V115 H6" fill="none" stroke="#6b46c1" stroke-width="2.5"/>
+    <path d="M60 176 H32 V115" fill="none" stroke="#6b46c1" stroke-width="2.5"/>
+    <path d="M12 108 L3 115 L12 122 Z" fill="#6b46c1"/>
+   </svg>
+   <div class="pkg"><div class="ph">viz_assistant /</div>
+    <div class="mbox" style="--c:#23845a;--bg:#fff"><b>data.py</b><span><code>load_sites(path)</code>：读取 CSV，把数字列转成 int</span></div>
+    <div class="mbox" style="--c:#c27a12;--bg:#fff"><b>metrics.py</b><span><code>enrollment_rate(...)</code>：计算入组率<br><code>find_behind(...)</code>：筛选并按入组率排序</span></div>
+   </div>
+  </div>
+  <div class="lnote">箭头从两个模块指向 main.py，表示 main.py 通过 <code>from viz_assistant.data import load_sites</code> 和 <code>from viz_assistant.metrics import enrollment_rate, find_behind</code> 使用它们。<code>metrics.py</code> 不依赖 <code>data.py</code>，可以单独测试。</div>
+ </div>
+ <p><code>viz_assistant/data.py</code> 就是第四节的 <code>load_sites</code>，<code>viz_assistant/metrics.py</code> 就是第七节的 <code>enrollment_rate</code> 和 <code>find_behind</code>，内容不变，只是换了位置。新写的是入口文件：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>main.py</b></div><pre><span class="s">"""数据可视化助手的第一个小程序：找出入组进度落后的中心。"""</span>
+<span class="k">import</span> sys
+
+<span class="k">from</span> viz_assistant.data <span class="k">import</span> load_sites
+<span class="k">from</span> viz_assistant.metrics <span class="k">import</span> enrollment_rate, find_behind
+
+
+<span class="k">def</span> <span class="fn">main</span>() -> None:
+    path = sys.argv[1] <span class="k">if</span> len(sys.argv) > 1 <span class="k">else</span> "data/centers.csv"
+    threshold = 0.8
+    sites = load_sites(path)
+
+    print("各中心入组率：")
+    <span class="k">for</span> site <span class="k">in</span> sites:
+        <span class="k">if</span> site["target"] == 0:
+            print(f"  {site['site_id']} {site['site_name']} 目标入组数为 0，无法计算")
+            <span class="k">continue</span>
+        rate = enrollment_rate(site["enrolled"], site["target"])
+        print(f"  {site['site_id']} {site['site_name']} {rate:.1%}")
+
+    behind = find_behind(sites, threshold)
+    print(f"入组率低于 {threshold:.0%} 的中心共 {len(behind)} 个：")
+    <span class="k">for</span> site <span class="k">in</span> behind:
+        rate = enrollment_rate(site["enrolled"], site["target"])
+        print(f"  {site['site_id']} {site['site_name']} {rate:.1%}"
+              f"（{site['enrolled']}/{site['target']}）")
+
+
+<span class="k">if</span> __name__ == "__main__":
+    main()</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果 · 在 code/ 目录下执行</span><b>.venv/bin/python main.py</b></div><pre>各中心入组率：
+  S01 虚构中心甲 90.0%
+  S02 虚构中心乙 56.0%
+  S03 虚构中心丙 100.0%
+  S04 虚构中心丁 65.0%
+  S05 虚构中心戊 44.4%
+入组率低于 80% 的中心共 3 个：
+  S05 虚构中心戊 44.4%（20/45）
+  S02 虚构中心乙 56.0%（28/50）
+  S04 虚构中心丁 65.0%（39/60）</pre></div>
+ <p>开头问题的答案出来了：本月入组进度落后的中心是 S05、S02、S04，其中 S05 最低，只有 44.4%。用 mypy 一起检查入口和包，结果是 <code>Success: no issues found in 4 source files</code>，标注和代码没有矛盾。</p>
+ <p><code>sys.argv</code> 是命令行参数列表，<code>sys.argv[0]</code> 是脚本名，<code>sys.argv[1]</code> 是第一个额外参数。所以 <code>.venv/bin/python main.py data/centers_zero.csv</code> 可以换一份数据运行；不传参数时使用默认路径 <code>data/centers.csv</code>。<code>main</code> 的返回标注 <code>-&gt; None</code> 表示这个函数不返回有意义的值，它的职责就是打印。</p>
+ <h3>if __name__ == "__main__": 是做什么的</h3>
+ <p>每个模块都有一个内置变量 <code>__name__</code>。当文件被当作脚本直接运行时，它的 <code>__name__</code> 是 <code>"__main__"</code>；当它被别的文件 <code>import</code> 时，<code>__name__</code> 是模块自己的名字。关键在于：<strong>导入一个模块时，Python 会从头到尾执行这个模块里的代码</strong>。如果模块里有不在函数中的打印或计算，导入时就会执行。用两个小文件验证：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>guard/report.py</b></div><pre><span class="k">def</span> <span class="fn">build_report</span>() -> str:
+    <span class="k">return</span> "落后中心：S05、S02、S04"
+
+
+print("report.py 被执行，__name__ =", __name__)
+
+<span class="k">if</span> __name__ == "__main__":
+    print(build_report())</pre></div>
+ <div class="cb"><div class="cap"><span>代码</span><b>guard/use_report.py</b></div><pre><span class="k">from</span> report <span class="k">import</span> build_report
+
+print("在 use_report 里调用：", build_report())</pre></div>
+ <div class="cb out"><div class="cap"><span>运行结果 · 在 guard/ 目录下执行</span><b>两种运行方式</b></div><pre><span class="c"># 直接运行 report.py</span>
+report.py 被执行，__name__ = __main__
+落后中心：S05、S02、S04
+
+<span class="c"># 运行 use_report.py，它导入了 report</span>
+report.py 被执行，__name__ = report
+在 use_report 里调用： 落后中心：S05、S02、S04</pre></div>
+ <p>导入时，<code>report.py</code> 里那句 <code>print</code> 照样执行了，但此时 <code>__name__</code> 是 <code>report</code>，所以 <code>if</code> 条件不成立，<code>build_report()</code> 没有被打印。如果把打印报告那一行写在 <code>if</code> 外面，那么别的文件只是想借用 <code>build_report</code>，也会顺带把报告打印出来（实际运行时确实多出了一行 <code>落后中心：S05、S02、S04</code>）。所以 <code>main.py</code> 把 <code>main()</code> 放进这个判断里：直接运行时执行，被导入时只提供函数。</p>
+ <h3>导入时 Python 去哪里找模块</h3>
+ <p>执行 <code>import</code> 时，Python 会按顺序在一组位置里查找模块，这组位置保存在 <code>sys.path</code> 里。用 <code>python 文件名</code> 运行脚本时，排在第一位的是<strong>这个脚本所在的目录</strong>；用 <code>python -c "..."</code> 执行一小段代码时，排在第一位的是<strong>当前所在的目录</strong>。所以「在哪个目录执行」「脚本放在哪里」会影响能不能找到模块。</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · 在 steps/ 目录下导入</span><b>ModuleNotFoundError</b></div><pre><span class="c"># 当前目录是 code/steps/，code/ 下才有 viz_assistant 包</span>
+<span class="p">$</span> ../.venv/bin/python -c "from viz_assistant.data import load_sites"
+ModuleNotFoundError: No module named 'viz_assistant'</pre></div>
+ <div class="cb err"><div class="cap"><span>错误示例 · 模块名写错</span><b>ModuleNotFoundError</b></div><pre><span class="p">$</span> .venv/bin/python -c "from viz_assistant.loader import load_sites"
+ModuleNotFoundError: No module named 'viz_assistant.loader'</pre></div>
+ <p>第一条是因为当前目录 <code>steps/</code> 下没有 <code>viz_assistant</code>，Python 在搜索路径里找不到它。第二条是在 <code>code/</code> 下执行的，包找到了，但包里没有叫 <code>loader</code> 的模块。两条报错很像，区别在于：前者连包都没找到，后者找到了包但没找到里面的模块。模块名和包名区分大小写，文件名写错一个字母也会找不到。</p>
+ <p>还有一种相关但不同的错误：模块找到了，文件路径却找不到。</p>
+ <div class="cb err"><div class="cap"><span>错误示例 · 在 steps/ 目录下运行 main.py</span><b>FileNotFoundError</b></div><pre><span class="p">$</span> cd steps
+<span class="p">$</span> ../.venv/bin/python ../main.py
+FileNotFoundError: [Errno 2] No such file or directory: 'data/centers.csv'</pre></div>
+ <p>这次导入成功了，因为 <code>main.py</code> 在 <code>code/</code> 下，Python 把 <code>code/</code> 放在搜索路径第一位，找到了 <code>viz_assistant</code>。失败的是打开数据文件：<code>"data/centers.csv"</code> 是<strong>相对路径</strong>，它相对于<strong>运行命令时所在的目录</strong>，而不是相对于脚本所在的目录。在 <code>steps/</code> 下运行，它找的是 <code>steps/data/centers.csv</code>，自然不存在。所以本课统一在 <code>code/</code> 目录下运行。</p>
+ <div class="call wrong"><div class="t">不要用标准库模块的名字命名自己的文件</div><p>如果把自己的文件命名为 <code>csv.py</code>，在它所在的目录里执行 <code>import csv</code>，Python 会先找到这个文件，而不是标准库的 <code>csv</code>。实际运行时得到：<code>AttributeError: module 'csv' has no attribute 'DictReader'</code>，错误信息后面还提示考虑重命名这个文件。同理，不要把自己的文件命名为 <code>random.py</code>、<code>types.py</code> 等。</p></div>
+
+<div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>方案取舍</h2></div>
+ <h3>依赖管理：为什么用 Python 自带的 venv 和 pip</h3>
+ <p>创建虚拟环境、安装依赖，本课统一用 Python 自带的 <code>venv</code> 模块和 <code>pip</code>：先用 <code>python3 -m venv .venv</code> 创建环境，再用 <code>.venv/bin/python -m pip install 库名</code> 安装。它们随 Python 一起提供，不需要额外安装任何工具，网上能查到的资料也最多。用 <code>python3 -m venv</code> 建出来的环境默认带有 pip，所以即使电脑上没有单独的 <code>pip</code> 命令，也可以通过 <code>.venv/bin/python -m pip</code> 调用这个环境里的 pip。</p>
+ <p>记录依赖版本，常用做法是把 <code>.venv/bin/python -m pip freeze</code> 的结果保存成 <code>requirements.txt</code> 或 <code>requirements.lock.txt</code> 这样的清单文件。别人拿到项目后，先建好自己的虚拟环境，再执行 <code>.venv/bin/python -m pip install -r requirements.lock.txt</code>，就能按清单里的版本装回来。这种做法的限制是：pip 默认不会自动生成这样的清单，需要自己运行 freeze 保存；而且如果清单里没写死版本，不同时间安装可能得到不同的版本，所以清单里最好写明精确版本号。</p>
+ <p>另外也有 uv 这类需要单独安装的第三方工具，它能把创建环境、安装依赖等步骤合在一起，安装速度通常更快。本课程不使用它，也不需要安装；你只要会用上面的 venv 和 pip 命令就够了。不管用哪种工具，关键都是<strong>每个项目一个环境，并记录依赖版本</strong>。</p>
+ <h3>类型标注：只写标注，还是配合类型检查工具</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th style="width:150px">比较</th><th>只写类型标注</th><th>标注 + mypy / pyright</th></tr>
+  <tr><td>能得到什么</td><td data-label="只写类型标注">代码意图清楚，编辑器可以据此补全和提示</td><td data-label="标注 + mypy / pyright">在运行前发现参数类型不符、返回值不符、访问不存在的属性等问题</td></tr>
+  <tr><td>代价</td><td data-label="只写类型标注">几乎没有；但标注写错也不会有人提醒</td><td data-label="标注 + mypy / pyright">需要安装工具、在开发或提交前多运行一步；第三方库缺少类型信息时需要额外配置</td></tr>
+  <tr><td>限制</td><td data-label="只写类型标注">运行时不检查，错误可能隐藏到真正执行时才出现</td><td data-label="标注 + mypy / pyright">只能发现静态能推断出的问题；标注不完整（如只写 <code>dict</code>）时检查能力有限；不能代替运行程序做测试</td></tr>
+ </table></div>
+ <p>小脚本只写标注也能读懂；代码会被反复修改、会被别的代码调用时，配合检查工具更有价值。无论哪种，都要记住第 3 课（中）的结论：标注本身不在运行时强制检查。</p>
+ <h3>数据结构：列表套字典，还是数据类 dataclass</h3>
+ <p>本课用「列表套字典」存中心数据，因为它和 CSV、以及后面会遇到的 JSON 数据形式很接近，读进来几乎不用转换。另一种常见做法是用标准库 <code>dataclasses</code> 定义一个数据类，每个中心是这个类的一个实例，字段用 <code>site.enrolled</code> 这样的属性访问：</p>
+ <div class="cb"><div class="cap"><span>代码</span><b>steps/13_dataclass.py（节选）</b></div><pre><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+
+
+@dataclass
+<span class="k">class</span> <span class="fn">Site</span>:
+    site_id: str
+    site_name: str
+    target: int
+    enrolled: int
+
+    @property
+    <span class="k">def</span> <span class="fn">rate</span>(self) -> float:
+        <span class="k">return</span> self.enrolled / self.target</pre></div>
+ <div class="cb err"><div class="cap"><span>运行结果</span><b>.venv/bin/python steps/13_dataclass.py</b></div><pre>Site(site_id='S02', site_name='虚构中心乙', target=50, enrolled=28)
+28 56.0%
+Traceback (most recent call last):
+  File "…/code/steps/13_dataclass.py", line 33, in &lt;module&gt;
+    print(sites[1].enrolld)          <span class="c"># 字段名拼错</span>
+          ^^^^^^^^^^^^^^^^
+AttributeError: 'Site' object has no attribute 'enrolld'. Did you mean: 'enrolled'?</pre></div>
+ <p><code>@dataclass</code> 会根据字段标注自动生成初始化方法等常用功能。字段名拼错时，错误信息还提示了相近的 <code>enrolled</code>。用 mypy 检查把 <code>target</code> 传成字符串、并访问 <code>enrolld</code> 的代码，结果是两条错误：<code>Argument "target" to "Site" has incompatible type "str"; expected "int"</code> 和 <code>"Site" has no attribute "enrolld"</code>。但要注意，数据类同样不会在运行时强制字段类型：直接运行 <code>Site(site_id="S02", target="50", enrolled=28)</code> 不会报错，打印出来 <code>target='50'</code> 仍然是字符串。</p>
+ <div class="tw"><table class="cmp">
+  <tr><th style="width:150px">比较</th><th>列表套字典</th><th>数据类 dataclass</th></tr>
+  <tr><td>访问方式</td><td data-label="列表套字典"><code>site["enrolled"]</code>，键是字符串</td><td data-label="数据类 dataclass"><code>site.enrolled</code>，属性名</td></tr>
+  <tr><td>优点</td><td data-label="列表套字典">和 CSV、JSON 形式接近，转换少；可以随时增加键</td><td data-label="数据类 dataclass">字段固定且有类型标注，拼错字段名时类型检查工具能发现；可以把相关计算写成方法或属性</td></tr>
+  <tr><td>代价与限制</td><td data-label="列表套字典">键名拼错要到运行时才报 <code>KeyError</code>；只标注为 <code>dict</code> 时检查工具帮助有限</td><td data-label="数据类 dataclass">需要先定义类，读入 CSV 或 JSON 后要逐个构造实例；字段变化时要改类定义</td></tr>
+ </table></div>
+ <p>数据字段经常变化、主要在不同环节之间传递时，字典很方便；字段固定、代码量大、希望尽早发现拼写错误时，数据类更合适。两者可以混用，比如读文件时先得到字典，再转换成数据类。</p>
+
+<div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>常见工程坑</h2></div>
+ <p>下面这些都是 Python 项目里公认常见的问题，前面大多已经在例子里实际运行过。每条按「现象、原因、解决办法」写。</p>
+
+ <div class="pit"><div class="ph"><em>1</em><b>没建虚拟环境，依赖互相覆盖</b></div><div class="pb">
+  <p><b class="l x">现象</b>原来能运行的代码突然导入失败，报错内容和刚改的代码无关，比如第二节里的 <code>TypeError: ForwardRef._evaluate() missing ...</code>。</p>
+  <p><b class="l y">原因</b>多个项目共用同一个 Python 环境，后安装的库版本覆盖了之前的版本，而依赖它的库并不知道。</p>
+  <p><b class="l z">解决办法</b>每个项目建自己的虚拟环境，确认 <code>sys.prefix</code> 指向项目的 <code>.venv</code>；用 <code>requirements.lock.txt</code> 或锁文件记录版本，出问题时先核对实际安装的版本。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>2</em><b>CSV 读出来的数字是字符串</b></div><div class="pb">
+  <p><b class="l x">现象</b>做除法时报 <code>TypeError: unsupported operand type(s) for /: 'str' and 'str'</code>；如果是 <code>+</code>，字符串会拼接，<code>"36" + "40"</code> 得到 <code>"3640"</code>，不一定报错。</p>
+  <p><b class="l y">原因</b>CSV 是纯文本，<code>csv</code> 模块把每个单元格都读成字符串，不会自动转成数字。</p>
+  <p><b class="l z">解决办法</b>读入时用 <code>int()</code> 或 <code>float()</code> 转换数字列，并打印 <code>type()</code> 确认；转换失败会抛出 <code>ValueError</code>，说明数据里有非数字内容。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>3</em><b>以为写了类型标注就会被检查</b></div><div class="pb">
+  <p><b class="l x">现象</b>标注写的是 <code>int</code>，实际传入字符串，程序照常运行；或者到了很后面才因为类型不对出错。</p>
+  <p><b class="l y">原因</b>类型标注本身不会在运行时强制检查，Python 不会按标注转换或拒绝参数。</p>
+  <p><b class="l z">解决办法</b>需要检查时运行 mypy 或 pyright；对来自文件、用户输入等外部来源的数据，在读入时显式转换并校验。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>4</em><b>可变默认参数在多次调用之间共享</b></div><div class="pb">
+  <p><b class="l x">现象</b>函数第二次调用时，结果里出现了上一次调用留下的元素。</p>
+  <p><b class="l y">原因</b>默认值在定义函数时只创建一次，之后省略该参数的调用共用同一个列表或字典。</p>
+  <p><b class="l z">解决办法</b>默认值写成 <code>None</code>，在函数体内判断 <code>is None</code> 后再新建列表；或者像 <code>find_behind</code> 那样直接在函数体内创建。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>5</em><b>函数里用 print 代替 return</b></div><div class="pb">
+  <p><b class="l x">现象</b>屏幕上看到了正确结果，但接收函数结果的变量是 <code>None</code>，后续计算报 <code>TypeError: ... 'NoneType' ...</code>。</p>
+  <p><b class="l y">原因</b><code>print</code> 只负责显示，函数没有 <code>return</code> 时返回 <code>None</code>。</p>
+  <p><b class="l z">解决办法</b>计算函数用 <code>return</code> 交出结果；另外留意 <code>sort()</code>、<code>append()</code> 这类方法会原地修改列表并返回 <code>None</code>，不要写成 <code>sites = sites.sort(...)</code>。</p></div></div>
+
+ <div class="pit"><div class="ph"><em>6</em><b>模块找不到，或数据文件找不到</b></div><div class="pb">
+  <p><b class="l x">现象</b><code>ModuleNotFoundError: No module named 'viz_assistant'</code>，或者 <code>FileNotFoundError: ... 'data/centers.csv'</code>。</p>
+  <p><b class="l y">原因</b>导入时的搜索路径和脚本位置、当前目录有关；相对路径相对于运行命令时所在的目录。自己的文件与标准库模块同名时，也会导入到错误的模块。</p>
+  <p><b class="l z">解决办法</b>固定在项目根目录运行入口脚本；分清是「模块没找到」还是「文件没找到」；不要用 <code>csv.py</code> 这类标准库名字命名自己的文件。</p></div></div>
+
+<div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>小结</h2></div>
+ <div class="sum">
+  <p>我们从一个问题出发：「本月入组进度落后的中心有哪些？」在调用模型之前，要先用 Python 把数据存起来、算出来。围绕一份虚构的 5 个中心数据，我们写出了一个完整的小程序。</p>
+  <p><strong>环境与依赖：</strong>每个项目用独立的虚拟环境，避免库版本互相覆盖；记录依赖的确切版本，别人才能重建同样的环境。</p>
+  <p><strong>数据结构：</strong>一个中心用字典表示，一组中心用列表装起来；列表用下标取，字典用键取。CSV 读出来的每个单元格都是字符串，数字列要先转换。</p>
+  <p><strong>函数与类型标注：</strong>计算函数用 <code>return</code> 交出结果，<code>print</code> 只负责显示。类型标注说明意图，但运行时不强制检查，要靠 mypy、pyright 这类工具检查。默认参数是可变对象时要用 <code>None</code>。</p>
+  <p><strong>模块：</strong>按职责把代码拆到不同文件，入口文件负责组织流程；导入会执行模块里的代码，所以把「直接运行才做的事」放进 <code>if __name__ == "__main__":</code>。</p>
+  <p>最终程序的结论：入组率低于 80% 的中心有 3 个，按入组率从低到高是 S05（44.4%）、S02（56.0%）、S04（65.0%）。</p>
+ </div>
+
+<div class="sec" data-anchor="1" id="sec-5"><div class="n">五</div><h2>动手作业</h2></div>
+ <div class="task">
+  <div class="hd"><b>统计访视完成率偏低的中心</b><span>当天可完成</span></div>
+  <p>换一份虚构数据 <code>homework/visits.csv</code>，记录 5 个中心的计划访视数 <code>planned_visits</code> 和已完成访视数 <code>completed_visits</code>。请仿照本课的小程序，写一个按模块组织的程序：访视完成率 = 已完成访视数 ÷ 计划访视数，找出<strong>完成率低于 85%</strong> 的中心。</p>
+  <div class="tree">homework/
+├── visits.csv
+├── main.py
+└── visit_report/
+    ├── __init__.py
+    ├── data.py
+    └── metrics.py</div>
+  <p>起始代码已经放在课程示例代码目录 <code>lessons/lesson-03/code/homework/</code> 里，函数体目前只有 <code>raise NotImplementedError</code>，直接运行会停在这里，需要你补全：</p>
+  <div class="cb"><div class="cap"><span>起始代码</span><b>homework/visit_report/metrics.py</b></div><pre><span class="s">"""访视完成率的计算与筛选。"""</span>
+
+
+<span class="k">def</span> <span class="fn">completion_rate</span>(completed: int, planned: int) -> float:
+    <span class="c"># TODO: 返回完成率；planned 为 0 时抛出 ValueError</span>
+    <span class="k">raise</span> NotImplementedError
+
+
+<span class="k">def</span> <span class="fn">find_low</span>(sites: list[dict], threshold: float = 0.85) -> list[dict]:
+    <span class="c"># TODO: 返回完成率低于 threshold 的中心，按完成率从低到高排序；planned 为 0 的中心跳过</span>
+    <span class="k">raise</span> NotImplementedError</pre></div>
+  <div class="cb"><div class="cap"><span>起始代码</span><b>homework/main.py</b></div><pre><span class="s">"""作业入口：打印各中心访视完成率，以及完成率偏低的中心。"""</span>
+<span class="k">from</span> visit_report.data <span class="k">import</span> load_visits
+<span class="k">from</span> visit_report.metrics <span class="k">import</span> completion_rate, find_low
+
+
+<span class="k">def</span> <span class="fn">main</span>() -> None:
+    sites = load_visits("visits.csv")
+    <span class="c"># TODO: 打印每个中心的完成率，再打印完成率低于 85% 的中心</span>
+
+
+<span class="k">if</span> __name__ == "__main__":
+    main()</pre></div>
+  <ol class="hw-steps">
+   <li>在 <code>visit_report/data.py</code> 中补全 <code>load_visits(path: str) -&gt; list[dict]</code>，注意把两个数字列转成整数。</li>
+   <li>补全 <code>metrics.py</code> 中的两个函数，保留已有的类型标注。</li>
+   <li>补全 <code>main.py</code>，打印每个中心的完成率（百分数，保留 1 位小数），再打印完成率低于 85% 的中心。</li>
+   <li>在 <code>homework/</code> 目录下运行：<code>../.venv/bin/python main.py</code>，然后运行 <code>../.venv/bin/mypy main.py visit_report</code>。</li>
+  </ol>
+  <div class="hint"><b>提示</b><p>想一想：正好等于 85% 的中心算不算「低于 85%」？读取 CSV 后，如果不转换类型，完成率会算得出来吗？</p></div>
+  <div class="crit"><b>验收标准：</b>
+   <ul>
+    <li>程序在 <code>homework/</code> 目录下能运行结束，没有报错，也没有停在 <code>NotImplementedError</code>。</li>
+    <li>打印出 5 个中心各自的完成率，格式为百分数并保留 1 位小数；你能手算核对每一个数字。</li>
+    <li>偏低中心的列表只包含完成率低于 85% 的中心，并按完成率从低到高排列。</li>
+    <li>读取、计算、入口分别放在三个文件中，计算函数用 <code>return</code> 返回结果。</li>
+    <li>mypy 检查结果为 <code>Success: no issues found</code>。</li>
+   </ul>
+  </div>
+ </div>
+
+<div class="think" data-anchor="1" id="sec-think">
+  <span class="lab">思考题 · 留给你自己想</span>
+  <p>以后数据可视化助手会把「找出落后中心」包装成模型可以调用的工具。如果传给工具的数据里，目标入组数是字符串 "0"，或者某个中心缺少 enrolled 字段，你希望这个工具怎样表现？哪些检查应该放在读取数据的地方，哪些应该放在计算的函数里？</p>
+  <small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
+ </div>
+
+<div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 4 课（上） · token、上下文窗口、逐 token 生成</b></div><p class="d">仍然围绕「落后的中心有哪些」，看模型实际看到的是什么。</p></div><div class="r">每日更新</div></div>
+
+</div>
+</article>

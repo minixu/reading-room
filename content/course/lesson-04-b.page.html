@@ -1,0 +1,400 @@
+<article class="course-doc course-lesson-04">
+<style>
+/* 第 4 课页面专用样式：全部限定在 .course-lesson-04 内，不影响第 1、2 课 */
+.course-lesson-04{--l4-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-04 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-04 .body > p strong{color:#1d2433}
+.course-lesson-04 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-04 code{font-family:var(--l4-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-04 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-04 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-04 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-04 .cb .cap b{font-family:var(--l4-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-04 .cb pre{margin:0;font-family:var(--l4-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-04 .cb.term{border-color:#1b2745}
+.course-lesson-04 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-04 .cb.term .cap b{color:#f6c970}
+.course-lesson-04 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-04 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-04 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-04 .cb.err{border-color:#e6bcb8}
+.course-lesson-04 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-04 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-04 .p{color:#f2b84b;user-select:none}
+.course-lesson-04 .c{color:#7d8aa3}
+.course-lesson-04 .k{color:#8a4fc4}
+.course-lesson-04 .s{color:#b5651d}
+.course-lesson-04 .fn{color:#2b6cb0}
+.course-lesson-04 .term .c{color:#8d9ab5}
+.course-lesson-04 .term .k{color:#c9a3f5}
+.course-lesson-04 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-04 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-04 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-04 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-04 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-04 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-04 table.dt td.num,.course-lesson-04 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-04 table.dt td.mono{font-family:var(--l4-mono);color:#1d2f5c}
+.course-lesson-04 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-04 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-04 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-04 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-04 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-04 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-04 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-04 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-04 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-04 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-04 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-04 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-04 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-04 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-04 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-04 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l4-mono)}
+.course-lesson-04 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-04 .envrow span:first-child{font-family:var(--l4-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-04 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-04 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-04 .lod{display:flex;align-items:stretch}
+.course-lesson-04 .lvar{align-self:center;font-family:var(--l4-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-04 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-04 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-04 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-04 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-04 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l4-mono);font-size:13px;padding:2px 0}
+.course-lesson-04 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l4-mono);font-size:12px;line-height:1.65}
+.course-lesson-04 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-04 .li dl div:last-child{border-bottom:0}
+.course-lesson-04 .li dl dt{color:#6b46c1}
+.course-lesson-04 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-04 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-04 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-04 .mods > svg{width:60px;height:230px}
+.course-lesson-04 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-04 .mbox b{display:block;font-family:var(--l4-mono);font-size:15px;color:var(--c)}
+.course-lesson-04 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-04 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-04 .pkg .ph{font-family:var(--l4-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-04 .pkg .mbox{margin-top:8px}
+.course-lesson-04 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-04 .tree{margin:4px 0 16px;font-family:var(--l4-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-04 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-04 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-04 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-04 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-04 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-04 .pit .pb{padding:12px 16px 2px}
+.course-lesson-04 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-04 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-04 .pit .pb p b.x{background:#b3402f}
+.course-lesson-04 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-04 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-04 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-04 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-04 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-04 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-04 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-04 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-04 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-04 .crit li{margin-bottom:3px}
+.course-lesson-04 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-04 .body{padding:0 28px}
+  .course-lesson-04 .body > p{font-size:16.5px}
+  .course-lesson-04 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-04 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-04 .lod{flex-direction:column;gap:6px}
+  .course-lesson-04 .lvar{align-self:flex-start}
+  .course-lesson-04 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-04 .envs{grid-template-columns:1fr}
+  .course-lesson-04 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-04 .mods > svg{display:none}
+  .course-lesson-04 .mods::after{content:none}
+  .course-lesson-04 table.dt th,.course-lesson-04 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-04 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-04 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-04 .tree .tc::before{content:"— "}
+  .course-lesson-04 .tw{overflow:visible}
+  .course-lesson-04 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-04 table.cmp tr{display:block}
+  .course-lesson-04 table.cmp tr:first-child{display:none}
+  .course-lesson-04 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-04 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-04 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-04 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+
+/* 第 4 课示意图 */
+.course-lesson-04 .toks{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-end}
+.course-lesson-04 .tk{display:flex;flex-direction:column;align-items:center;gap:5px}
+.course-lesson-04 .tk span{font-family:var(--l4-mono),monospace;font-size:20px;padding:8px 13px;border-radius:10px;background:#f4f8fd;border:1.5px solid #c9d7ea;color:#1d2f5c;white-space:pre;min-width:44px;text-align:center}
+.course-lesson-04 .tk small{font-family:var(--l4-mono),monospace;font-size:14px;color:#8a8478}
+.course-lesson-04 .tk.byte span{background:#fdf3f1;border-color:#e6bcb8;color:#9b3a33}
+.course-lesson-04 .tk.join span{background:#f1f9f4;border-color:#b7dcc6}
+.course-lesson-04 .fnote{margin-top:14px;font-size:18px;color:#465062;line-height:1.7}
+.course-lesson-04 .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course-lesson-04 .bcol{border:1.5px solid #e3dccf;border-radius:16px;padding:14px 16px 12px;background:#fbfaf6}
+.course-lesson-04 .bcol .bh{font-family:var(--l4-mono),monospace;font-weight:700;font-size:19px;color:#1d2f5c;margin-bottom:10px;text-align:center}
+.course-lesson-04 .brow{display:grid;grid-template-columns:52px 1fr 62px;align-items:center;gap:8px;margin:7px 0;font-size:17px}
+.course-lesson-04 .brow .bn{font-family:var(--l4-mono),monospace;color:#1d2433;text-align:right}
+.course-lesson-04 .brow .bt{height:18px;background:#ece7dc;border-radius:6px;overflow:hidden}
+.course-lesson-04 .brow .bt i{display:block;height:100%;background:var(--bc,#2f6db5);border-radius:6px}
+.course-lesson-04 .brow .bv{font-variant-numeric:tabular-nums;color:#3d4656;font-size:16px}
+.course-lesson-04 .win{display:flex;width:100%;height:64px;border-radius:14px;overflow:hidden;border:2px solid #1d2f5c}
+.course-lesson-04 .win div{display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;font-weight:700;text-align:center;line-height:1.3;padding:0 4px}
+.course-lesson-04 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:17px;color:#465062}
+.course-lesson-04 .legend span{display:flex;align-items:center;gap:7px}
+.course-lesson-04 .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.course-lesson-04 .gen{display:flex;flex-direction:column;gap:10px}
+.course-lesson-04 .grow{display:grid;grid-template-columns:84px 1fr 270px;gap:14px;align-items:center}
+.course-lesson-04 .grow .gs{font-family:var(--serif);color:#fff;background:#1d2f5c;border-radius:10px;text-align:center;padding:6px 0;font-size:18px}
+.course-lesson-04 .grow .gc{font-family:var(--l4-mono),monospace;font-size:18px;background:#f4f8fd;border:1.5px solid #c9d7ea;border-radius:10px;padding:8px 14px;color:#1d2433}
+.course-lesson-04 .grow .gc em{font-style:normal;background:#fbe6b5;border-radius:5px;padding:0 3px}
+.course-lesson-04 .grow .gp{font-size:17px;color:#465062}
+.course-lesson-04 .grow .gp b{color:#1d2f5c;font-family:var(--l4-mono),monospace}
+.course-lesson-04 .fnote{font-size:15px}
+.course-lesson-04 .tk span{font-size:16px;padding:6px 10px}
+.course-lesson-04 .tk small{font-size:12px}
+.course-lesson-04 .bcol .bh{font-size:15px}
+.course-lesson-04 .brow{font-size:14px}
+.course-lesson-04 .win{height:52px}
+.course-lesson-04 .win div{font-size:14px}
+.course-lesson-04 .legend{font-size:14px}
+.course-lesson-04 .grow .gs{font-size:14px}
+.course-lesson-04 .grow .gc{font-size:14px}
+.course-lesson-04 .grow .gp{font-size:14px}
+@container (max-width: 599px){
+  .course-lesson-04 .bars{grid-template-columns:1fr;gap:12px}
+  .course-lesson-04 .grow{grid-template-columns:64px 1fr;gap:8px}
+  .course-lesson-04 .grow .gp{grid-column:2}
+  .course-lesson-04 .win div{font-size:12px;padding:0 2px}
+  .course-lesson-04 .tk span{font-size:14px;padding:5px 8px;min-width:36px}
+}
+
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>大模型基础（下）</h1>
+<p class="sub">采样参数、幻觉，以及方案取舍、常见工程坑和动手作业</p></div>
+<div class="body">
+<div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol><li><em>1</em><span>解释温度和 top_p 怎样改变下一个 token 的选择，以及它们各自的适用情况</span></li><li><em>2</em><span>说清幻觉是什么、常见的来源有哪些，以及为什么「把数据给它」「让它给出依据」「让程序来算」能降低幻觉但不能保证消除</span></li><li><em>3</em><span>能说清本课里采样参数与防幻觉办法的方案取舍，并认出常见工程坑</span></li></ol></div>
+
+<p>上一天我们弄清了 token、上下文窗口，以及回答是一个 token 一个 token 生成的。今天接着看：生成时怎样「抽样」，以及为什么通顺的回答仍可能没有依据。</p>
+
+<div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>采样参数：温度和 top_p 怎样改变选择</h2></div>
+ <p>「从这组概率中选出一个 token」这一步，有不同的做法。一种是每次都选概率最大的那个，叫<strong>贪心</strong>选择，结果最稳定。另一种是按概率随机抽取，概率大的更容易被抽中，但概率小的也有机会，这叫<strong>采样</strong>。采样参数就是用来调节这个选择过程的。</p>
+ <h3>温度：把概率分布变陡或变平</h3>
+ <p><strong>温度</strong>（temperature）在 softmax 之前起作用：先把每个 logit 除以温度，再换算成概率。温度小于 1 时，分数之间的差距被放大，原本领先的 token 概率更高，分布变得更「陡」，结果更集中；温度大于 1 时，差距被缩小，分布变得更「平」，原本概率小的 token 也更容易被抽中。温度为 1 时，分数不变。在 OpenAI 的 Chat Completions 接口中，温度的取值范围是 0 到 2，默认值是 1；其他厂商的范围和默认值可能不同。</p>
+ <p>为了看清计算过程，下面用一组<strong>教学用的假想分数</strong>。假设回答已经写到「入组率低于 80% 的中心有 S02、」，下一个 token 有五个候选，分数分别是：S04 为 3.0，S05 为 2.6，S01 为 1.2，S03 为 0.4，「全部」为 −0.3。这些分数不是任何真实模型给出的，只用来演示温度和 top_p 的效果。按数据来看，S02 之后还没列出的落后中心应该是 S04 和 S05。</p>
+ <div class="cb"><div class="cap"><span>示例代码</span><b>steps/02_sampling.py</b></div><pre><span class="s">"""用一组教学用的假想分数，演示温度和 top_p 怎样改变下一个 token 的概率。
+这些分数不是任何真实模型的输出，只用来说明计算过程。"""</span>
+<span class="k">import</span> math
+<span class="k">import</span> random
+
+CANDIDATES = [(<span class="s">"S04"</span>, 3.0), (<span class="s">"S05"</span>, 2.6), (<span class="s">"S01"</span>, 1.2), (<span class="s">"S03"</span>, 0.4), (<span class="s">"全部"</span>, -0.3)]
+
+
+<span class="k">def</span> <span class="fn">softmax</span>(logits: list[float], temperature: float) -> list[float]:
+    scaled = [z / temperature <span class="k">for</span> z <span class="k">in</span> logits]
+    m = <span class="fn">max</span>(scaled)
+    exps = [math.exp(z - m) <span class="k">for</span> z <span class="k">in</span> scaled]
+    total = <span class="fn">sum</span>(exps)
+    <span class="k">return</span> [e / total <span class="k">for</span> e <span class="k">in</span> exps]
+
+
+<span class="k">def</span> <span class="fn">nucleus</span>(probs: list[float], top_p: float) -> list[int]:
+    <span class="s">"""返回保留下来的候选下标：按概率从大到小累加，累计概率首次达到 top_p 时停止。"""</span>
+    order = <span class="fn">sorted</span>(<span class="fn">range</span>(<span class="fn">len</span>(probs)), key=<span class="k">lambda</span> i: probs[i], reverse=<span class="k">True</span>)
+    kept: list[int] = []
+    cum = 0.0
+    <span class="k">for</span> i <span class="k">in</span> order:
+        kept.append(i)
+        cum += probs[i]
+        <span class="k">if</span> cum &gt;= top_p:
+            <span class="k">break</span>
+    <span class="k">return</span> kept</pre></div>
+ <p>代码里有两处值得说明。<code>softmax</code> 先把每个分数除以温度，然后减去其中的最大值再取指数，这是为了避免指数过大导致数值溢出，结果和直接计算相同。温度为 0 时不能做除法，实际接口通常把温度 0 当作「总是选概率最大的 token」来处理，所以这个函数只处理大于 0 的温度。<code>nucleus</code> 是 top_p 的实现，下面再讲。</p>
+ <div class="cb term"><div class="cap"><span>运行结果 · 不同温度下的概率</span><b>code/</b></div><pre><span class="p">$</span> python steps/02_sampling.py
+temperature = 0.2
+  S04   88.1%
+  S05   11.9%
+  S01    0.0%
+  S03    0.0%
+  全部     0.0%
+temperature = 1.0
+  S04   51.4%
+  S05   34.4%
+  S01    8.5%
+  S03    3.8%
+  全部     1.9%
+temperature = 1.5
+  S04   42.5%
+  S05   32.5%
+  S01   12.8%
+  S03    7.5%
+  全部     4.7%</pre></div>
+ <div class="fig"><div class="ft">示意图 · 同一组假想分数，在三种温度下换算出的概率</div>
+  <div class="bars">
+   <div class="bcol" style="--bc:#2f6db5"><div class="bh">temperature = 0.2</div>
+    <div class="brow"><span class="bn">S04</span><span class="bt"><i style="width:88.1%"></i></span><span class="bv">88.1%</span></div>
+    <div class="brow"><span class="bn">S05</span><span class="bt"><i style="width:11.9%"></i></span><span class="bv">11.9%</span></div>
+    <div class="brow"><span class="bn">S01</span><span class="bt"><i style="width:0.01%"></i></span><span class="bv">0.01%</span></div>
+    <div class="brow"><span class="bn">S03</span><span class="bt"><i style="width:0%"></i></span><span class="bv">0.00%</span></div>
+    <div class="brow"><span class="bn">全部</span><span class="bt"><i style="width:0%"></i></span><span class="bv">0.00%</span></div></div>
+   <div class="bcol" style="--bc:#6b46c1"><div class="bh">temperature = 1.0</div>
+    <div class="brow"><span class="bn">S04</span><span class="bt"><i style="width:51.4%"></i></span><span class="bv">51.4%</span></div>
+    <div class="brow"><span class="bn">S05</span><span class="bt"><i style="width:34.4%"></i></span><span class="bv">34.4%</span></div>
+    <div class="brow"><span class="bn">S01</span><span class="bt"><i style="width:8.5%"></i></span><span class="bv">8.5%</span></div>
+    <div class="brow"><span class="bn">S03</span><span class="bt"><i style="width:3.8%"></i></span><span class="bv">3.8%</span></div>
+    <div class="brow"><span class="bn">全部</span><span class="bt"><i style="width:1.9%"></i></span><span class="bv">1.9%</span></div></div>
+   <div class="bcol" style="--bc:#c27a12"><div class="bh">temperature = 1.5</div>
+    <div class="brow"><span class="bn">S04</span><span class="bt"><i style="width:42.5%"></i></span><span class="bv">42.5%</span></div>
+    <div class="brow"><span class="bn">S05</span><span class="bt"><i style="width:32.5%"></i></span><span class="bv">32.5%</span></div>
+    <div class="brow"><span class="bn">S01</span><span class="bt"><i style="width:12.8%"></i></span><span class="bv">12.8%</span></div>
+    <div class="brow"><span class="bn">S03</span><span class="bt"><i style="width:7.5%"></i></span><span class="bv">7.5%</span></div>
+    <div class="brow"><span class="bn">全部</span><span class="bt"><i style="width:4.7%"></i></span><span class="bv">4.7%</span></div></div>
+  </div>
+ </div>
+ <p>温度为 1.0 时，S04 的概率是 51.4%，S05 是 34.4%，而按口径并不落后的 S01 也有 8.5%。温度降到 0.2，S04 升到 88.1%，S05 是 11.9%，S01 只剩约 0.01%，在保留一位小数时显示为 0.0%。温度升到 1.5，S04 降到 42.5%，S01 升到 12.8%，「全部」也升到 4.7%。可以看到，温度并没有改变候选之间的排序，S04 始终排第一；它改变的是概率的集中程度，也就是抽到排在后面的候选的机会有多大。</p>
+ <p>脚本最后在两种温度下各按概率抽样 1000 次，模拟「同一个问题问很多次」：</p>
+ <div class="cb term"><div class="cap"><span>运行结果 · 抽样 1000 次</span><b>code/</b></div><pre>temperature = 1.0，抽样 1000 次： S04 558，S05 296，S01 81，S03 50，全部 15
+temperature = 0.2，抽样 1000 次： S04 879，S05 121，S01 0，S03 0，全部 0</pre></div>
+ <p>温度为 1.0 时，1000 次里有 81 次抽到了 S01，还有 50 次抽到 S03、15 次抽到「全部」。温度为 0.2 时，这 1000 次只抽到了 S04 和 S05。这就是「温度低，回答更稳定」的含义：不是温度低就一定正确，而是更倾向于选模型原本就认为最可能的那个。如果模型本身判断错了，低温只会让它更稳定地给出那个错误答案。</p>
+ <h3>top_p：只在概率最高的一小部分候选里抽</h3>
+ <p><strong>top_p</strong> 换了一种思路，它不改变概率的形状，而是直接限制候选范围。做法是把候选按概率从大到小排列，从最大的开始累加，直到累计概率达到 p 为止，只保留这些候选，其余的去掉，然后在保留下来的候选中重新按比例分配概率再抽样。因为保留下来的是概率最高的那一部分，这个方法也叫核采样（nucleus sampling）。在 OpenAI 的接口说明中，<code>top_p</code> 的默认值是 1，也就是保留全部候选；设为 0.1 表示只考虑累计概率达到前 10% 的那些 token。</p>
+ <div class="cb term"><div class="cap"><span>运行结果 · top_p = 0.8</span><b>code/</b></div><pre>temperature = 1.0，再做 top_p = 0.8
+  S04   51.4%  保留
+  S05   34.4%  保留
+  S01    8.5%  去掉
+  S03    3.8%  去掉
+  全部     1.9%  去掉
+  重新归一化后： S04 59.9%，S05 40.1%</pre></div>
+ <p>在温度 1.0 的分布上做 top_p = 0.8：先取 S04，累计 51.4%，还没到 80%；再取 S05，累计 51.4% + 34.4% = 85.8%，达到了 80%，停止。于是只保留 S04 和 S05，S01、S03 和「全部」被去掉。保留下来的两个概率加起来是 85.8%，重新分配后，S04 是 51.4% ÷ 85.8% ≈ 59.9%，S05 是 34.4% ÷ 85.8% ≈ 40.1%。这样，不管原来排在后面的候选有多少、概率多小，它们都不会被抽到。</p>
+ <p>温度和 top_p 都能让输出更集中，但方式不同：温度调整所有候选的概率，top_p 直接砍掉尾部的候选。两者可以同时设置，但 OpenAI 的接口文档建议一般只调整其中一个，因为同时改两个，很难判断结果的变化是哪一个造成的。</p>
+ <div class="call why"><div class="t">低温能减少随机性，但不能保证每次完全一样</div>
+  <p>即使温度为 0、每次都选概率最大的 token，同一个请求重复发送，结果有时仍然会有差别。原因可能包括服务端的批量计算方式、后台配置变化等，具体取决于服务商的实现。OpenAI 的接口曾提供 <code>seed</code> 参数，文档说明它只是「尽量」让相同参数的重复请求得到相同结果，并不保证完全确定。所以在需要稳定结果的场景，低温是常用做法，但不能把它当成「结果一定逐字相同」的保证；后面做提示词回归和评估时，要考虑到这一点。</p></div>
+ <p>另外，有些模型在内部会先进行一段推理，这类模型或某些设置下，接口可能不接受自定义的温度或 top_p。使用前要看所用模型的说明，不要默认每个模型都支持这些参数。</p>
+
+<div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>幻觉：说得通顺，却不一定有依据</h2></div>
+ <p><strong>幻觉</strong>通常指模型生成的内容读起来通顺、语气肯定，但与事实不符，或者在给出的资料里找不到依据。它不是程序报错，所以不会有红色的错误信息提醒你；如果回答里的数字看起来很合理，就更容易被直接相信。</p>
+ <p>先接着前面的例子想一想。假设我们把系统说明、口径和数据都发给了模型，它回答：</p>
+ <div class="cb out"><div class="cap"><span>假想的回答 A · 用于讲解，不是真实模型输出</span><b>对照</b></div><pre>入组率低于 80% 的中心有 3 个：
+S05 虚构中心戊，入组率 44.4%；
+S02 虚构中心乙，入组率 56.0%；
+S04 虚构中心丁，入组率 65.0%。</pre></div>
+ <p>这份回答和我们手算的结果一致，每个数字都能在数据里找到依据。再看另一份假想的回答：</p>
+ <div class="cb err"><div class="cap"><span>假想的回答 B · 用于讲解，不是真实模型输出</span><b>对照</b></div><pre>入组率低于 80% 的中心有 4 个：
+S05 虚构中心戊，入组率 44.4%；
+S02 虚构中心乙，入组率 56.0%；
+S04 虚构中心丁，入组率 65.0%；
+S06 虚构中心己，入组率 71.2%。</pre></div>
+ <p>回答 B 的前三个中心和 A 一样，格式也一样整齐，但它多出了一个「S06 虚构中心己，入组率 71.2%」。翻遍 <code>data/centers.csv</code>，里面只有 S01 到 S05，根本没有 S06。这句话读起来没有任何不通顺的地方，71.2% 也确实低于 80%，如果不回头核对数据，很容易照单全收。</p>
+ <p>为什么会出现这种情况？回到第四节：模型每一步都在根据已有内容，预测「接下来最可能出现什么 token」。训练让它学会了写出通顺、符合常见格式的文字，但这不等于它每一步都在核对事实。几种常见的来源如下。</p>
+ <p><strong>第一种，缺少依据。</strong>如果请求里根本没有附上中心数据，模型只能根据训练时见过的文字来续写。它可能写出一个看起来像真的中心编号和入组率，因为这种格式它见过很多，但它无从知道这个项目里实际有哪些中心。前面系统说明里那句「数据里没有的，就说数据中没有」，就是希望模型在这种情况下说明缺少依据，而不是自己补上。</p>
+ <p><strong>第二种，有依据但用错了。</strong>数据已经给了，模型仍然可能看错某一行、漏掉某个中心，或者把口径理解错。比如把「低于 80%」理解成「低于 85%」，或者把入组率算成了目标数除以实际数。上下文很长、数据很多时，这类错误更容易出现。</p>
+ <p><strong>第三种，计算本身出错。</strong>上一课用 Python 算 39 ÷ 60，结果一定是 0.65。模型不是执行除法程序，而是在预测文字，所以即使数据都在眼前，也可能给出一个接近但不正确的百分比。前面看到数字会被切成不固定的 token，也让这类计算更不直观。</p>
+ <p><strong>第四种，采样带来的偶然。</strong>第五节看到，温度较高时，概率较小的候选也有机会被抽中。如果某一步恰好抽到了一个不太合适的 token，后面的内容会接着它往下写，错误就可能被延续下去。</p>
+ <p>这些来源并不互相排斥，一次错误的回答可能同时和其中几种有关。对于数据可视化助手来说，回答里的数字会被用来判断哪些中心需要跟进，所以「看起来合理」远远不够，必须能追溯到数据。</p>
+ <h3>常见的降低办法，以及它们各自的限制</h3>
+ <p><strong>把需要的依据放进上下文。</strong>像上面那样附上数据和口径，模型就有了可以对照的内容，也能在说明中要求它只根据这些数据回答。限制是：数据必须放得进窗口，而且放进去了也不保证模型每一步都正确使用，第二种和第三种来源仍然存在。</p>
+ <p><strong>要求给出依据。</strong>开头的问题里有「请给出依据」，就是希望回答同时列出每个中心的目标数、实际数和入组率，这样人可以逐项核对。限制是：模型写出的依据本身也可能是编出来的，比如回答 B 里 S06 的 71.2%，所以依据同样要和原始数据对照。</p>
+ <p><strong>降低温度。</strong>让输出更集中，减少偶然抽到不合适 token 的机会。限制是：如果模型本身倾向于某个错误答案，低温只会让这个错误更稳定地出现。</p>
+ <p><strong>让程序来算，让模型来组织和解释。</strong>入组率、排序、筛选这类有确定规则的计算，交给上一课那样的 Python 代码，模型负责理解用户想问什么、把计算结果组织成回答。这是后面工具调用要解决的核心问题之一：第三阶段会把计算包装成模型可以调用的工具。限制是：工具本身要写对，模型也要选对工具、传对参数，这些都需要设计和检查。</p>
+ <p>这些办法都能降低幻觉，但目前没有哪一种能保证完全消除。所以实际系统里通常会组合使用，并且保留核对环节。第 18 课讲检索质量时，会再系统地讨论幻觉的来源、降低办法和取舍；第 19 课讲让模型生成数据库查询时，也会讨论生成结果的校验。</p>
+
+<div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>方案取舍</h2></div>
+ <h3>输出的确定性：贪心或低温，还是较高温度采样</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>贪心或低温（如 0～0.3）</td><td data-label="适合的场景">数据问答、抽取字段、按口径判断、需要结果稳定和便于复查的任务</td><td data-label="代价和限制">回答变化少；如果模型倾向错误答案，会稳定地重复这个错误；低温也不保证每次逐字相同</td></tr>
+  <tr><td>默认温度附近（如 1.0）</td><td data-label="适合的场景">一般对话、需要一定表达变化的说明文字</td><td data-label="代价和限制">同一问题多次回答可能不同，数字和结论也可能随之变化</td></tr>
+  <tr><td>较高温度（如大于 1）</td><td data-label="适合的场景">需要多种不同写法、头脑风暴、生成多个候选再挑选</td><td data-label="代价和限制">更容易出现偏离主题或缺少依据的内容，不适合直接给出数据结论</td></tr>
+ </table></div>
+ <p>对数据可视化助手这类需要给出数据结论的任务，通常倾向于低温，但具体取值要结合所用模型和实际评测来定，没有一个对所有任务都最好的温度。</p>
+ <h3>调整温度，还是调整 top_p</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>怎样起作用</th><th>代价和限制</th></tr>
+  <tr><td>调整温度</td><td data-label="怎样起作用">改变所有候选的概率分布，让它更陡或更平</td><td data-label="代价和限制">低温时尾部候选概率很小但通常不为零，仍有极小机会被抽中</td></tr>
+  <tr><td>调整 top_p</td><td data-label="怎样起作用">只保留累计概率达到 p 的高概率候选，去掉尾部</td><td data-label="代价和限制">保留几个候选会随分布变化；p 设得过小，可能只剩一个候选，表达变化很少</td></tr>
+  <tr><td>两个都调</td><td data-label="怎样起作用">先改分布，再截掉尾部</td><td data-label="代价和限制">效果叠加，难以判断变化来自哪一个；接口文档一般建议只调其中一个</td></tr>
+ </table></div>
+ <h3>数据放进上下文，还是交给程序计算</h3>
+ <div class="tw"><table class="cmp">
+  <tr><th>做法</th><th>适合的场景</th><th>代价和限制</th></tr>
+  <tr><td>把数据放进上下文，让模型直接回答</td><td data-label="适合的场景">数据量小、问题简单、需要模型做归纳或解释</td><td data-label="代价和限制">实现最简单；数据多时占用窗口、增加费用；计算和筛选可能出错，需要核对</td></tr>
+  <tr><td>程序先算好，再把结果交给模型表述</td><td data-label="适合的场景">计算规则确定、结果需要准确，例如入组率、落后中心名单</td><td data-label="代价和限制">结果可靠；但要事先写好程序，问题种类变化时需要补充程序</td></tr>
+  <tr><td>让模型决定调用哪个计算工具</td><td data-label="适合的场景">问题种类多、事先难以穷举，也就是 Agent 的做法</td><td data-label="代价和限制">更灵活；需要设计工具、处理调用错误，是第三阶段的内容</td></tr>
+ </table></div>
+ <p>这三种做法不是互相排斥的。一个实际的助手常常同时使用：少量说明性数据放进上下文，关键计算交给程序，由模型决定什么时候调用。选择哪一种，取决于数据规模、问题种类和对准确性的要求。</p>
+
+<div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>常见工程坑</h2></div>
+ <p>下面这些问题是接入大模型时公认常见的情况，也和本课的示例直接相关。每条按现象、原因和解决办法来写。</p>
+ <div class="pit"><div class="ph"><em>1</em><b>按字数估算 token，结果超出预期</b></div><div class="pb">
+  <p><b class="l x">现象</b>按「一个字算一个 token」估算，实际接口统计的用量明显更多，甚至超出窗口或预算。</p>
+  <p><b class="l y">原因</b>token 的切法由分词器决定。本课看到，同一个数据文件在 <code>o200k_base</code> 下是 71 个 token，在 <code>cl100k_base</code> 下是 84 个；「丙」「戊」这样的字还会被拆成两个 token。聊天接口还可能为消息格式额外计入少量 token。</p>
+  <p><b class="l z">解决办法</b>用所用模型对应的分词器实际统计；拿不到分词器时，以接口返回的用量为准。估算时留出余量。</p></div></div>
+ <div class="pit"><div class="ph"><em>2</em><b>只算了输入，没有给输出留空间</b></div><div class="pb">
+  <p><b class="l x">现象</b>输入本身没有超过窗口，请求却因为长度失败，或者回答写到一半就停了。</p>
+  <p><b class="l y">原因</b>上下文窗口通常要把输入和输出一起计算。本课的假想例子里，输入 148 个 token 小于 256，但加上预留输出 120 后是 268，超过了窗口。另外，输出长度上限设得太小，回答也会被截断。</p>
+  <p><b class="l z">解决办法</b>发送前估算「输入 + 预计输出」，确认不超过窗口；根据需要设置输出长度上限，并检查回答是否因为达到上限而中止。</p></div></div>
+ <div class="pit"><div class="ph"><em>3</em><b>对话越来越长，早期内容被悄悄挤掉</b></div><div class="pb">
+  <p><b class="l x">现象</b>多轮对话进行一段时间后，助手好像忘了前面说过的口径或数据，回答前后不一致。</p>
+  <p><b class="l y">原因</b>每次请求通常要带上之前的对话历史，历史越长占用越多。超出窗口时，如果程序为了能发出去而截掉较早的内容，被截掉的部分模型就看不到了，而接口不一定会明显提示。</p>
+  <p><b class="l z">解决办法</b>记录每次请求的 token 数；把必须一直遵守的口径放在不容易被截掉的位置；历史过长时做裁剪或摘要。具体做法在第 23 课讨论。</p></div></div>
+ <div class="pit"><div class="ph"><em>4</em><b>同时改了温度和 top_p，效果无法解释</b></div><div class="pb">
+  <p><b class="l x">现象</b>调整参数后回答变化很大，却说不清是哪个参数造成的，换一个模型后效果又不一样。</p>
+  <p><b class="l y">原因</b>两个参数都会让输出更集中或更分散，同时修改时作用叠加。不同接口的默认值、取值范围和支持情况也可能不同。</p>
+  <p><b class="l z">解决办法</b>一次只调整一个参数，另一个保持默认；记录每次使用的参数和模型名称；更换模型时重新确认这些参数是否生效。</p></div></div>
+ <div class="pit"><div class="ph"><em>5</em><b>以为温度设为 0，结果就一定每次相同</b></div><div class="pb">
+  <p><b class="l x">现象</b>温度设为 0，重复发送同一个请求，偶尔仍然得到不同的回答，用来做对比测试时结果不稳定。</p>
+  <p><b class="l y">原因</b>低温只是让选择更集中。服务端的实现、批量计算和后台更新都可能带来差异，<code>seed</code> 一类的参数也只是尽量保证一致。</p>
+  <p><b class="l z">解决办法</b>把「低温」当作降低随机性的手段，而不是完全确定的保证；评估时多次运行并统计结果，不要只看一次。</p></div></div>
+ <div class="pit"><div class="ph"><em>6</em><b>把模型给出的依据当成已经核实的事实</b></div><div class="pb">
+  <p><b class="l x">现象</b>回答里列出了中心编号、入组率和「依据」，格式完整，但其中某个中心或数字在数据里并不存在。</p>
+  <p><b class="l y">原因</b>模型生成的是通顺的文字，依据本身也是生成出来的，可能和正文一样缺少根据，就像假想回答 B 里的 S06。</p>
+  <p><b class="l z">解决办法</b>用程序把回答中的编号和数字与原始数据逐项比对；能由程序计算的结果交给程序；对不上的内容标记出来，不要直接展示为结论。</p></div></div>
+
+<div class="sec" data-anchor="1" id="sec-5"><div class="n">五</div><h2>小结</h2></div>
+ <div class="sum">
+  <p>模型处理的是 token：分词器把文字切成片段并换成编号。token 不等于字或词，切法取决于分词器。用户的问题在 <code>o200k_base</code> 下是 11 个 token，数据文件是 71 个 token；「丙」「戊」被拆成了两个字节片段。</p>
+  <p>上下文窗口是模型一次能处理的 token 总量，通常包括输入和输出。多轮对话要由程序把历史重新发过去。估算时要给输出留出空间，窗口大也不代表应该把所有资料都塞进去。</p>
+  <p>模型一个 token 一个 token 地生成回答：每一步给候选打分，换算成概率，再选出一个。温度通过缩放分数改变概率的集中程度，top_p 只保留累计概率达到 p 的高概率候选。低温更稳定，但不保证正确，也不保证每次逐字相同。</p>
+  <p>幻觉是内容通顺却没有依据或与事实不符。常见来源包括缺少依据、有依据却用错、计算出错和采样的偶然。提供数据、要求依据、降低温度、让程序计算都能降低幻觉，但不能保证消除，所以关键结果需要和数据核对。</p>
+ </div>
+
+<div class="sec" data-anchor="1" id="sec-hw"><div class="n">六</div><h2>动手作业</h2></div>
+<div class="task">
+  <div class="hd"><b>作业二：温度和 top_p</b><span>当天可完成</span></div>
+  <p>起始代码在 <code>lessons/lesson-04/code/homework/sampling.py</code>。只用 Python 标准库。</p>
+  <ol class="hw-steps">
+    <li>补全 <code>softmax</code> 和 <code>apply_top_p</code>，再按注释补全 <code>main</code>。</li>
+    <li>运行 <code>.venv/bin/python homework/sampling.py</code>。</li>
+    <li>在输出下面用一两句话写下：温度升高时排在后面的候选怎样变；top_p 变大时保留的候选怎样变。</li>
+  </ol>
+  <p><b>验收标准：</b>脚本能跑完；温度 0.5 / 1.0 / 2.0 的概率表能手算核对趋势；top_p 为 0.5 和 0.9 时保留的候选合理。</p>
+</div>
+
+<div class="think" data-anchor="1" id="sec-think">
+  <span class="lab">思考题 · 留给你自己想</span>
+  <p>数据可视化助手回答「落后的中心有哪些」时，如果把温度设得很低，回答会更稳定。稳定的回答就一定是正确的吗？如果同一个问题在低温下连续问三次，三次答案完全相同，你能据此认为它是对的吗？还需要做什么才能确认？</p>
+  <p class="hint">不用回复，想清楚即可。后面的课程会回到这个问题。</p>
+</div>
+
+<div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 5 课（上） · 请求怎样发出、消息角色、响应结构</b></div><p class="d">第一次真正发出一次模型 API 调用。</p></div><div class="r">每日更新</div></div>
+
+</div>
+</article>

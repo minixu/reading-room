@@ -44,14 +44,15 @@ function splitHash() {
   const q = raw.indexOf("?");
   const path = q >= 0 ? raw.slice(0, q) : raw;
   const params = new URLSearchParams(q >= 0 ? raw.slice(q + 1) : "");
-  return { path, section: params.get("s") || "" };
+  return { path, section: params.get("s") || "", tab: params.get("tab") || "" };
 }
 
 function parseRoute() {
-  const { path, section } = splitHash();
+  const { path, section, tab } = splitHash();
   const parts = path.split("/").filter(Boolean);
   const route = parseRouteParts(parts);
   route.section = section;
+  route.tab = tab;
   return route;
 }
 
@@ -89,7 +90,7 @@ function briefingsSorted() {
 
 function lessonsSorted() {
   return state.manifest.course
-    .filter((item) => item.kind === "lesson")
+    .filter((item) => item.kind === "lesson" && item.listed !== false)
     .sort((a, b) => b.number - a.number);
 }
 
@@ -118,6 +119,13 @@ function findCourse(id) {
   return state.manifest.course.find((item) => item.id === id);
 }
 
+function lessonLabel(item) {
+  if (!item) return "";
+  if (item.kind === "outline") return item.title || "课程大纲";
+  if (item.label) return item.label;
+  return "第 " + item.number + " 课";
+}
+
 function pageList(item) {
   if (item.pages) return item.pages;
   if (item.image) {
@@ -126,7 +134,7 @@ function pageList(item) {
         src: item.image.src,
         width: item.image.width,
         height: item.image.height,
-        label: item.kind === "outline" ? "课程大纲" : `第 ${item.number} 课`,
+        label: item.kind === "outline" ? "课程大纲" : `${lessonLabel(item)}`,
       },
     ];
   }
@@ -243,7 +251,7 @@ function renderHome() {
         ${courseCover(lesson, true)}
         <div class="feature-body">
           <p class="kicker">Agent 开发课</p>
-          <h2>第 ${lesson.number} 课 · ${escapeHtml(lesson.title)}</h2>
+          <h2>${escapeHtml(lessonLabel(lesson))} · ${escapeHtml(lesson.title)}</h2>
           <p class="meta-line">${escapeHtml(lesson.stage || "")}</p>
           <span class="feature-cta">打开最新一课</span>
         </div>
@@ -285,7 +293,7 @@ function courseNumberLabel(item) {
 
 function courseCover(item, feature) {
   const goals = Array.isArray(item.goals) ? item.goals : [];
-  const kicker = item.kind === "outline" ? "课程大纲" : `第 ${item.number} 课`;
+  const kicker = item.kind === "outline" ? "课程大纲" : `${lessonLabel(item)}`;
   return `<div class="course-cover${feature ? " is-feature" : ""}">
     <div class="course-cover-top">
       <span class="course-cover-brand"><i aria-hidden="true"></i>AGENT 开发课</span>
@@ -305,7 +313,7 @@ function courseCover(item, feature) {
 function renderCourseRows(items) {
   return `<div class="issue-list course-list">${items
     .map((item) => {
-      const title = item.kind === "outline" ? item.title : `第 ${item.number} 课 · ${item.title}`;
+      const title = item.kind === "outline" ? item.title : `${lessonLabel(item)} · ${item.title}`;
       const meta = item.kind === "outline" ? "课程总览" : item.stage || "";
       return `<a class="issue-row" href="#/course/${escapeHtml(item.id)}">
         <span class="course-tile${item.kind === "outline" ? " is-outline" : ""}" aria-hidden="true">
@@ -456,7 +464,7 @@ async function renderLesson(id) {
   } else {
     next = [...lessons].sort((a, b) => a.number - b.number)[0] || null;
   }
-  const title = item.kind === "outline" ? item.title : `第 ${item.number} 课 · ${item.title}`;
+  const title = item.kind === "outline" ? item.title : `${lessonLabel(item)} · ${item.title}`;
   const pageHtml = await loadText(item.page);
   if (parseRoute().name !== "lesson" || parseRoute().id !== id) return;
   document.title = `${title} · 阅览室`;
@@ -466,14 +474,15 @@ async function renderLesson(id) {
     </nav>
     <div class="lesson-layout">
       <div class="lesson-content">${pageHtml}</div>
-      <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      <aside class="toc" id="toc" aria-label="${item.kind === "outline" ? "本页导航" : "本页目录"}"></aside>
     </div>
     <nav class="pager">
-      ${prev ? `<a href="#/course/${escapeHtml(prev.id)}">${prev.kind === "outline" ? "课程大纲" : `上一课 · 第 ${prev.number} 课`}</a>` : "<span>已是课程开头</span>"}
-      ${next ? `<a href="#/course/${escapeHtml(next.id)}">${next.kind === "lesson" && item.kind === "outline" ? `第 ${next.number} 课` : `下一课 · 第 ${next.number} 课`}</a>` : "<span>已是最新一课</span>"}
+      ${prev ? `<a href="#/course/${escapeHtml(prev.id)}">${prev.kind === "outline" ? "课程大纲" : `上一课 · ${lessonLabel(prev)}`}</a>` : "<span>已是课程开头</span>"}
+      ${next ? `<a href="#/course/${escapeHtml(next.id)}">${next.kind === "lesson" && item.kind === "outline" ? lessonLabel(next) : `下一课 · ${lessonLabel(next)}`}</a>` : "<span>已是最新一课</span>"}
     </nav>
   `;
   setupCourseToc(item);
+  if (item.kind === "outline") setupOutlineTabs();
 }
 
 let tocCleanup = null;
@@ -495,6 +504,7 @@ function anchorLabel(el) {
     return `${no} · ${h}`;
   }
   if (el.classList.contains("foot")) return "每课安排";
+  if (el.classList.contains("part")) return el.querySelector("h2")?.textContent.trim() || "分段";
   return el.textContent.trim().slice(0, 16);
 }
 
@@ -528,16 +538,90 @@ function scrollToAnchor(id, smooth) {
 
 function writeSectionParam(id) {
   const { path } = splitHash();
-  const next = `#${path}${id ? `?s=${encodeURIComponent(id)}` : ""}`;
+  const params = new URLSearchParams();
+  const curTab = splitHash().tab;
+  if (curTab) params.set("tab", curTab);
+  if (id) params.set("s", id);
+  const qs = params.toString();
+  const next = `#${path}${qs ? `?${qs}` : ""}`;
   if (location.hash !== next) history.replaceState(history.state, "", next);
+}
+
+
+let outlineTabsCleanup = null;
+
+function setupOutlineTabs() {
+  if (outlineTabsCleanup) outlineTabsCleanup();
+  const tabs = [...main.querySelectorAll("[data-outline-tab]")];
+  const panels = [...main.querySelectorAll("[data-outline-panel]")];
+  if (!tabs.length || !panels.length) return;
+
+  const select = (name, push) => {
+    tabs.forEach((btn) => {
+      const on = btn.dataset.outlineTab === name;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      const on = panel.dataset.outlinePanel === name;
+      panel.hidden = !on;
+    });
+    if (push) {
+      const { path, section } = splitHash();
+      const params = new URLSearchParams();
+      if (name && name !== "outline") params.set("tab", name);
+      if (section) params.set("s", section);
+      const qs = params.toString();
+      const next = "#" + path + (qs ? "?" + qs : "");
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    const item = outlineItem();
+    if (item) setupCourseToc(item);
+  };
+
+  const onClick = (ev) => {
+    select(ev.currentTarget.dataset.outlineTab, true);
+  };
+  tabs.forEach((btn) => btn.addEventListener("click", onClick));
+
+  const onKey = (ev) => {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    const i = tabs.indexOf(ev.currentTarget);
+    if (i < 0) return;
+    ev.preventDefault();
+    const n = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    select(n.dataset.outlineTab, true);
+    n.focus();
+  };
+  tabs.forEach((btn) => btn.addEventListener("keydown", onKey));
+
+  const route = parseRoute();
+  select(route.tab === "catalog" ? "catalog" : "outline", false);
+
+  outlineTabsCleanup = () => {
+    tabs.forEach((btn) => {
+      btn.removeEventListener("click", onClick);
+      btn.removeEventListener("keydown", onKey);
+    });
+    outlineTabsCleanup = null;
+  };
 }
 
 function setupCourseToc(item) {
   if (tocCleanup) tocCleanup();
   const toc = document.getElementById("toc");
-  const anchors = [...main.querySelectorAll("[data-anchor][id]")];
-  if (!toc || !anchors.length) return;
-  const entries = anchors.map((el, i) => ({
+  const panelRoot = main.querySelector('.tab-panel:not([hidden])');
+  const scope = panelRoot || main;
+  const anchors = [...scope.querySelectorAll("[data-anchor][id]")];
+  const seen = new Set();
+  const ordered = [];
+  for (const el of [...main.querySelectorAll('.course-outline > .hero[data-anchor][id], .course-outline > .body > .stats[data-anchor][id]'), ...anchors]) {
+    if (!el.id || seen.has(el.id)) continue;
+    seen.add(el.id);
+    ordered.push(el);
+  }
+  if (!toc || !ordered.length) return;
+  const entries = ordered.map((el, i) => ({
     id: el.id,
     el,
     label: anchorLabel(el),
@@ -549,17 +633,19 @@ function setupCourseToc(item) {
         (e) => `<li><button type="button" class="toc-link" data-target="${escapeHtml(e.id)}"><span class="toc-idx">${escapeHtml(e.index)}</span><span class="toc-text">${escapeHtml(e.label)}</span></button></li>`
       )
       .join("")}</ol>`;
+  const tocName = item && item.kind === "outline" ? "本页导航" : "目录";
+  const tocSideTitle = item && item.kind === "outline" ? "本页导航" : "本页目录";
   toc.innerHTML = `
     <div class="toc-bar" id="toc-bar">
       <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel">
-        <span class="toc-toggle-label">目录</span>
+        <span class="toc-toggle-label">${tocName}</span>
         <span class="toc-current" id="toc-current">${escapeHtml(entries[0].label)}</span>
         <span class="toc-caret" aria-hidden="true"></span>
       </button>
       <div class="toc-panel" id="toc-panel" hidden>${list("toc-list")}</div>
     </div>
     <div class="toc-side">
-      <p class="toc-title">本页目录</p>
+      <p class="toc-title">${tocSideTitle}</p>
       ${list("toc-list")}
       <button type="button" class="toc-top" data-target="${escapeHtml(entries[0].id)}">回到顶部</button>
     </div>`;

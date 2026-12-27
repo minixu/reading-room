@@ -1,0 +1,87 @@
+<article class="np np-daily" lang="zh-CN">
+ <section class="np-page" aria-label="第 1 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2026年12月27日　星期日</span>
+      <span class="np-meta-mid">日报</span>
+      <span class="np-meta-right">覆盖 12 月 26 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">头条</h2></div>
+  <div class="np-leads">
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">1</span><span class="np-lead-text">谷歌等机构发布 RSIBench：7 款模型改进自身工作框架后，未见过的任务成绩上升，但连续 30 轮实验陷入停滞</span></h3>
+    <div class="np-lead-body">
+     <p>IT之家 12 月 26 日报道，英属哥伦比亚大学、滑铁卢大学、加州大学伯克利分校、谷歌等机构的研究人员，于当地时间 12 月 24 日在 arXiv 发布论文，推出测试基准 RSIBench，用来评估 AI 智能体能否持续改进自己的工作框架。</p>
+     <p>这项实验没有改动模型本身的参数。智能体根据此前的任务执行记录，修改提示词、工具运行机制、上下文管理、任务执行流程和结果验证等 18 个部分。研究团队准备了 100 项任务，其中 50 项用于改进，另外 50 项作为独立测试，覆盖终端操作、环境学习、软件工程和科学研究。每一轮里，只有训练任务成绩有所提升、至少改善两项任务，并且没有造成严重退步时，新方案才会被采纳。</p>
+     <p>参与测试的 7 款模型是 Claude Opus 5、Claude Opus 4.8、GPT-5.6-Sol、GPT-5.5、Kimi K3、GLM-5.3 和 DeepSeek V4 Pro。经过 5 轮自我改进后，7 款模型在没有参与改进的测试任务上都取得了综合成绩提升。其中 Claude Opus 5 提升最大，成绩从 36.42% 升至 44.75%，提高 8.33 个百分点；Kimi K3 提高 7.05 个百分点。按论文统计的每项测试任务综合成本，DeepSeek V4 Pro 为 26.71 美元，是 7 款模型中最低的。</p>
+     <p>不过，在另外两组针对终端操作任务的 30 轮实验中，改进出现明显停滞。GPT-5.6-Sol 花费 937 美元，只有第 3 轮和第 4 轮的改进方案获得采纳，随后连续 26 轮没有新方案通过筛选。Claude Opus 5 花费 1319 美元，30 轮内没有一项新方案获得采纳，测试成绩维持在 66.67%。</p>
+     <p>研究人员指出，原有工作框架已经能完成大部分任务之后，新方案既要取得额外进步，又不能让原本能够完成的任务明显退步，筛选门槛会越来越高。论文还说明，这次测试只修改智能体外部的工作框架，没有改变模型参数；30 轮实验也只针对两款模型各做了一次，因此还不能据此判断 AI 自我改进能力的最终上限。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>很多人关心 AI 能否靠不断改进自己的工作方式持续升级。这项测试说明，短期改进确实能让没见过的任务做得更好，但连续多轮之后容易停住。它测的是工作框架，不是模型自己改写内部参数，所以不能直接理解成模型已经能够无限自我进化。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">2</span><span class="np-lead-text">蚂蚁百灵发布并开源 Ling-3.3-flash：560B 参数多模态模型，幻觉率下降 40%</span></h3>
+    <div class="np-lead-body">
+     <p>12 月 26 日，“百灵大模型”公众号宣布正式发布并开源 Ling-3.3-flash。这是一款原生多模态语言模型，支持文本、图像和视频输入，原生支持 100 万 token 上下文，主要面向复杂智能体任务。</p>
+     <p>模型采用混合专家架构，总参数量为 560B，每个 token 激活 25B。官方模型卡称，在参数规模与上一代 Ling-3.2-flash 相同的情况下，它在 Artificial Analysis 智能指数上从 30 分升至 41 分；AA-Omniscience 评测中的幻觉率从 34.7% 降至 20.8%，相对下降 40%，准确率从 31.8% 升至 34.0%。</p>
+     <p>架构上，模型采用 7∶1 混合注意力，由多层 KDA 和压缩稀疏注意力组成。IT之家报道，在相同硬件和时延要求下，处理 12.8 万至 25.6 万 token 的代码生成任务时，最大请求吞吐量达到上一代的 2.75 倍。模型权重已上线 Hugging Face 和魔搭社区，采用 MIT 许可，官方 API 将于近期推出。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>这是假期里一次明确的开源模型发布。参数规模没有变大，综合能力和幻觉指标却有提升，并且开放权重，开发者可以自行部署。它面向复杂智能体任务，也和同日开源的终端编程智能体 Ling-Harness 一起推出。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">3</span><span class="np-lead-text">多家中国企业限制 Anthropic 获取或使用相关资源，回应其限制外部用户开展预训练研究</span></h3>
+    <div class="np-lead-body">
+     <p>IT之家 12 月 26 日报道，围绕 Anthropic 限制 Claude 用于大语言模型预训练研究，国内出现一波限制措施。中国播客平台声湃、蚂蚁集团旗下 AI 团队 inclusionAI，以及国内 AI 企业原点星辉，先后从内容访问、开源授权等方面，限制 Anthropic 获取或使用相关资源。</p>
+     <p>12 月 22 日，声湃宣布在音频下载分发链接，以及平台 API、MCP 接口上，定向限制 Claude 相关访问标识。声湃称，过去一年后台记录到 ClaudeBot 和 Claude-SearchBot 共发起 11857 次音频抓取，涉及 207 档播客、7567 期单集；同期 Claude 真实用户侧的音频请求只有 96 次。平台表示，这次限制主要针对自动化爬虫，并不是全面禁止 AI 产品访问其内容。</p>
+     <p>同一天，inclusionAI 把表格基础模型 RefineICL-2 的授权协议更新为 MITNC-1.0。限制范围覆盖代码、模型权重、技术报告、文档和评测结果，Anthropic 及其关联方、代表其工作的人员，以及 Claude、Claude Code、ClaudeBot 等产品和自动化系统，都被列入排除对象。12 月 24 日，原点星辉在决策模型专用推理引擎 StartLux-Prism v1.1 中引入同一许可。报道称，这是国内 AI 企业首次公开宣布通过授权条款排除 Anthropic 及其关联主体。</p>
+     <p>争议的源头，是 Anthropic 于 12 月 18 日公布的措施：从下一代 Claude Opus 模型开始，限制外部用户利用 Claude 开展大语言模型预训练研究，涉及预训练数据、分词器、模型架构、优化器和规模扩展等方向。Anthropic 的理由是，担心相关技术广泛传播后，会加速危险模型的开发。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>此前的争论，主要是外界反对 Anthropic 限制外部预训练研究。现在，部分中国平台和开源项目开始用访问限制和许可证作出回应。目前影响集中在具体内容和项目上，但说明这项政策已经引出对等的资源限制。</p>
+    </div>
+   </article>
+  </div>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 1 版 / 共 2 版</span></footer>
+ </section>
+ <section class="np-page" aria-label="第 2 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2026年12月27日　星期日</span>
+      <span class="np-meta-mid">日报　第 2 版 / 共 2 版</span>
+      <span class="np-meta-right">覆盖 12 月 26 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">普通资讯</h2></div>
+  <div class="np-briefs np-briefs-cols">
+   <div class="np-col">
+    <article class="np-brief"><h3>国家数据局：加快支持将合法获取的数据用于 AI 训练和推理</h3><p>IT之家 12 月 26 日援引央视新闻报道，全国数据工作会议于 12 月 25 日举行。国家数据局负责人表示，将面向重点行业，研究形成涵盖数据产权、收益分配、安全治理等方面的细化指引，并加快出台完善数据规则、赋能人工智能创新发展的政策，支持合法获取的数据用于人工智能训练和推理。会议还提出，2027 年深化全国一体化数据市场建设，并组织制定《国家数据基础设施建设行动计划》。</p></article>
+    <article class="np-brief"><h3>国家数据局：截至 11 月底，我国日均词元调用量超过 1200 万亿</h3><p>IT之家 12 月 26 日报道，据新华社从国家数据局获悉，截至 2026 年 11 月底，我国日均词元调用量已超过 1200 万亿。这一数据从 2024 年初的 1000 亿，增至今年 6 月的 500 万亿，近半年又增长了一倍多。国家数据局局长刘烈宏在全国数据工作会议上介绍，围绕词元生产、流通、消费的产业生态正在逐步形成。</p></article>
+    <article class="np-brief"><h3>蚂蚁开源终端编程智能体 Ling-Harness，面向持续数小时的开发任务</h3><p>与 Ling-3.3-flash 同期，蚂蚁集团 InclusionAI 团队发布并开源终端编程智能体 Ling-Harness，首个公开版本为 v1.0.0。官方介绍，它可以在子智能体排查问题期间并行执行构建，在上下文接近上限并触发压缩时保留用户的核心指令，也能在重试前重建格式错误的工具调用。v1.0.0 为 macOS、Linux 和 Windows 提供独立可执行包。</p></article>
+    <article class="np-brief"><h3>DeepSeek Harness 0.4.0 首个候选版发布，新增会话全文搜索</h3><p>IT之家 12 月 27 日报道，深度求索已在 GitHub 发布 DeepSeek Harness 0.4.0 的首个候选版 rc.1。新版本新增会话全文搜索，侧边栏可以搜索会话标题、正文、思考过程和工具调用内容；还新增辅助模型配置，可在标题、翻译、时间线和自动审查等任务中分别选择模型，工作区也支持配置多个本地目录。更新同时调整了上下文压缩策略，并移除了 workflow 和 Ralph 工具。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>英国气象局与图灵研究所推出 FastNet v2.0，天气预报误差总体降低约 13%</h3><p>IT之家 12 月 26 日援引新华社报道，英国气象局与艾伦·图灵研究所联合开发的天气预报模型 FastNet v2.0，采用新的训练方法，在保留大尺度大气环流预测能力的同时，更好呈现狭窄雨带等小尺度细节。新版模型使用间距约 31 公里的全球网格。英国气象局评估显示，与该局目前业务运行的 10 公里网格全球模型相比，新版模型的均方根误差总体降低约 13%。不过，它目前只涵盖现行业务模型预报的部分重要气象要素。</p></article>
+    <article class="np-brief"><h3>抖音发布同质化 AI 剧治理公告，严重雷同账号当月将被限额上传</h3><p>IT之家 12 月 26 日报道，抖音集团短剧创作者中心发布“同质化 AI 剧治理公告”。首批治理账号通知将于 12 月 28 日发送。被认定为严重同质化内容集中的账号，当月可上传的新剧数量按“上月上架剧数减去其中严重同质化剧数”计算，达到额度后原则上不能继续上传 AI 短剧。公告所说的严重同质化，主要指主线剧情、核心冲突、关键情节与同类作品高度雷同。</p></article>
+    <article class="np-brief"><h3>韩国调查：约四分之一受访出版社曾收到疑似用于 AI 训练的大宗购书订单</h3><p>IT之家 12 月 26 日报道，大韩出版文化协会 12 月 23 日发布调查报告。在接受调查的 121 家出版社中，28 家过去 3 年曾收到陌生客户的大宗图书订单，占 23.1%；学术及专业类出版社收到此类订单的比例最高，达 55.6%。收到订单的出版社中，只有 28.6% 在接单时意识到买家购书是为了训练 AI。62.8% 的受访出版社希望建立标准合同及授权许可体系，确保用于 AI 训练的图书获得授权，权利人也能得到报酬。</p></article>
+    <article class="np-brief"><h3>韩国总统李在明力推全民 AI 服务，称国家命脉不能完全依赖他国民营企业</h3><p>IT之家 12 月 26 日报道，韩国总统李在明当天在 X 上谈及政府全民 AI 服务 ModuAI，称 AI 已是日常生活的必需工具，国家命脉不能完全依赖他国民营企业。他说，外国 AI 虽暂时免费，但随时可能被封锁、转为付费或大幅涨价。ModuAI 于 12 月 15 日上线，由 SK 电讯、Kakao、KT 分别提供服务。据报道，韩国政府计划明年为相关项目投入约 2500 亿韩元。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>谷歌与通用汽车合作打造新一代 OnStar 助手，基于 Gemini</h3><p>IT之家 12 月 26 日报道，Google Cloud 与通用汽车合作打造新一代 OnStar AI 助手，基于 Gemini 前沿模型构建，采用车云混合运行方式，以便在断网时仍能使用。该助手首发搭载于 2027 款凯迪拉克 LYRIQ。</p></article>
+    <article class="np-brief"><h3>新紫光集团“天胜一号”芯片点亮，采用近存计算服务大模型推理</h3><p>IT之家 12 月 26 日报道，新紫光集团宣布，12 月 23 日，旗下智遨通研发的 3D 近存大算力芯片“天胜一号”在天津点亮，测试科目全部通过。此次点亮的芯片采用四层 DRAM 与两层逻辑芯片垂直堆叠。公司称，该架构最高支持八层垂直堆叠，单芯存储容量可达 120GB，搭载它的多卡服务器可支持万亿参数级大模型单机推理。</p></article>
+    <article class="np-brief"><h3>报告称 2026 年我国人形机器人出货量占全球九成以上</h3><p>IT之家 12 月 26 日报道，央视新闻援引中国电子信息产业发展研究院的信息称，2026 年我国人形机器人产量再创新高，出货量占全球九成以上。该院报告显示，2026 年上半年我国人形机器人整机产品突破 400 款，产量超过 4 万台，预计全年产量将突破 10 万台。报告还预测，具身智能产业将在 2027 年进入更看重成本和收益的阶段。</p></article>
+    <article class="np-brief"><h3>网友估算 Grok 单次训练硬件成本约 2.44 亿美元，马斯克回复“正中靶心”</h3><p>IT之家 12 月 26 日报道，Fintool 创始人根据马斯克此前披露的训练规模，按 22 万块 GPU 连续运行 20 天计算，估算 Grok 新一代模型单次训练的自有硬件成本约为 2.44 亿美元；若按公开云租赁价格折算，费用可达约 19 亿美元。马斯克在帖子下回复“Bullseye”，但没有说明具体认可的是哪一项数字，也没有披露实际账单。这些数字是外部估算，不是官方公布的成本。</p></article>
+   </div>
+  </div>
+  <section class="np-glossary" aria-label="名词解释">
+   <h2 class="np-glossary-title">名词解释</h2>
+   <dl class="np-terms">
+    <div class="np-term"><dt>智能体工作框架</dt><dd>包围在大模型外面、负责组织一次任务怎么做的那套程序，英文常叫 harness 或 agent harness。它决定提示词怎么写、能调用哪些工具、上下文怎么管理、做完后如何检查。本期 RSIBench 测试的，就是智能体能否不断改好这套框架；模型内部的参数并没有被改动。</dd></div>
+    <div class="np-term"><dt>混合专家模型（MoE）</dt><dd>一种模型结构，英文是 Mixture of Experts。模型内部有许多称为“专家”的子网络，每处理一个 token 只启用其中一部分，因此总参数可以很大，单次计算量却相对较小。本期 Ling-3.3-flash 总参数量为 560B，每个 token 激活 25B，就是这种结构。</dd></div>
+    <div class="np-term"><dt>近存计算</dt><dd>把计算单元放到离存储更近的位置，减少数据在处理器和内存之间来回搬运，英文是 near-memory computing。大模型推理经常卡在读取数据上，这种做法就是为了缓解这个问题。本期“天胜一号”把逻辑芯片和多层存储芯片垂直堆叠，走的就是近存计算路线。</dd></div>
+    <div class="np-term"><dt>MITNC 许可证</dt><dd>在常见的 MIT 开源许可证上增加排除条款，名称里的 NC 在这里指排除 Claude，即 MIT + NO CLAUDE。它允许其他使用者继续使用相关代码和模型，但禁止 Anthropic 及其关联方、Claude 相关产品和爬虫访问或使用这些资源。本期 inclusionAI 和原点星辉采用的就是这种许可证。</dd></div>
+   </dl>
+  </section>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 2 版 / 共 2 版</span></footer>
+ </section>
+</article>

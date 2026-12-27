@@ -5,6 +5,28 @@
   },
   "briefings": [
     {
+      "id": "2026-12-27",
+      "date": "2026-12-27",
+      "weekday": "星期日",
+      "title": "AI 前沿简报",
+      "pages": [
+        {
+          "src": "content/briefings/2026-12-27/page-1.png",
+          "width": 1600,
+          "height": 3550,
+          "label": "第 1 版"
+        },
+        {
+          "src": "content/briefings/2026-12-27/page-2.png",
+          "width": 1600,
+          "height": 3268,
+          "label": "第 2 版"
+        }
+      ],
+      "sources": "content/briefings/2026-12-27/sources.md",
+      "html": "content/briefings/2026-12-27/paper.html"
+    },
+    {
       "id": "2026-12-26",
       "date": "2026-12-26",
       "weekday": "星期六",
@@ -160,7 +182,38 @@
         "会从非流式响应里取出正文、结束原因和用量，也会把流式返回的片段按顺序拼回完整正文",
         "能读懂 prompt_tokens、completion_tokens 和 total_tokens，并知道本课教学接口的计数规则和真实接口可能不同"
       ],
-      "summary": "第一次调用模型接口：看懂请求与响应、消息角色、流式输出和用量统计"
+      "summary": "第一次调用模型接口：看懂请求与响应、消息角色、流式输出和用量统计",
+      "listed": false
+    },
+    {
+      "id": "lesson-05-a",
+      "kind": "lesson",
+      "number": 5.1,
+      "label": "第 5 课（上）",
+      "title": "第一次调用模型 API：请求、消息角色、响应结构",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-05-a.page.html",
+      "goals": [
+        "说清一次调用里程序发出什么、收回什么",
+        "分清消息角色",
+        "会从非流式响应里取出正文、结束原因和用量"
+      ],
+      "summary": "第一次调用模型 API（上）"
+    },
+    {
+      "id": "lesson-05-b",
+      "kind": "lesson",
+      "number": 5.2,
+      "label": "第 5 课（下）",
+      "title": "第一次调用模型 API：流式输出、用量统计，以及方案取舍、常见工程坑和动手作业",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-05-b.page.html",
+      "goals": [
+        "会把流式片段拼回完整正文",
+        "能读懂用量字段",
+        "能说清流式与非流式的方案取舍"
+      ],
+      "summary": "第一次调用模型 API（下）"
     },
     {
       "id": "lesson-04",
@@ -180,7 +233,38 @@
         "理解模型是一个 token 一个 token 生成回答的，解释温度和 top_p 怎样改变下一个 token 的选择，以及它们各自的适用情况",
         "说清幻觉是什么、常见的来源有哪些，以及为什么「把数据给它」「让它给出依据」「让程序来算」能降低幻觉但不能保证消除"
       ],
-      "summary": "围绕「本月入组进度落后的中心有哪些」，用一个连续的例子讲清 token、上下文窗口、采样参数和幻觉"
+      "summary": "围绕「本月入组进度落后的中心有哪些」，用一个连续的例子讲清 token、上下文窗口、采样参数和幻觉",
+      "listed": false
+    },
+    {
+      "id": "lesson-04-a",
+      "kind": "lesson",
+      "number": 4.1,
+      "label": "第 4 课（上）",
+      "title": "大模型基础：token、上下文窗口、逐 token 生成",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-04-a.page.html",
+      "goals": [
+        "说清 token 是什么，能用分词器亲眼看到一段中文和数据被切成了哪些 token",
+        "理解上下文窗口，会估算输入并给输出留空间",
+        "理解模型是一个 token 一个 token 生成回答的"
+      ],
+      "summary": "大模型基础（上）：token 与上下文窗口"
+    },
+    {
+      "id": "lesson-04-b",
+      "kind": "lesson",
+      "number": 4.2,
+      "label": "第 4 课（下）",
+      "title": "大模型基础：采样参数、幻觉，以及方案取舍、常见工程坑和动手作业",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-04-b.page.html",
+      "goals": [
+        "解释温度和 top_p 怎样改变下一个 token 的选择",
+        "说清幻觉是什么及常见来源",
+        "能说清采样与防幻觉的方案取舍，并认出常见工程坑"
+      ],
+      "summary": "大模型基础（下）：采样参数与幻觉"
     },
     {
       "id": "lesson-03",
@@ -200,7 +284,53 @@
         "写出带类型标注的函数来计算入组率、筛选落后中心，分清返回值和打印，并知道类型标注本身不会在运行时强制检查",
         "把程序拆成模块和包，理解导入时 Python 去哪里找模块，以及 if __name__ == \"__main__\": 的作用"
       ],
-      "summary": "围绕「本月入组进度落后的中心有哪些」，用一个连续的小程序讲清 Python 的环境与依赖、类型标注、数据结构、函数与模块"
+      "summary": "围绕「本月入组进度落后的中心有哪些」，用一个连续的小程序讲清 Python 的环境与依赖、类型标注、数据结构、函数与模块",
+      "listed": false
+    },
+    {
+      "id": "lesson-03-a",
+      "kind": "lesson",
+      "number": 3.1,
+      "label": "第 3 课（上）",
+      "title": "Python 起步：独立运行环境、列表和字典、从 CSV 读数据",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-03-a.page.html",
+      "goals": [
+        "为项目建立独立的虚拟环境，说清依赖为什么要隔离，并用 Python 自带的 venv 和 pip 管理依赖",
+        "用列表和字典存下一份中心数据，并解释从 CSV 读出来的数字为什么是字符串",
+        "能亲手从 CSV 读出中心数据，并把目标入组数、实际入组数转成整数"
+      ],
+      "summary": "Python 起步（上）：环境、列表和字典、从 CSV 读数据"
+    },
+    {
+      "id": "lesson-03-b",
+      "kind": "lesson",
+      "number": 3.2,
+      "label": "第 3 课（中）",
+      "title": "Python 起步：函数、返回值和打印、类型标注、筛选和默认参数",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-03-b.page.html",
+      "goals": [
+        "写出带返回值的函数来计算入组率，并分清 return 和 print 的差别",
+        "给函数加上类型标注，知道标注本身不会在运行时强制检查，并会用 mypy 检查",
+        "写出筛选落后中心的函数，并说清默认参数是列表时为什么危险"
+      ],
+      "summary": "Python 起步（中）：函数、类型标注、筛选"
+    },
+    {
+      "id": "lesson-03-c",
+      "kind": "lesson",
+      "number": 3.3,
+      "label": "第 3 课（下）",
+      "title": "Python 起步：拆成模块，加上方案取舍、常见工程坑和动手作业",
+      "stage": "第一阶段 · 基础与整体框架",
+      "page": "content/course/lesson-03-c.page.html",
+      "goals": [
+        "把程序拆成模块和包，理解导入时 Python 去哪里找模块，以及 if __name__ == \"__main__\": 的作用",
+        "能说清本课里依赖管理、类型标注和数据结构的方案取舍",
+        "补全访视完成率的小程序（三个文件），并用 mypy 检查"
+      ],
+      "summary": "Python 起步（下）：模块、取舍、坑和作业"
     },
     {
       "id": "lesson-02",
@@ -251,14 +381,34 @@
       },
       "page": "content/course/outline.page.html",
       "goals": [
-        "从认识 Agent 开始，一步步做出一个数据可视化助手，第 41 课起精读开源项目"
+        "从认识 Agent 开始，按 124 个学习日完成数据可视化助手，第 41 课起精读开源项目"
       ],
-      "summary": "从认识 Agent 开始，一步步做出一个数据可视化助手，第 41 课起精读开源项目"
+      "summary": "从认识 Agent 开始，按 124 个学习日完成数据可视化助手，第 41 课起精读开源项目"
     }
   ],
   "glossary": "content/glossary-history.md",
   "english": {
     "days": [
+      {
+        "id": "2026-12-27",
+        "date": "2026-12-27",
+        "weekday": "星期日",
+        "day": 4,
+        "title": "第 4 天 · 可视化、流程与项目估算",
+        "file": "content/english/2026-12-27.json",
+        "words": [
+          "visualization",
+          "component",
+          "workflow",
+          "implementation",
+          "documentation",
+          "estimation",
+          "variance",
+          "charter",
+          "escalation",
+          "allocation"
+        ]
+      },
       {
         "id": "2026-12-26",
         "date": "2026-12-26",

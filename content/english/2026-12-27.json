@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-27",
+  "date": "2026-12-27",
+  "weekday": "星期日",
+  "day": 4,
+  "title": "第 4 天 · 可视化、流程与项目估算",
+  "words": [
+    {
+      "word": "visualization",
+      "ipa": "/ˌvɪʒuələˈzeɪʃən/",
+      "pos": "n. 名词",
+      "zh": "可视化",
+      "note": "把数据画成图表或看板，让人一眼看懂，就叫可视化。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data visualization",
+          "zh": "数据可视化",
+          "ex": "This page is for data visualization.",
+          "exZh": "这个页面用于数据可视化。",
+          "audio": "content/english/audio/2026-12-27/01-visualization-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/01-visualization-c1-ex.mp3"
+        },
+        {
+          "en": "visualization tool",
+          "zh": "可视化工具",
+          "ex": "We use a visualization tool.",
+          "exZh": "我们使用一个可视化工具。",
+          "audio": "content/english/audio/2026-12-27/01-visualization-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/01-visualization-c2-ex.mp3"
+        },
+        {
+          "en": "chart visualization",
+          "zh": "图表可视化",
+          "ex": "The chart visualization is clear.",
+          "exZh": "这个图表可视化很清楚。",
+          "audio": "content/english/audio/2026-12-27/01-visualization-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/01-visualization-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/01-visualization.mp3"
+    },
+    {
+      "word": "component",
+      "ipa": "/kəmˈpoʊnənt/",
+      "pos": "n. 名词",
+      "zh": "组件",
+      "note": "页面里可以单独拿出来、反复使用的一块，比如一个图表卡片，就叫组件。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart component",
+          "zh": "图表组件",
+          "ex": "This is a chart component.",
+          "exZh": "这是一个图表组件。",
+          "audio": "content/english/audio/2026-12-27/02-component-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/02-component-c1-ex.mp3"
+        },
+        {
+          "en": "reusable component",
+          "zh": "可复用组件",
+          "ex": "We need a reusable component.",
+          "exZh": "我们需要一个可复用组件。",
+          "audio": "content/english/audio/2026-12-27/02-component-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/02-component-c2-ex.mp3"
+        },
+        {
+          "en": "component library",
+          "zh": "组件库",
+          "ex": "The component library is ready.",
+          "exZh": "组件库已经准备好了。",
+          "audio": "content/english/audio/2026-12-27/02-component-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/02-component-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/02-component.mp3"
+    },
+    {
+      "word": "workflow",
+      "ipa": "/ˈwɜːrkfloʊ/",
+      "pos": "n. 名词",
+      "zh": "工作流；流程",
+      "note": "一件事从开始到结束，按固定步骤往下走，这一整套步骤就叫工作流。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "approval workflow",
+          "zh": "审批流程",
+          "ex": "The approval workflow is simple.",
+          "exZh": "这个审批流程很简单。",
+          "audio": "content/english/audio/2026-12-27/03-workflow-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/03-workflow-c1-ex.mp3"
+        },
+        {
+          "en": "workflow step",
+          "zh": "流程步骤",
+          "ex": "This is the next workflow step.",
+          "exZh": "这是下一个流程步骤。",
+          "audio": "content/english/audio/2026-12-27/03-workflow-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/03-workflow-c2-ex.mp3"
+        },
+        {
+          "en": "release workflow",
+          "zh": "发布流程",
+          "ex": "Follow the release workflow.",
+          "exZh": "请按发布流程来做。",
+          "audio": "content/english/audio/2026-12-27/03-workflow-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/03-workflow-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/03-workflow.mp3"
+    },
+    {
+      "word": "implementation",
+      "ipa": "/ˌɪmpləmenˈteɪʃən/",
+      "pos": "n. 名词",
+      "zh": "实现；实施",
+      "note": "把已经定好的需求或方案真正做出来，这个过程叫实现，也叫实施。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "feature implementation",
+          "zh": "功能实现",
+          "ex": "The feature implementation is done.",
+          "exZh": "这个功能已经实现完了。",
+          "audio": "content/english/audio/2026-12-27/04-implementation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/04-implementation-c1-ex.mp3"
+        },
+        {
+          "en": "implementation plan",
+          "zh": "实施方案",
+          "ex": "Please review the implementation plan.",
+          "exZh": "请看一下实施方案。",
+          "audio": "content/english/audio/2026-12-27/04-implementation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/04-implementation-c2-ex.mp3"
+        },
+        {
+          "en": "during implementation",
+          "zh": "在实现过程中",
+          "ex": "We found a problem during implementation.",
+          "exZh": "我们在实现过程中发现了一个问题。",
+          "audio": "content/english/audio/2026-12-27/04-implementation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/04-implementation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/04-implementation.mp3"
+    },
+    {
+      "word": "documentation",
+      "ipa": "/ˌdɑːkjəmenˈteɪʃən/",
+      "pos": "n. 名词",
+      "zh": "文档；说明资料",
+      "note": "把做法、规则或说明写下来，方便别人查看的材料，叫文档。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "technical documentation",
+          "zh": "技术文档",
+          "ex": "Please update the technical documentation.",
+          "exZh": "请更新技术文档。",
+          "audio": "content/english/audio/2026-12-27/05-documentation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/05-documentation-c1-ex.mp3"
+        },
+        {
+          "en": "user documentation",
+          "zh": "用户文档",
+          "ex": "The user documentation is short.",
+          "exZh": "这份用户文档很短。",
+          "audio": "content/english/audio/2026-12-27/05-documentation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/05-documentation-c2-ex.mp3"
+        },
+        {
+          "en": "write documentation",
+          "zh": "写文档",
+          "ex": "I will write documentation today.",
+          "exZh": "我今天会写文档。",
+          "audio": "content/english/audio/2026-12-27/05-documentation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/05-documentation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/05-documentation.mp3"
+    },
+    {
+      "word": "estimation",
+      "ipa": "/ˌestɪˈmeɪʃən/",
+      "pos": "n. 名词",
+      "zh": "估算",
+      "note": "事情还没做完时，先大概算出要花多少时间、多少钱或多少人力，这就叫估算。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "cost estimation",
+          "zh": "成本估算",
+          "ex": "The cost estimation is ready.",
+          "exZh": "成本估算已经做好了。",
+          "audio": "content/english/audio/2026-12-27/06-estimation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/06-estimation-c1-ex.mp3"
+        },
+        {
+          "en": "time estimation",
+          "zh": "时间估算",
+          "ex": "Please check the time estimation.",
+          "exZh": "请核对时间估算。",
+          "audio": "content/english/audio/2026-12-27/06-estimation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/06-estimation-c2-ex.mp3"
+        },
+        {
+          "en": "effort estimation",
+          "zh": "工作量估算",
+          "ex": "The effort estimation is too low.",
+          "exZh": "这次工作量估算偏低了。",
+          "audio": "content/english/audio/2026-12-27/06-estimation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/06-estimation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/06-estimation.mp3"
+    },
+    {
+      "word": "variance",
+      "ipa": "/ˈveriəns/",
+      "pos": "n. 名词",
+      "zh": "偏差；差异",
+      "note": "实际结果和原来计划之间差了多少，这个差额叫偏差。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "cost variance",
+          "zh": "成本偏差",
+          "ex": "The cost variance is small.",
+          "exZh": "成本偏差很小。",
+          "audio": "content/english/audio/2026-12-27/07-variance-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/07-variance-c1-ex.mp3"
+        },
+        {
+          "en": "schedule variance",
+          "zh": "进度偏差",
+          "ex": "We have a schedule variance.",
+          "exZh": "我们有进度偏差。",
+          "audio": "content/english/audio/2026-12-27/07-variance-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/07-variance-c2-ex.mp3"
+        },
+        {
+          "en": "variance analysis",
+          "zh": "偏差分析",
+          "ex": "Please do a variance analysis.",
+          "exZh": "请做一次偏差分析。",
+          "audio": "content/english/audio/2026-12-27/07-variance-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/07-variance-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/07-variance.mp3"
+    },
+    {
+      "word": "charter",
+      "ipa": "/ˈtʃɑːrtər/",
+      "pos": "n. 名词",
+      "zh": "章程",
+      "note": "项目开始时写的一份正式文件，说明项目为什么做、谁负责、目标是什么，这份文件叫项目章程。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project charter",
+          "zh": "项目章程",
+          "ex": "The project charter is approved.",
+          "exZh": "项目章程已经批准了。",
+          "audio": "content/english/audio/2026-12-27/08-charter-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/08-charter-c1-ex.mp3"
+        },
+        {
+          "en": "approve the charter",
+          "zh": "批准章程",
+          "ex": "The manager will approve the charter.",
+          "exZh": "经理会批准这份章程。",
+          "audio": "content/english/audio/2026-12-27/08-charter-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/08-charter-c2-ex.mp3"
+        },
+        {
+          "en": "charter document",
+          "zh": "章程文件",
+          "ex": "Please read the charter document.",
+          "exZh": "请阅读这份章程文件。",
+          "audio": "content/english/audio/2026-12-27/08-charter-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/08-charter-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/08-charter.mp3"
+    },
+    {
+      "word": "escalation",
+      "ipa": "/ˌeskəˈleɪʃən/",
+      "pos": "n. 名词",
+      "zh": "升级上报",
+      "note": "问题自己这一层解决不了，就交给更高一层的人来处理，这叫升级上报。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "issue escalation",
+          "zh": "问题升级",
+          "ex": "This needs issue escalation.",
+          "exZh": "这个问题需要升级上报。",
+          "audio": "content/english/audio/2026-12-27/09-escalation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/09-escalation-c1-ex.mp3"
+        },
+        {
+          "en": "escalation path",
+          "zh": "升级路径",
+          "ex": "Follow the escalation path.",
+          "exZh": "请按升级路径处理。",
+          "audio": "content/english/audio/2026-12-27/09-escalation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/09-escalation-c2-ex.mp3"
+        },
+        {
+          "en": "escalation process",
+          "zh": "升级流程",
+          "ex": "The escalation process is clear.",
+          "exZh": "升级流程很清楚。",
+          "audio": "content/english/audio/2026-12-27/09-escalation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/09-escalation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/09-escalation.mp3"
+    },
+    {
+      "word": "allocation",
+      "ipa": "/ˌæləˈkeɪʃən/",
+      "pos": "n. 名词",
+      "zh": "分配",
+      "note": "把时间、人力或钱分给不同的人或任务，这个安排叫分配。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "resource allocation",
+          "zh": "资源分配",
+          "ex": "Resource allocation is important.",
+          "exZh": "资源分配很重要。",
+          "audio": "content/english/audio/2026-12-27/10-allocation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-27/10-allocation-c1-ex.mp3"
+        },
+        {
+          "en": "budget allocation",
+          "zh": "预算分配",
+          "ex": "Please review the budget allocation.",
+          "exZh": "请看一下预算分配。",
+          "audio": "content/english/audio/2026-12-27/10-allocation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-27/10-allocation-c2-ex.mp3"
+        },
+        {
+          "en": "task allocation",
+          "zh": "任务分配",
+          "ex": "The task allocation is fair.",
+          "exZh": "这次任务分配是公平的。",
+          "audio": "content/english/audio/2026-12-27/10-allocation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-27/10-allocation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-27/10-allocation.mp3"
+    }
+  ]
+}

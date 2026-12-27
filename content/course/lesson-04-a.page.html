@@ -1,0 +1,408 @@
+<article class="course-doc course-lesson-04">
+<style>
+/* 第 4 课页面专用样式：全部限定在 .course-lesson-04 内，不影响第 1、2 课 */
+.course-lesson-04{--l4-mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.course-lesson-04 .body > p{font-size:16px;line-height:1.9;color:#2c3444;margin:0 0 14px;text-wrap:pretty}
+.course-lesson-04 .body > p strong{color:#1d2433}
+.course-lesson-04 h3{font-family:var(--serif);font-size:20px;line-height:1.45;margin:28px 0 10px;color:#1d2f5c}
+.course-lesson-04 code{font-family:var(--l4-mono);font-size:.88em;background:#eceef3;color:#1d2f5c;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.course-lesson-04 pre code{background:none;padding:0}
+
+/* 代码、终端与运行结果 */
+.course-lesson-04 .cb{margin:8px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #d9d4c8;background:#fff}
+.course-lesson-04 .cb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:7px 14px;font-size:13px;letter-spacing:.04em;background:#eef0f4;color:#5b6575;border-bottom:1px solid #e1e4ea}
+.course-lesson-04 .cb .cap b{font-family:var(--l4-mono);font-weight:700;color:#1d2f5c;letter-spacing:0;overflow-wrap:anywhere}
+.course-lesson-04 .cb pre{margin:0;font-family:var(--l4-mono);font-size:14px;line-height:1.7;padding:12px 14px;white-space:pre;overflow-x:auto;color:#1d2433;tab-size:4;-webkit-overflow-scrolling:touch}
+.course-lesson-04 .cb.term{border-color:#1b2745}
+.course-lesson-04 .cb.term .cap{background:#1b2745;color:#aeb9d1;border-bottom-color:#1b2745}
+.course-lesson-04 .cb.term .cap b{color:#f6c970}
+.course-lesson-04 .cb.term pre{background:#121b33;color:#e6eaf3}
+.course-lesson-04 .cb.out .cap{background:#f3f0e8;color:#6b624f;border-bottom-color:#e6e0d2}
+.course-lesson-04 .cb.out pre{background:#fbfaf6;color:#2c3444}
+.course-lesson-04 .cb.err{border-color:#e6bcb8}
+.course-lesson-04 .cb.err .cap{background:#fbeeed;color:#9b3a33;border-bottom-color:#f0d2cf}
+.course-lesson-04 .cb.err pre{background:#fff8f7;color:#3a2a2a}
+.course-lesson-04 .p{color:#f2b84b;user-select:none}
+.course-lesson-04 .c{color:#7d8aa3}
+.course-lesson-04 .k{color:#8a4fc4}
+.course-lesson-04 .s{color:#b5651d}
+.course-lesson-04 .fn{color:#2b6cb0}
+.course-lesson-04 .term .c{color:#8d9ab5}
+.course-lesson-04 .term .k{color:#c9a3f5}
+.course-lesson-04 .term .s{color:#f0b37e}
+
+/* 数据表与对照表 */
+.course-lesson-04 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.course-lesson-04 table.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0 18px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-04 table.dt caption{caption-side:top;text-align:left;font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:6px}
+.course-lesson-04 table.dt th{background:#1d2f5c;color:#fff;font-weight:700;padding:9px 12px;text-align:left;font-size:14px}
+.course-lesson-04 table.dt td{padding:8px 12px;border-top:1px solid #ece7dc;color:#2c3444}
+.course-lesson-04 table.dt td.num,.course-lesson-04 table.dt th.num{text-align:right;font-variant-numeric:tabular-nums}
+.course-lesson-04 table.dt td.mono{font-family:var(--l4-mono);color:#1d2f5c}
+.course-lesson-04 table.cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:8px 0 12px;background:#fff;border:1px solid #e3dccf;border-radius:14px;overflow:hidden;font-size:15px}
+.course-lesson-04 table.cmp th{background:#1d2f5c;color:#fff;padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+.course-lesson-04 table.cmp td{padding:9px 12px;border-top:1px solid #ece7dc;vertical-align:top;line-height:1.7;color:#2c3444}
+.course-lesson-04 table.cmp td:first-child{font-weight:700;color:#1d2f5c;background:#f6f4ee;white-space:nowrap}
+.course-lesson-04 table.cmp code{white-space:normal}
+
+/* 说明框 */
+.course-lesson-04 .call{margin:8px 0 18px;border-radius:14px;padding:14px 16px 2px;background:#fff;border:1px solid #ece7dc;border-left:5px solid var(--c)}
+.course-lesson-04 .call .t{font-weight:700;font-size:15px;color:var(--c);letter-spacing:.04em;margin-bottom:4px}
+.course-lesson-04 .call p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-04 .why{--c:#2f6db5;background:#f4f8fd;border-color:#d9e4f3}
+.course-lesson-04 .wrong{--c:#b3402f;background:#fdf6f5;border-color:#f0d6d2}
+.course-lesson-04 .mech{--c:#6b46c1;background:#f7f4fc;border-color:#e2daf2}
+
+/* 示意图 */
+.course-lesson-04 .fig{margin:10px 0 20px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:16px 16px 14px}
+.course-lesson-04 .fig .ft{font-size:13px;color:#7a7263;letter-spacing:.04em;margin-bottom:12px}
+.course-lesson-04 .envs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.course-lesson-04 .envbox{border:2px solid var(--c);border-radius:14px;padding:10px 12px 12px;background:var(--bg);min-width:0}
+.course-lesson-04 .envbox .eh{font-weight:700;font-size:15px;color:var(--c);margin-bottom:8px;font-family:var(--l4-mono)}
+.course-lesson-04 .envrow{background:#fff;border:1px solid #e3dccf;border-radius:9px;padding:6px 10px;font-size:13px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.course-lesson-04 .envrow span:first-child{font-family:var(--l4-mono);color:#1d2f5c;font-weight:700}
+.course-lesson-04 .envrow span:last-child{margin-left:auto;color:#5b6575}
+.course-lesson-04 .sysbar{margin-top:12px;border:1.5px dashed #b9b1a1;border-radius:10px;padding:8px 12px;font-size:13px;color:#5b5750;text-align:center;background:#fbfaf6}
+.course-lesson-04 .lod{display:flex;align-items:stretch}
+.course-lesson-04 .lvar{align-self:center;font-family:var(--l4-mono);font-size:16px;font-weight:700;color:#1d2f5c;padding-right:10px;white-space:nowrap}
+.course-lesson-04 .llist{flex:1;min-width:0;border:2px solid #2f6db5;border-radius:14px;padding:10px 10px 10px;background:#f4f8fd}
+.course-lesson-04 .llist .lh{font-size:13px;color:#2f6db5;font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.course-lesson-04 .litems{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.course-lesson-04 .li{background:#fff;border:1.5px solid #c9d7ea;border-radius:10px;overflow:hidden;min-width:0}
+.course-lesson-04 .li .ix{background:#2f6db5;color:#fff;text-align:center;font-family:var(--l4-mono);font-size:13px;padding:2px 0}
+.course-lesson-04 .li dl{margin:0;padding:6px 8px 8px;font-family:var(--l4-mono);font-size:12px;line-height:1.65}
+.course-lesson-04 .li dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px dashed #e6e0d4}
+.course-lesson-04 .li dl div:last-child{border-bottom:0}
+.course-lesson-04 .li dl dt{color:#6b46c1}
+.course-lesson-04 .li dl dd{margin:0;color:#1d2433;font-weight:700}
+.course-lesson-04 .lnote{margin-top:10px;font-size:14px;color:#465062;line-height:1.75}
+.course-lesson-04 .mods{display:grid;grid-template-columns:minmax(0,250px) 60px minmax(0,1fr);align-items:center}
+.course-lesson-04 .mods > svg{width:60px;height:230px}
+.course-lesson-04 .mbox{border:2px solid var(--c);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.course-lesson-04 .mbox b{display:block;font-family:var(--l4-mono);font-size:15px;color:var(--c)}
+.course-lesson-04 .mbox span{display:block;font-size:13px;color:#3d4656;margin-top:3px;line-height:1.6}
+.course-lesson-04 .pkg{border:2px solid #6b46c1;border-radius:14px;background:#f7f4fc;padding:10px;min-width:0}
+.course-lesson-04 .pkg .ph{font-family:var(--l4-mono);font-weight:700;color:#6b46c1;font-size:15px;margin-bottom:8px}
+.course-lesson-04 .pkg .mbox{margin-top:8px}
+.course-lesson-04 .pkg .mbox:first-of-type{margin-top:0}
+.course-lesson-04 .tree{margin:4px 0 16px;font-family:var(--l4-mono);font-size:13.5px;line-height:1.7;background:#fbfaf6;border:1px solid #e6e0d2;border-radius:10px;padding:10px 14px;white-space:pre;overflow-x:auto}
+.course-lesson-04 .tree .tc{color:#5b5750;font-family:var(--sans)}
+
+/* 工程坑 */
+.course-lesson-04 .pit{margin:0 0 14px;background:#fff;border:1px solid #ece7dc;border-radius:14px;overflow:hidden}
+.course-lesson-04 .pit .ph{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fbf6ec;border-bottom:1px solid #efe5d2}
+.course-lesson-04 .pit .ph em{font-style:normal;font-family:var(--serif);color:#fff;background:#c27a12;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.course-lesson-04 .pit .ph b{font-size:17px;line-height:1.4}
+.course-lesson-04 .pit .pb{padding:12px 16px 2px}
+.course-lesson-04 .pit .pb p{font-size:15px;line-height:1.85;margin:0 0 10px;color:#2c3444}
+.course-lesson-04 .pit .pb p b.l{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;margin-right:8px;vertical-align:1px;color:#fff}
+.course-lesson-04 .pit .pb p b.x{background:#b3402f}
+.course-lesson-04 .pit .pb p b.y{background:#6b46c1}
+.course-lesson-04 .pit .pb p b.z{background:#23845a}
+
+/* 小结与作业 */
+.course-lesson-04 .sum{margin-top:6px;background:#fff;border:1px solid #ece7dc;border-radius:16px;padding:4px 18px}
+.course-lesson-04 .sum p{margin:12px 0;padding-left:18px;position:relative;font-size:15px;line-height:1.85;color:#2c3444}
+.course-lesson-04 .sum p:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#d99a2b}
+.course-lesson-04 .task > p{font-size:15px;line-height:1.85;color:#2c3444;margin:0 0 12px}
+.course-lesson-04 .task ol.hw-steps{display:block;padding-left:24px;margin:4px 0 12px;width:auto;max-width:100%}
+.course-lesson-04 .task ol.hw-steps li{display:list-item;width:auto;max-width:100%;font-size:15px;line-height:1.85;color:#2c3444;margin-bottom:4px}
+.course-lesson-04 .crit ul{padding-left:22px;margin-top:4px}
+.course-lesson-04 .crit li{margin-bottom:3px}
+.course-lesson-04 .next .d{font-size:14px;color:#465062;margin:6px 0 0;line-height:1.7}
+
+@container (min-width: 600px){
+  .course-lesson-04 .body{padding:0 28px}
+  .course-lesson-04 .body > p{font-size:16.5px}
+  .course-lesson-04 .cb pre{font-size:14.5px;padding:14px 18px}
+  .course-lesson-04 .litems{gap:10px}
+}
+@container (max-width: 599px){
+  .course-lesson-04 .lod{flex-direction:column;gap:6px}
+  .course-lesson-04 .lvar{align-self:flex-start}
+  .course-lesson-04 .litems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-lesson-04 .envs{grid-template-columns:1fr}
+  .course-lesson-04 .mods{grid-template-columns:1fr;gap:6px}
+  .course-lesson-04 .mods > svg{display:none}
+  .course-lesson-04 .mods::after{content:none}
+  .course-lesson-04 table.dt th,.course-lesson-04 table.dt td{padding:8px 8px;font-size:13.5px}
+  .course-lesson-04 .tree{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+  .course-lesson-04 .tree .tc{display:block;padding-left:2.2em;color:#7a7263;font-size:12.5px;line-height:1.5}
+  .course-lesson-04 .tree .tc::before{content:"— "}
+  .course-lesson-04 .tw{overflow:visible}
+  .course-lesson-04 table.cmp{display:block;min-width:0;border:0;background:transparent;border-radius:0}
+  .course-lesson-04 table.cmp tr{display:block}
+  .course-lesson-04 table.cmp tr:first-child{display:none}
+  .course-lesson-04 table.cmp td{display:block;border:1px solid #e3dccf;border-top:0;background:#fff;padding:8px 12px}
+  .course-lesson-04 table.cmp td:first-child{white-space:normal;background:#1d2f5c;color:#fff;border-color:#1d2f5c;border-radius:12px 12px 0 0;margin-top:12px;padding:7px 12px}
+  .course-lesson-04 table.cmp td:last-child{border-radius:0 0 12px 12px}
+  .course-lesson-04 table.cmp td:not(:first-child)::before{content:attr(data-label);display:block;font-weight:700;color:#1d2f5c;font-size:13px;margin-bottom:2px}
+}
+
+/* 第 4 课示意图 */
+.course-lesson-04 .toks{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:flex-end}
+.course-lesson-04 .tk{display:flex;flex-direction:column;align-items:center;gap:5px}
+.course-lesson-04 .tk span{font-family:var(--l4-mono),monospace;font-size:20px;padding:8px 13px;border-radius:10px;background:#f4f8fd;border:1.5px solid #c9d7ea;color:#1d2f5c;white-space:pre;min-width:44px;text-align:center}
+.course-lesson-04 .tk small{font-family:var(--l4-mono),monospace;font-size:14px;color:#8a8478}
+.course-lesson-04 .tk.byte span{background:#fdf3f1;border-color:#e6bcb8;color:#9b3a33}
+.course-lesson-04 .tk.join span{background:#f1f9f4;border-color:#b7dcc6}
+.course-lesson-04 .fnote{margin-top:14px;font-size:18px;color:#465062;line-height:1.7}
+.course-lesson-04 .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course-lesson-04 .bcol{border:1.5px solid #e3dccf;border-radius:16px;padding:14px 16px 12px;background:#fbfaf6}
+.course-lesson-04 .bcol .bh{font-family:var(--l4-mono),monospace;font-weight:700;font-size:19px;color:#1d2f5c;margin-bottom:10px;text-align:center}
+.course-lesson-04 .brow{display:grid;grid-template-columns:52px 1fr 62px;align-items:center;gap:8px;margin:7px 0;font-size:17px}
+.course-lesson-04 .brow .bn{font-family:var(--l4-mono),monospace;color:#1d2433;text-align:right}
+.course-lesson-04 .brow .bt{height:18px;background:#ece7dc;border-radius:6px;overflow:hidden}
+.course-lesson-04 .brow .bt i{display:block;height:100%;background:var(--bc,#2f6db5);border-radius:6px}
+.course-lesson-04 .brow .bv{font-variant-numeric:tabular-nums;color:#3d4656;font-size:16px}
+.course-lesson-04 .win{display:flex;width:100%;height:64px;border-radius:14px;overflow:hidden;border:2px solid #1d2f5c}
+.course-lesson-04 .win div{display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;font-weight:700;text-align:center;line-height:1.3;padding:0 4px}
+.course-lesson-04 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:17px;color:#465062}
+.course-lesson-04 .legend span{display:flex;align-items:center;gap:7px}
+.course-lesson-04 .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.course-lesson-04 .gen{display:flex;flex-direction:column;gap:10px}
+.course-lesson-04 .grow{display:grid;grid-template-columns:84px 1fr 270px;gap:14px;align-items:center}
+.course-lesson-04 .grow .gs{font-family:var(--serif);color:#fff;background:#1d2f5c;border-radius:10px;text-align:center;padding:6px 0;font-size:18px}
+.course-lesson-04 .grow .gc{font-family:var(--l4-mono),monospace;font-size:18px;background:#f4f8fd;border:1.5px solid #c9d7ea;border-radius:10px;padding:8px 14px;color:#1d2433}
+.course-lesson-04 .grow .gc em{font-style:normal;background:#fbe6b5;border-radius:5px;padding:0 3px}
+.course-lesson-04 .grow .gp{font-size:17px;color:#465062}
+.course-lesson-04 .grow .gp b{color:#1d2f5c;font-family:var(--l4-mono),monospace}
+.course-lesson-04 .fnote{font-size:15px}
+.course-lesson-04 .tk span{font-size:16px;padding:6px 10px}
+.course-lesson-04 .tk small{font-size:12px}
+.course-lesson-04 .bcol .bh{font-size:15px}
+.course-lesson-04 .brow{font-size:14px}
+.course-lesson-04 .win{height:52px}
+.course-lesson-04 .win div{font-size:14px}
+.course-lesson-04 .legend{font-size:14px}
+.course-lesson-04 .grow .gs{font-size:14px}
+.course-lesson-04 .grow .gc{font-size:14px}
+.course-lesson-04 .grow .gp{font-size:14px}
+@container (max-width: 599px){
+  .course-lesson-04 .bars{grid-template-columns:1fr;gap:12px}
+  .course-lesson-04 .grow{grid-template-columns:64px 1fr;gap:8px}
+  .course-lesson-04 .grow .gp{grid-column:2}
+  .course-lesson-04 .win div{font-size:12px;padding:0 2px}
+  .course-lesson-04 .tk span{font-size:14px;padding:5px 8px;min-width:36px}
+}
+
+</style>
+<div class="hero" data-anchor="1" id="sec-top">
+<h1>大模型基础（上）</h1>
+<p class="sub">token、上下文窗口、回答是一个 token 一个 token 生成的</p></div>
+<div class="body">
+<div class="goals" data-anchor="1" id="sec-goals"><div class="lab">本课目标</div><ol><li><em>1</em><span>说清 token 是什么，能用分词器亲眼看到一段中文和数据被切成了哪些 token，并知道不同分词器切出来的结果不同</span></li><li><em>2</em><span>理解上下文窗口是模型一次能处理的 token 总量，会估算一次请求的输入占多少，并给输出留出空间</span></li><li><em>3</em><span>理解模型是一个 token 一个 token 生成回答的</span></li></ol></div>
+
+<div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
+ <p>上一课我们用 Python 读入了一份虚构的中心入组数据，算出了每个中心的入组率，找出了落后的中心。那一步是程序在算，规则写死在代码里，输入一样，结果就一样。从这一课开始，我们要把大模型放进来。数据可视化助手以后要面对的，仍然是这样一类问题：</p>
+ <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？请给出依据。」</span></div>
+ <p>在学会调用模型之前，有几件事需要先弄明白，否则后面调参数、排查错误时会不知道发生了什么。第一，模型并不直接「读文字」，它看到的是一串叫 <strong>token</strong> 的编号，那么一句话、一张数据表会被切成什么样？第二，模型一次能处理的内容有上限，这个上限叫<strong>上下文窗口</strong>，数据多了会怎样？第三，同样的问题问两次，回答有时不完全一样，这是由什么决定的，<strong>采样参数</strong>又能控制什么？第四，模型有时会一本正经地说出数据里根本没有的东西，这就是<strong>幻觉</strong>，它从哪里来，能不能避免？</p>
+ <p>今天不调用任何模型接口，那是第 5 课的内容。今天沿着上面这一个问题往下走：先看这句话和上一课的数据被切成了哪些 token，再把系统说明、口径、数据和问题拼成一次请求，算一算它占多少 token；然后跟着模型生成回答的过程，看它每一步怎样选出下一个 token。温度和 top_p 怎样改变这个选择，以及幻觉是怎么出现的，放到第 4 课（下）。本课的示例代码只用到 Python 标准库和一个分词库 tiktoken，所有数字都能在本机重新跑出来。</p>
+ <p>下面仍然是上一课那份虚构数据，保存在 <code>data/centers.csv</code>。口径也不变：<strong>入组率 = 实际入组数 ÷ 目标入组数</strong>，<strong>入组率低于 80% 的中心算作「落后」</strong>。</p>
+ <table class="dt">
+  <caption>data/centers.csv · 全部为虚构数据，附上入组率便于后面核对</caption>
+  <tr><th>中心编号</th><th>中心名称</th><th class="num">目标入组数</th><th class="num">实际入组数</th><th class="num">入组率</th></tr>
+  <tr><td class="mono">S01</td><td>虚构中心甲</td><td class="num">40</td><td class="num">36</td><td class="num">90.0%</td></tr>
+  <tr class="low"><td class="mono">S02</td><td>虚构中心乙</td><td class="num">50</td><td class="num">28</td><td class="num low">56.0%</td></tr>
+  <tr><td class="mono">S03</td><td>虚构中心丙</td><td class="num">30</td><td class="num">30</td><td class="num">100.0%</td></tr>
+  <tr class="low"><td class="mono">S04</td><td>虚构中心丁</td><td class="num">60</td><td class="num">39</td><td class="num low">65.0%</td></tr>
+  <tr class="low"><td class="mono">S05</td><td>虚构中心戊</td><td class="num">45</td><td class="num">20</td><td class="num low">44.4%</td></tr>
+ </table>
+ <p>按这个口径手算一遍：落后的中心是 S05（44.4%）、S02（56.0%）和 S04（65.0%），一共 3 个。后面检查模型的回答对不对，就拿这个结果来对照。</p>
+
+<div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>token：模型看到的不是文字，而是编号</h2></div>
+ <p>大模型内部做的是数值计算，它不能直接处理「本月」这两个字。所以在文字进入模型之前，要先经过一个<strong>分词器</strong>（tokenizer）：它把文字切成一个个小片段，每个片段叫一个 token，再把每个 token 换成一个固定的整数编号。模型接收的是这些编号，输出时也是先给出编号，再由分词器换回文字。</p>
+ <p>token 不等于字，也不等于词。常见的分词器使用一种叫 BPE（字节对编码）的方法：先把文字按 UTF-8 编码成字节，再根据训练时统计到的常见组合，把经常一起出现的字节合并成一个 token。于是常见的英文单词可能整个是一个 token，常见的中文词可能两三个字合成一个 token，而不常见的字可能被拆成几个字节，一个汉字占好几个 token。切法完全由分词器决定，不同模型、甚至同一家公司不同时期的模型，用的分词器可能不一样。</p>
+ <p>我们用 OpenAI 开源的分词库 tiktoken 来亲眼看一看。下面的脚本用的是 <code>o200k_base</code> 这套编码，它是 tiktoken 提供的一种编码；这里用它做观察，不代表某个具体模型一定使用它。脚本把每个 token 对应的文字片段打印出来，如果某个 token 只是一个汉字的一部分字节、单独拿出来无法显示成文字，就用尖括号标出这些字节的十六进制值。参数如果是一个已有文件的路径，就读取整个文件，这样能保留文件末尾的换行符。</p>
+ <div class="cb"><div class="cap"><span>示例代码</span><b>steps/01_tokens.py</b></div><pre><span class="s">"""观察一段文字被切成了哪些 token。依赖：tiktoken 0.14.0"""</span>
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">import</span> tiktoken
+
+ENCODING = <span class="s">"o200k_base"</span>
+
+
+<span class="k">def</span> <span class="fn">show</span>(text: str) -> <span class="k">None</span>:
+    enc = tiktoken.get_encoding(ENCODING)
+    ids = enc.encode(text)
+    pieces = []
+    <span class="k">for</span> i <span class="k">in</span> ids:
+        b = enc.decode_single_token_bytes(i)
+        <span class="k">try</span>:
+            pieces.append(b.decode(<span class="s">"utf-8"</span>))
+        <span class="k">except</span> UnicodeDecodeError:
+            pieces.append(<span class="s">"&lt;"</span> + <span class="s">" "</span>.join(<span class="s">f"{x:02X}"</span> <span class="k">for</span> x <span class="k">in</span> b) + <span class="s">"&gt;"</span>)
+    <span class="k">print</span>(<span class="s">f"文字：{text}"</span>)
+    <span class="k">print</span>(<span class="s">f"字符数：{len(text)}    token 数：{len(ids)}"</span>)
+    <span class="k">print</span>(<span class="s">"切分："</span> + <span class="s">" | "</span>.join(pieces))
+    <span class="k">print</span>(<span class="s">"编号："</span> + <span class="s">" "</span>.join(<span class="fn">str</span>(i) <span class="k">for</span> i <span class="k">in</span> ids))
+    <span class="k">print</span>()
+
+
+<span class="k">if</span> __name__ == <span class="s">"__main__"</span>:
+    texts = sys.argv[1:] <span class="k">or</span> [
+        <span class="s">"本月入组进度落后的中心有哪些？"</span>,
+        <span class="s">"数据可视化助手"</span>,
+        <span class="s">"Hello, world!"</span>,
+        <span class="s">"2026"</span>,
+    ]
+    <span class="k">print</span>(<span class="s">f"分词器：tiktoken {tiktoken.__version__}，编码 {ENCODING}"</span>)
+    <span class="k">print</span>()
+    <span class="k">for</span> t <span class="k">in</span> texts:
+        <span class="c"># 参数是已有文件的路径时，读取整个文件（保留末尾换行）；否则按文字本身处理</span>
+        <span class="k">if</span> os.path.isfile(t):
+            t = <span class="fn">open</span>(t, encoding=<span class="s">"utf-8"</span>).read()
+        show(t)</pre></div>
+ <div class="cb term"><div class="cap"><span>运行结果</span><b>code/</b></div><pre><span class="p">$</span> python steps/01_tokens.py
+分词器：tiktoken 0.14.0，编码 o200k_base
+
+文字：本月入组进度落后的中心有哪些？
+字符数：15    token 数：11
+切分：本 | 月 | 入 | 组 | 进 | 度 | 落 | 后的 | 中心 | 有哪些 | ？
+编号：4087 3181 8130 16675 10946 8913 31803 128245 25847 100680 4802
+
+文字：数据可视化助手
+字符数：7    token 数：5
+切分：数据 | 可 | 视 | 化 | 助手
+编号：20009 6571 3355 11415 53480
+
+文字：Hello, world!
+字符数：13    token 数：4
+切分：Hello | , |  world | !
+编号：13225 11 2375 0
+
+文字：2026
+字符数：4    token 数：2
+切分：202 | 6
+编号：1323 21</pre></div>
+ <div class="fig"><div class="ft">示意图 · 「本月入组进度落后的中心有哪些？」在 o200k_base 下切成 11 个 token，下方是各自的编号</div>
+  <div class="toks">
+   <div class="tk"><span>本</span><small>4087</small></div><div class="tk"><span>月</span><small>3181</small></div><div class="tk"><span>入</span><small>8130</small></div><div class="tk"><span>组</span><small>16675</small></div><div class="tk"><span>进</span><small>10946</small></div><div class="tk"><span>度</span><small>8913</small></div><div class="tk"><span>落</span><small>31803</small></div><div class="tk join"><span>后的</span><small>128245</small></div><div class="tk join"><span>中心</span><small>25847</small></div><div class="tk join"><span>有哪些</span><small>100680</small></div><div class="tk"><span>？</span><small>4802</small></div>
+  </div>
+  <div class="fnote">绿色的三个 token 各包含不止一个字：「后的」「中心」「有哪些」。其余大多是一个字一个 token。</div>
+ </div>
+ <p>先看用户的问题。它有 15 个字符，却只被切成 11 个 token，因为「后的」「中心」「有哪些」分别被合成了一个 token。再看「数据可视化助手」：它有 7 个字符，被切成 5 个 token，其中「数据」和「助手」各合成了一个 token，中间的「可」「视」「化」各是一个 token。空格常常会和后面的词粘在一起成为一个 token，所以同一段文字前面有没有空格，切出来的结果可能不同。<code>Hello, world!</code> 里的 <code> world</code> 也是这样，前面带着空格。最后看 <code>2026</code>：它被切成了 <code>202</code> 和 <code>6</code> 两个 token。数字怎样切没有一个统一的规律，这也是模型做精确计算时容易出错的原因之一，后面讲幻觉时还会提到。</p>
+ <p>接着把上一课的数据文件整个交给分词器：</p>
+ <div class="cb term"><div class="cap"><span>运行结果 · 整个数据文件</span><b>code/</b></div><pre><span class="p">$</span> python steps/01_tokens.py data/centers.csv
+分词器：tiktoken 0.14.0，编码 o200k_base
+
+文字：site_id,site_name,target,enrolled
+S01,虚构中心甲,40,36
+...（中间省略）
+字符数：114    token 数：71
+切分：site | _id | , | site | _name | ,target | ,en | rolled |
+ | S | 01 | , | 虚 | 构 | 中心 | 甲 | , | 40 | , | 36 |
+ | S | 02 | , | 虚 | 构 | 中心 | 乙 | , | 50 | , | 28 |
+ | S | 03 | , | 虚 | 构 | 中心 | &lt;E4 B8&gt; | &lt;99&gt; | , | 30 | , | 30 |
+ | S | 04 | , | 虚 | 构 | 中心 | 丁 | , | 60 | , | 39 |
+ | S | 05 | , | 虚 | 构 | 中心 | &lt;E6 88&gt; | &lt;8A&gt; | , | 45 | , | 20 |</pre></div>
+ <p>这份文件有 114 个字符，被切成 71 个 token。注意文件最后一行后面还有一个换行符，它也算内容，所以这里是 114 个字符。这里让脚本直接读取文件，而没有用 <code>"$(cat data/centers.csv)"</code> 把文件内容当参数传进去，因为命令替换会去掉末尾的换行符，那样统计出来是 113 个字符、70 个 token。逐段看：「虚构中心甲」被切成「虚」「构」「中心」「甲」，「中心」是一个 token，其他字各自一个 token。而「丙」和「戊」这两个字，各自被拆成了两个 token，而且每个 token 都只是这个字的一部分字节：丙 的 UTF-8 编码是 <code>E4 B8 99</code>，被拆成了 <code>E4 B8</code> 和 <code>99</code>；戊 的编码是 <code>E6 88 8A</code>，被拆成了 <code>E6 88</code> 和 <code>8A</code>。单独看任何一个都不是完整的字，要两个 token 合在一起才能还原出这个字。</p>
+ <div class="fig"><div class="ft">示意图 · 「S03,虚构中心丙,30,30」的切分，红色是只包含半个字的字节片段</div>
+  <div class="toks">
+   <div class="tk"><span>S</span><small>50</small></div><div class="tk"><span>03</span><small>3659</small></div><div class="tk"><span>,</span><small>11</small></div><div class="tk"><span>虚</span><small>92220</small></div><div class="tk"><span>构</span><small>32860</small></div><div class="tk join"><span>中心</span><small>25847</small></div><div class="tk byte"><span>&lt;E4 B8&gt;</span><small>624</small></div><div class="tk byte"><span>&lt;99&gt;</span><small>247</small></div><div class="tk"><span>,</span><small>11</small></div><div class="tk"><span>30</span><small>1130</small></div><div class="tk"><span>,</span><small>11</small></div><div class="tk"><span>30</span><small>1130</small></div>
+  </div>
+  <div class="fnote">这一行共 12 个 token。两个红色片段拼起来是 E4 B8 99，也就是「丙」。</div>
+ </div>
+ <p>换成另一套编码，结果会不一样。tiktoken 里还有一套较早的 <code>cl100k_base</code>，用它切同一个文件，得到的是 84 个 token；切用户的问题，得到 17 个 token，而 <code>o200k_base</code> 是 11 个。所以「这段话有多少 token」这个问题，必须先说明用的是哪个分词器。平时估算时可以记住一个粗略的印象：在这套编码下，中文大约一个字对应一个 token 或略少，英文常常一个单词对应一个或几个 token。但这只是估算，真正的数量要以所用模型的分词器为准。</p>
+ <div class="call why"><div class="t">为什么要关心 token</div>
+  <p>后面要讲的上下文窗口、接口用量统计和调用费用，都是按 token 计数的，而不是按字数。知道一段内容大概有多少 token，才能判断它放不放得进窗口、一次请求大概花多少。另外，模型是按 token 一步步生成的，理解了 token，才能理解下一节之后讲的生成过程和采样参数。</p></div>
+
+<div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>上下文窗口：一次能放进去多少</h2></div>
+ <p>模型每次生成回答时，能参考的内容是有上限的。这个上限叫<strong>上下文窗口</strong>，按 token 计算。要注意的是，它通常不是「输入最多多少」，而是<strong>输入和输出加在一起</strong>不能超过的总量：系统说明、之前的对话、这次的问题、随问题附上的数据，都算输入；模型接下来要生成的回答，也要占这个窗口的一部分。不同模型的窗口大小差别很大，具体数字要以所用模型的说明为准，本课不依赖某一个具体数值。</p>
+ <p>还有一点容易混淆：模型并不会因为和你聊过，就自动记住之前的内容。一次请求结束后，模型本身不保留这次的内容。多轮对话之所以看起来「记得」，是因为程序在下一次请求时，把之前的对话又一起发了过去。所以对话越长，每次请求带上的历史越多，占的 token 也越多。怎样组织和管理这些内容，是第五阶段「上下文工程与记忆」的主题。</p>
+ <p>现在把开头那个问题拼成一次完整的请求，看看它由哪几部分组成。除了用户问题和中心数据，我们还加上一段系统说明，告诉模型它的身份和回答规则；再加一段口径说明，告诉它入组率和「落后」怎么定义。口径这一段很重要：如果不告诉模型「低于 80% 算落后」，它只能按自己的理解来判断。</p>
+ <div class="cb"><div class="cap"><span>示例代码</span><b>steps/03_context_budget.py</b></div><pre><span class="s">"""统计一次请求的各部分各占多少 token，并判断是否放得进一个假想的上下文窗口。
+依赖：tiktoken 0.14.0。只统计文本本身，不含接口为消息格式额外计入的 token。"""</span>
+<span class="k">import</span> tiktoken
+
+enc = tiktoken.get_encoding(<span class="s">"o200k_base"</span>)
+
+SYSTEM = (<span class="s">"你是数据可视化助手。只能根据下面给出的数据回答；"</span>
+          <span class="s">"数据里没有的，就说数据中没有。"</span>)
+RULE = <span class="s">"口径：入组率 = 实际入组数 ÷ 目标入组数；入组率低于 80% 的中心算作落后。"</span>
+DATA = <span class="fn">open</span>(<span class="s">"data/centers.csv"</span>, encoding=<span class="s">"utf-8"</span>).read()
+QUESTION = <span class="s">"本月入组进度落后的中心有哪些？请给出依据。"</span>
+
+parts = [
+    (<span class="s">"系统说明"</span>, SYSTEM),
+    (<span class="s">"口径说明"</span>, RULE),
+    (<span class="s">"中心数据"</span>, DATA),
+    (<span class="s">"用户问题"</span>, QUESTION),
+]
+
+total = 0
+<span class="k">for</span> name, text <span class="k">in</span> parts:
+    n = <span class="fn">len</span>(enc.encode(text))
+    total += n
+    <span class="k">print</span>(<span class="s">f"{name}：{n} 个 token"</span>)
+<span class="k">print</span>(<span class="s">f"输入合计：{total} 个 token"</span>)
+
+<span class="c"># 假想一个很小的上下文窗口，只为演示「输入 + 预留的输出」要一起算</span>
+WINDOW = 256
+RESERVED_OUTPUT = 120
+<span class="k">print</span>(<span class="s">f"假想窗口 {WINDOW}，预留输出 {RESERVED_OUTPUT}，"</span>
+      <span class="s">f"输入可用 {WINDOW - RESERVED_OUTPUT}"</span>)
+<span class="k">print</span>(<span class="s">"放得下"</span> <span class="k">if</span> total + RESERVED_OUTPUT &lt;= WINDOW <span class="k">else</span> <span class="s">"放不下"</span>)</pre></div>
+ <div class="cb term"><div class="cap"><span>运行结果</span><b>code/</b></div><pre><span class="p">$</span> python steps/03_context_budget.py
+系统说明：26 个 token
+口径说明：35 个 token
+中心数据：71 个 token
+用户问题：16 个 token
+输入合计：148 个 token
+假想窗口 256，预留输出 120，输入可用 136
+放不下</pre></div>
+ <p>输入合计 148 个 token，其中数据占 71 个，差不多一半。脚本最后假想了一个只有 256 个 token 的窗口，这不是哪个真实模型的窗口，只是为了把账算清楚。如果我们希望回答最多有 120 个 token，那么留给输入的只有 256 − 120 = 136 个 token，而输入已经有 148 个，148 + 120 = 268，超过了 256，所以「放不下」。如果把预留的输出改成 80 个 token，148 + 80 = 228，没有超过 256，就能放下。</p>
+ <div class="fig"><div class="ft">示意图 · 假想窗口 256 个 token 的分配：输入 148，预留输出 120，合计 268，超出 12</div>
+  <div class="win">
+   <div style="width:9.70%;background:#3b5b9c">26</div>
+   <div style="width:13.06%;background:#5b7cbd">35</div>
+   <div style="width:26.49%;background:#2f6db5">数据 71</div>
+   <div style="width:5.97%;background:#7b61b8">16</div>
+   <div style="width:44.78%;background:#c27a12">预留输出 120</div>
+  </div>
+  <div style="display:flex;margin-top:6px"><div style="width:95.52%;border-right:2px dashed #b3402f;text-align:right;font-size:16px;color:#b3402f;padding-right:6px">窗口上限 256 ↑</div><div style="flex:1"></div></div>
+  <div class="legend"><span><i style="background:#3b5b9c"></i>系统说明 26</span><span><i style="background:#5b7cbd"></i>口径说明 35</span><span><i style="background:#2f6db5"></i>中心数据 71</span><span><i style="background:#7b61b8"></i>用户问题 16</span><span><i style="background:#c27a12"></i>预留输出 120</span></div>
+ </div>
+ <p>真实模型的窗口通常比 256 大得多，5 个中心的数据远远放得下。但把这个例子放大就能看出问题：如果数据不是 5 个中心，而是 500 个中心、每个中心还有几十个字段，再加上几个月的历史对话，输入就可能接近甚至超过窗口。超出窗口时会发生什么，各家接口的做法不同：有的直接返回错误，有的由调用方自己先截断。无论哪一种，都不能指望模型「自己想办法看到」被截掉的部分。如果截掉的恰好是某几个中心的数据，回答就可能漏掉它们，而且表面上仍然像是一份完整的回答。</p>
+ <p>还有一个细节：这里统计的是文本本身的 token。通过聊天接口发送时，每条消息还会带上角色等格式信息，接口可能为此额外计入少量 token，所以接口返回的用量有时会比自己数的略多。下一课看到接口返回的用量统计时，会再对一下。</p>
+ <div class="call mech"><div class="t">窗口大，不等于什么都能塞进去</div>
+  <p>现在有些模型的上下文窗口已经很大，但这不代表把所有资料都放进去就最好。公开的研究和各家文档都提到，上下文越长，模型对其中信息的利用可能越不稳定，而且输入越长，费用和等待时间也越高。所以即便放得下，也应该尽量只放和当前问题有关的内容。怎样挑选、裁剪和压缩上下文，第 22、23 课会专门讲。</p></div>
+
+<div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>回答是一个 token 一个 token 生成的</h2></div>
+ <p>输入准备好之后，模型怎样写出回答？常见的文本生成模型是<strong>自回归</strong>地生成：每次只预测下一个 token，把这个 token 接到已有内容后面，再根据「原来的输入加上已经生成的内容」预测再下一个 token，如此重复，直到生成表示结束的 token，或者达到长度上限。</p>
+ <p>具体一点说，每一步模型会给词表里的每一个 token 算出一个分数，这个分数通常叫 <strong>logit</strong>。分数越高，表示模型认为这个 token 越适合接在后面。然后通过 softmax 函数把这些分数换算成一组概率：所有候选的概率都在 0 到 1 之间，加起来等于 1。最后从这组概率中选出一个 token。选出之后，它成为已生成内容的一部分，进入下一步。</p>
+ <div class="fig"><div class="ft">示意图 · 生成过程的前几步（续写内容为讲解用的假想，不是真实模型输出）</div>
+  <div class="gen">
+   <div class="grow"><div class="gs">第 1 步</div><div class="gc">输入：系统说明 + 口径 + 数据 + 问题</div><div class="gp">选出 <b>入</b></div></div>
+   <div class="grow"><div class="gs">第 2 步</div><div class="gc">…问题 <em>入</em></div><div class="gp">选出 <b>组</b></div></div>
+   <div class="grow"><div class="gs">第 3 步</div><div class="gc">…问题 入<em>组</em></div><div class="gp">选出 <b>率</b></div></div>
+   <div class="grow"><div class="gs">第 4 步</div><div class="gc">…问题 入组<em>率</em></div><div class="gp">选出 <b>低</b></div></div>
+   <div class="grow"><div class="gs">……</div><div class="gc">…入组率低于 80% 的中心有 S05、S02、<em>S04</em></div><div class="gp">选出 <b>。</b> 或继续</div></div>
+  </div>
+  <div class="fnote">每一行左边是这一步模型能看到的内容，黄色标出上一步刚接上去的 token；右边是这一步选出的下一个 token。已生成的内容会成为下一步输入的一部分。</div>
+ </div>
+ <p>理解这个过程，有三件事会变得容易解释。第一，<strong>为什么回答有时每次不一样</strong>：如果每一步都按概率随机抽取，而不是总选概率最大的那个，那么同一组概率也可能抽出不同的 token；前面某一步选得不同，后面的内容就会跟着变。第二，<strong>为什么输出长度要单独限制</strong>：生成是一步一步进行的，接口通常提供一个参数限制最多生成多少 token，例如 OpenAI 接口中的 <code>max_completion_tokens</code>。如果上限设得太小，回答可能在中途被截断。第三，<strong>为什么模型算数不一定可靠</strong>：模型是在预测「接下来最像会出现什么文字」，并不是在执行一段计算程序。像入组率这样的除法，它可能算对，也可能算错，后面讲幻觉时会回到这一点。</p>
+
+<div class="sec" data-anchor="1" id="sec-hw"><div class="n">五</div><h2>动手作业</h2></div>
+<div class="task">
+  <div class="hd"><b>作业一：统计 token，并判断能否放进窗口</b><span>当天可完成</span></div>
+  <p>起始代码在 <code>lessons/lesson-04/code/homework/budget.py</code>，数据沿用 <code>code/data/centers.csv</code>。</p>
+  <ol class="hw-steps">
+    <li>在 <code>code/</code> 目录执行 <code>python3 -m venv .venv</code>，再 <code>.venv/bin/python -m pip install -r requirements.txt</code>。</li>
+    <li>补全 <code>count_tokens</code> 和 <code>fits</code>，再按注释补全 <code>main</code>。</li>
+    <li>运行 <code>.venv/bin/python homework/budget.py</code>。</li>
+    <li>在输出下面用一两句话写下：换一种编码后 token 数怎样变。</li>
+  </ol>
+  <p><b>验收标准：</b>脚本能跑完；打印出四部分 token 数和输入合计；两种编码下中心数据的 token 数；三种窗口判断结果能手算核对。</p>
+</div>
+
+<div class="think" data-anchor="1" id="sec-think">
+  <span class="lab">思考题 · 留给你自己想</span>
+  <p>如果上下文窗口只够放下系统说明和口径，却放不下全部中心数据，你会优先丢掉什么？丢掉之后，模型还能不能可靠地回答「落后的中心有哪些」？</p>
+  <p class="hint">不用回复，想清楚即可。后面的课程会回到这个问题。</p>
+</div>
+
+<div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 4 课（下） · 采样参数、幻觉，以及方案取舍与动手作业</b></div><p class="d">看温度和 top_p 怎样改变选择，以及幻觉从哪里来。</p></div><div class="r">每日更新</div></div>
+
+</div>
+</article>
