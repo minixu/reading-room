@@ -481,6 +481,12 @@ async function renderLesson(id) {
       ${next ? `<a href="#/course/${escapeHtml(next.id)}">${next.kind === "lesson" && item.kind === "outline" ? lessonLabel(next) : `下一课 · ${lessonLabel(next)}`}</a>` : "<span>已是最新一课</span>"}
     </nav>
   `;
+  if (item.kind === "outline") {
+    outlineActiveTab = parseRoute().tab === "catalog" ? "catalog" : "outline";
+    main.querySelectorAll("[data-outline-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.outlinePanel !== outlineActiveTab;
+    });
+  }
   setupCourseToc(item);
   if (item.kind === "outline") setupOutlineTabs();
 }
@@ -504,6 +510,14 @@ function anchorLabel(el) {
     return `${no} · ${h}`;
   }
   if (el.classList.contains("foot")) return "每课安排";
+  if (el.classList.contains("book-title")) return "目录";
+  if (el.classList.contains("book-part")) return el.childNodes[0]?.textContent.trim() || el.textContent.trim();
+  if (el.classList.contains("book-chapter-title")) {
+    const no = el.querySelector(".bc-no")?.textContent.trim() || "";
+    const h = el.querySelector(".bc-name")?.textContent.trim() || "";
+    return no.endsWith("、") ? `${no}${h}` : `${no} · ${h}`;
+  }
+  if (el.classList.contains("book-foot")) return "总长度";
   if (el.classList.contains("part")) return el.querySelector("h2")?.textContent.trim() || "分段";
   return el.textContent.trim().slice(0, 16);
 }
@@ -516,7 +530,15 @@ function anchorIndex(el, i) {
   if (el.classList.contains("think")) return "思";
   if (el.classList.contains("next")) return "续";
   if (el.classList.contains("stats")) return "览";
+  if (el.classList.contains("part")) return "篇";
   if (el.classList.contains("foot")) return "排";
+  if (el.classList.contains("book-title")) return "目";
+  if (el.classList.contains("book-part")) return "篇";
+  if (el.classList.contains("book-chapter-title")) {
+    const no = el.querySelector(".bc-no")?.textContent.trim() || "";
+    return no.replace("第", "").replace("阶段", "").replace("、", "") || String(i);
+  }
+  if (el.classList.contains("book-foot")) return "总";
   return String(i + 1);
 }
 
@@ -549,60 +571,70 @@ function writeSectionParam(id) {
 
 
 let outlineTabsCleanup = null;
+let outlineActiveTab = "outline";
+
+function outlineSwitchHtml() {
+  const btn = (name, label) =>
+    `<button type="button" role="tab" data-outline-tab="${name}" aria-controls="panel-${name}" aria-selected="${outlineActiveTab === name ? "true" : "false"}" tabindex="${outlineActiveTab === name ? "0" : "-1"}">${label}</button>`;
+  return `<div class="ol-switch" role="tablist" aria-label="大纲和目录">${btn("outline", "大纲")}${btn("catalog", "目录")}</div>`;
+}
 
 function setupOutlineTabs() {
   if (outlineTabsCleanup) outlineTabsCleanup();
-  const tabs = [...main.querySelectorAll("[data-outline-tab]")];
+  const toc = document.getElementById("toc");
   const panels = [...main.querySelectorAll("[data-outline-panel]")];
-  if (!tabs.length || !panels.length) return;
+  if (!toc || !panels.length) return;
 
   const select = (name, push) => {
-    tabs.forEach((btn) => {
-      const on = btn.dataset.outlineTab === name;
-      btn.setAttribute("aria-selected", on ? "true" : "false");
-      btn.tabIndex = on ? 0 : -1;
-    });
+    outlineActiveTab = name === "catalog" ? "catalog" : "outline";
     panels.forEach((panel) => {
-      const on = panel.dataset.outlinePanel === name;
+      const on = panel.dataset.outlinePanel === outlineActiveTab;
       panel.hidden = !on;
     });
     if (push) {
       const { path, section } = splitHash();
       const params = new URLSearchParams();
-      if (name && name !== "outline") params.set("tab", name);
-      if (section) params.set("s", section);
+      if (outlineActiveTab !== "outline") params.set("tab", outlineActiveTab);
+      // keep ?s= only when that section is part of the view being shown
+      const target = section ? document.getElementById(section) : null;
+      const activePanel = panels.find((panel) => !panel.hidden);
+      const shared = target && !target.closest("[data-outline-panel]");
+      if (target && (shared || (activePanel && activePanel.contains(target)))) params.set("s", section);
       const qs = params.toString();
       const next = "#" + path + (qs ? "?" + qs : "");
       if (location.hash !== next) history.replaceState(null, "", next);
     }
     const item = outlineItem();
     if (item) setupCourseToc(item);
+    if (push) window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   const onClick = (ev) => {
-    select(ev.currentTarget.dataset.outlineTab, true);
+    const btn = ev.target.closest("[data-outline-tab]");
+    if (!btn || !toc.contains(btn)) return;
+    if (btn.dataset.outlineTab === outlineActiveTab) return;
+    select(btn.dataset.outlineTab, true);
   };
-  tabs.forEach((btn) => btn.addEventListener("click", onClick));
-
   const onKey = (ev) => {
     if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
-    const i = tabs.indexOf(ev.currentTarget);
-    if (i < 0) return;
+    const btn = ev.target.closest("[data-outline-tab]");
+    if (!btn || !toc.contains(btn)) return;
     ev.preventDefault();
-    const n = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-    select(n.dataset.outlineTab, true);
-    n.focus();
+    const nextName = outlineActiveTab === "catalog" ? "outline" : "catalog";
+    select(nextName, true);
+    const again = toc.querySelector(`.toc-side [data-outline-tab="${nextName}"], .toc-bar [data-outline-tab="${nextName}"]`);
+    const visible = [...toc.querySelectorAll(`[data-outline-tab="${nextName}"]`)].find((b) => b.offsetParent !== null);
+    (visible || again)?.focus();
   };
-  tabs.forEach((btn) => btn.addEventListener("keydown", onKey));
+  toc.addEventListener("click", onClick);
+  toc.addEventListener("keydown", onKey);
 
   const route = parseRoute();
   select(route.tab === "catalog" ? "catalog" : "outline", false);
 
   outlineTabsCleanup = () => {
-    tabs.forEach((btn) => {
-      btn.removeEventListener("click", onClick);
-      btn.removeEventListener("keydown", onKey);
-    });
+    toc.removeEventListener("click", onClick);
+    toc.removeEventListener("keydown", onKey);
     outlineTabsCleanup = null;
   };
 }
@@ -633,19 +665,30 @@ function setupCourseToc(item) {
         (e) => `<li><button type="button" class="toc-link" data-target="${escapeHtml(e.id)}"><span class="toc-idx">${escapeHtml(e.index)}</span><span class="toc-text">${escapeHtml(e.label)}</span></button></li>`
       )
       .join("")}</ol>`;
-  const tocName = item && item.kind === "outline" ? "本页导航" : "目录";
-  const tocSideTitle = item && item.kind === "outline" ? "本页导航" : "本页目录";
-  toc.innerHTML = `
-    <div class="toc-bar" id="toc-bar">
-      <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-panel">
+  const isOutline = Boolean(item && item.kind === "outline");
+  const tocName = isOutline ? "本页导航" : "目录";
+  const tocSideTitle = isOutline ? "本页导航" : "本页目录";
+  const switcher = isOutline ? outlineSwitchHtml() : "";
+  const toggleBtn = (extra) => `<button type="button" class="toc-toggle${extra}" aria-expanded="false" aria-controls="toc-panel">
         <span class="toc-toggle-label">${tocName}</span>
         <span class="toc-current" id="toc-current">${escapeHtml(entries[0].label)}</span>
         <span class="toc-caret" aria-hidden="true"></span>
-      </button>
+      </button>`;
+  toc.innerHTML = `
+    <div class="toc-bar" id="toc-bar">
+      ${
+        isOutline
+          ? `<div class="toc-bar-line">${toggleBtn("")}${switcher}</div>`
+          : toggleBtn("")
+      }
       <div class="toc-panel" id="toc-panel" hidden>${list("toc-list")}</div>
     </div>
     <div class="toc-side">
-      <p class="toc-title">${tocSideTitle}</p>
+      ${
+        isOutline
+          ? `<div class="toc-side-head"><p class="toc-title">${tocSideTitle}</p>${switcher}</div>`
+          : `<p class="toc-title">${tocSideTitle}</p>`
+      }
       ${list("toc-list")}
       <button type="button" class="toc-top" data-target="${escapeHtml(entries[0].id)}">回到顶部</button>
     </div>`;
@@ -1149,7 +1192,7 @@ async function render() {
     else if (route.name === "briefings") renderBriefingsArchive();
     else if (route.name === "briefing") await renderBriefing(route.id);
     else if (route.name === "course") renderCourseArchive();
-    else if (route.name === "lesson") renderLesson(route.id);
+    else if (route.name === "lesson") await renderLesson(route.id);
     else if (route.name === "glossary") renderGlossary();
     else if (route.name === "english") renderEnglishArchive();
     else if (route.name === "englishDay") await renderEnglishDay(route.id);

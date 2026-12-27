@@ -1,61 +1,4 @@
 <article class="course-doc course-outline">
-
-<style>
-.course-outline{--ol-max:980px}
-.course-outline .hero{margin-bottom:0}
-.course-outline .hero h1{margin:0}
-.course-outline .tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;position:sticky;top:0;z-index:5;
-  margin:12px 0 18px;background:#f7f5f0;border:1px solid #e4dfd3;border-radius:14px;overflow:hidden;
-  max-width:var(--ol-max);
-}
-.course-outline .tabs button{
-  appearance:none;border:0;background:transparent;min-height:44px;padding:10px 12px;
-  font:inherit;font-size:16px;font-weight:600;color:#5b6575;cursor:pointer;
-}
-.course-outline .tabs button[aria-selected="true"]{
-  background:#1d2f5c;color:#fff;
-}
-.course-outline .tab-panel[hidden]{display:none!important}
-.course-outline .lead{color:#4a5568;font-size:15px;line-height:1.7;margin:0 0 10px;max-width:var(--ol-max)}
-.course-outline .part{margin:22px 0 10px;max-width:var(--ol-max)}
-.course-outline .part h2{font-family:var(--serif);font-size:22px;margin:0;color:#1d2f5c}
-.course-outline .part.sub h2{font-size:18px}
-.course-outline .stage{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--bg,#f3f5f8);border:1px solid #e6e1d6;max-width:var(--ol-max)}
-.course-outline .stage .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
-.course-outline .stage .no{font-weight:700;color:var(--c);font-size:13px}
-.course-outline .stage h2{font-family:var(--serif);font-size:18px;margin:0;flex:1;min-width:12ch;color:#1d2433}
-.course-outline .stage .rg{color:#5b6575;font-size:13px}
-.course-outline .stage-desc{margin:0;color:#3d4658;font-size:14px;line-height:1.6}
-.course-outline .order{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px;max-width:var(--ol-max)}
-.course-outline .order li{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e6e1d6}
-.course-outline .order .idx{width:28px;height:28px;border-radius:9px;background:#eef2fb;color:#2b4a8a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.course-outline .order b{display:block;font-size:15px}
-.course-outline .order small{display:block;color:#5b6575;font-size:12px;margin-top:2px}
-.course-outline .note{color:#5b6575;font-size:13px;line-height:1.65;margin:0 0 8px;max-width:var(--ol-max)}
-.course-outline .jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;max-width:var(--ol-max);-webkit-overflow-scrolling:touch}
-.course-outline .jump a{flex:none;text-decoration:none;color:#1d2f5c;background:#fff;border:1px solid #e4dfd3;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px;display:inline-flex;align-items:center}
-.course-outline .ls{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.course-outline .ls li{display:grid;grid-template-columns:7.5rem 1fr;gap:8px 12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #e6e1d6}
-.course-outline .ls em{font-style:normal;color:var(--c);font-weight:700;font-size:13px;padding-top:2px}
-.course-outline .ls b{display:block;font-weight:600;font-size:15px;line-height:1.45}
-.course-outline .meta{display:flex;flex-wrap:wrap;gap:6px 10px;color:#5b6575;font-size:12px;margin-top:4px}
-.course-outline .tag{border-radius:999px;padding:0 8px;font-size:12px;line-height:1.6}
-.course-outline .tag.ok{background:#e6f4ec;color:#1f7a4d}
-.course-outline .tag.split{background:#ece8fb;color:#5b3fb5}
-.course-outline .detail{margin:4px 0 0;color:#3d4658;font-size:13px;line-height:1.55}
-.course-outline .foot{margin:18px 0 8px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e6e1d6;font-size:14px;line-height:1.7;max-width:var(--ol-max);color:#2c3444}
-.course-outline .end{display:flex;justify-content:space-between;gap:12px;color:#8a93a3;font-size:12px;margin-top:18px;max-width:var(--ol-max)}
-@media (max-width:480px){
-  .course-outline .ls li{grid-template-columns:1fr;gap:2px}
-  .course-outline .tabs button{font-size:16px}
-}
-@media (min-width:900px){
-  .course-outline .order{grid-template-columns:1fr 1fr}
-  .course-outline .body,.course-outline .tabs,.course-outline .lead,.course-outline .stage,.course-outline .part,.course-outline .note,.course-outline .foot,.course-outline .end,.course-outline .jump{max-width:var(--ol-max)}
-}
-</style>
-
 <div class="hero" data-anchor="1" id="sec-top">
 <h1>课程大纲</h1>
 </div>
@@ -65,15 +8,582 @@
 <div><b>124</b><span>个学习日</span></div>
 <div><b>1</b><span>个贯穿项目</span></div>
 </div>
-<div class="tabs" role="tablist" aria-label="大纲和目录">
-<button type="button" role="tab" id="tab-outline" data-outline-tab="outline" aria-controls="panel-outline" aria-selected="true">大纲</button>
-<button type="button" role="tab" id="tab-catalog" data-outline-tab="catalog" aria-controls="panel-catalog" aria-selected="false" tabindex="-1">目录</button>
+<section class="tab-panel" role="tabpanel" id="panel-outline" data-outline-panel="outline">
+<div class="part" data-anchor="1" id="o-main"><h2>主干：从 0 学会 Agent 开发</h2><p>每天学习时间按 1–2 小时计算，包含阅读和动手作业。内容多的课拆成两天或三天，每一天具体学哪一节见「目录」。</p></div>
+<div class="stage" data-anchor="1" id="o-stage-1" style="--c:#2f6db5;--bg:#eef4fb">
+<div class="sh">
+<div class="no">第一阶段</div>
+<h2>基础与整体框架</h2>
+<span class="rg">第 1–5 课 · 9 天</span>
 </div>
-<section class="tab-panel" role="tabpanel" id="panel-outline" data-outline-panel="outline" aria-labelledby="tab-outline">
-<p class="lead">大纲只写大概学习顺序。每一天具体学哪一节，请点上面的「目录」。</p><p class="lead">每天学习时间按 1–2 小时计算，包含阅读和动手作业。内容多的课拆成两天或三天。</p><div class="part" data-anchor="1" id="o-main"><h2>主干：从 0 学会 Agent 开发</h2></div><div class="stage" data-anchor="1" id="o-stage-1" style="--c:#2f6db5;--bg:#eef4fb"><div class="sh"><div class="no">第一阶段</div><h2>基础与整体框架</h2><span class="rg">第 1–5 课 · 9 天</span></div><p class="stage-desc">什么是 Agent、能力地图、Python、大模型基础、调用模型 API</p></div><div class="stage" data-anchor="1" id="o-stage-2" style="--c:#2f6db5;--bg:#eef4fb"><div class="sh"><div class="no">第二阶段</div><h2>提示词与结构化输出</h2><span class="rg">第 6–9 课 · 6 天</span></div><p class="stage-desc">提示词设计、示例与推理步骤、结构化输出、提示词回归</p></div><div class="stage" data-anchor="1" id="o-stage-3" style="--c:#c27a12;--bg:#fdf4e6"><div class="sh"><div class="no">第三阶段</div><h2>工具调用与 Agent 循环</h2><span class="rg">第 10–15 课 · 8 天</span></div><p class="stage-desc">工具调用、工具设计、手写循环、ReAct、并行调用、错误处理</p></div><div class="stage" data-anchor="1" id="o-stage-4" style="--c:#c27a12;--bg:#fdf4e6"><div class="sh"><div class="no">第四阶段</div><h2>RAG 与数据查询</h2><span class="rg">第 16–21 课 · 9 天</span></div><p class="stage-desc">RAG、向量检索、检索质量、Text-to-SQL、指标口径、数据权限</p></div><div class="stage" data-anchor="1" id="o-stage-5" style="--c:#6b46c1;--bg:#f3eefb"><div class="sh"><div class="no">第五阶段</div><h2>上下文工程与记忆</h2><span class="rg">第 22–25 课 · 6 天</span></div><p class="stage-desc">上下文组装、裁剪与摘要、短期与长期记忆、多轮状态</p></div><div class="stage" data-anchor="1" id="o-stage-6" style="--c:#6b46c1;--bg:#f3eefb"><div class="sh"><div class="no">第六阶段</div><h2>规划、工作流与框架</h2><span class="rg">第 26–30 课 · 5 天</span></div><p class="stage-desc">规划、反思纠错、工作流与 Agent、LangGraph</p></div><div class="stage" data-anchor="1" id="o-stage-7" style="--c:#c2413b;--bg:#fdeeed"><div class="sh"><div class="no">第七阶段</div><h2>多智能体与协议</h2><span class="rg">第 31–33 课 · 5 天</span></div><p class="stage-desc">多智能体协作与冲突、MCP、成本与边界</p></div><div class="stage" data-anchor="1" id="o-stage-8" style="--c:#c2413b;--bg:#fdeeed"><div class="sh"><div class="no">第八阶段</div><h2>评估、安全与上线</h2><span class="rg">第 34–38 课 · 8 天</span></div><p class="stage-desc">评测、错误归因、安全、日志与成本、部署接入</p></div><div class="stage" data-anchor="1" id="o-stage-9" style="--c:#23845a;--bg:#ebf7f0"><div class="sh"><div class="no">第九阶段</div><h2>综合项目</h2><span class="rg">第 39–40 课 · 4 天</span></div><p class="stage-desc">完成数据可视化助手并复盘</p></div><div class="part" data-anchor="1" id="o-gh"><h2>GitHub 精品项目：按顺序深度学习</h2></div><p class="lead">主干学完后，按下面顺序逐个深入学习。一个项目学多天，不是一天一个项目。</p><ol class="order"><li><span class="idx">1</span><div><b>Agent 核心：OpenAI Agents SDK</b><small class="repo-name">openai/openai-agents-python</small><small>第 41–49 课 · 9 天</small></div></li><li><span class="idx">2</span><div><b>Agent 编排：LangGraph</b><small class="repo-name">langchain-ai/langgraph</small><small>第 50–56 课 · 7 天</small></div></li><li><span class="idx">3</span><div><b>MCP 官方 SDK</b><small class="repo-name">modelcontextprotocol/python-sdk</small><small>第 57–64 课 · 8 天</small></div></li><li><span class="idx">4</span><div><b>自动化工作流：n8n</b><small class="repo-name">n8n-io/n8n</small><small>第 65–69 课 · 5 天</small></div></li><li><span class="idx">5</span><div><b>AI 产品平台化：Dify</b><small class="repo-name">langgenius/dify</small><small>第 70–74 课 · 5 天</small></div></li><li><span class="idx">6</span><div><b>Agent 质量保障：Langfuse</b><small class="repo-name">langfuse/langfuse</small><small>第 75–79 课 · 5 天</small></div></li><li><span class="idx">7</span><div><b>MCP 进阶：FastMCP</b><small class="repo-name">PrefectHQ/fastmcp</small><small>第 80–83 课 · 4 天</small></div></li><li><span class="idx">8</span><div><b>RAG：LlamaIndex</b><small class="repo-name">run-llama/llama_index</small><small>第 84–88 课 · 5 天</small></div></li><li><span class="idx">9</span><div><b>多模型网关：LiteLLM</b><small class="repo-name">BerriAI/litellm</small><small>第 89–92 课 · 4 天</small></div></li></ol><div class="part sub" data-anchor="1" id="o-final"><h2>最后：其他优秀的 AI Agent 实战项目（6 个具体项目）</h2></div><ol class="order"><li class="last"><span class="idx">10</span><div><b>smolagents</b><small class="repo-name">huggingface/smolagents</small><small>第 93–94 课 · 2 天</small></div></li><li class="last"><span class="idx">11</span><div><b>PydanticAI</b><small class="repo-name">pydantic/pydantic-ai</small><small>第 95–96 课 · 2 天</small></div></li><li class="last"><span class="idx">12</span><div><b>Instructor</b><small class="repo-name">567-labs/instructor</small><small>第 97–98 课 · 2 天</small></div></li><li class="last"><span class="idx">13</span><div><b>Mem0</b><small class="repo-name">mem0ai/mem0</small><small>第 99–100 课 · 2 天</small></div></li><li class="last"><span class="idx">14</span><div><b>browser-use</b><small class="repo-name">browser-use/browser-use</small><small>第 101–102 课 · 2 天</small></div></li><li class="last"><span class="idx">15</span><div><b>Vercel AI SDK</b><small class="repo-name">vercel/ai</small><small>第 103–104 课 · 2 天</small></div></li></ol><p class="note">顺序沿用截图里保留下来的项目：截图第 1–7 项，然后是 LlamaIndex、LiteLLM。截图第 8 项和第 11–14 项按要求不再安排。最后一部分列出 6 个具体项目，每个项目 2 天。</p><p class="note">总长度：主干 60 个学习日，GitHub 深度学习 64 个学习日，共 124 个学习日。</p>
+<ul class="ls">
+<li style="--c:#2f6db5"><em>第 1 课</em><div><b>什么是 Agent</b><p>聊天机器人、固定工作流与 Agent 的区别</p></div></li>
+<li style="--c:#2f6db5"><em>第 2 课</em><div><b>Agent 开发的能力地图</b><p>一个数据分析 Agent 需要哪些能力，分布在哪些课；核心是任务规划、记忆管理、工具调度</p></div></li>
+<li style="--c:#2f6db5"><em>第 3 课</em><div><b>Python 起步</b><p>环境与依赖、类型标注、数据结构、函数与模块</p></div></li>
+<li style="--c:#2f6db5"><em>第 4 课</em><div><b>大模型基础</b><p>token、上下文窗口、采样参数、幻觉</p></div></li>
+<li style="--c:#2f6db5"><em>第 5 课</em><div><b>第一次调用模型 API</b><p>请求与响应、消息角色、流式输出、用量统计</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-2" style="--c:#2f6db5;--bg:#eef4fb">
+<div class="sh">
+<div class="no">第二阶段</div>
+<h2>提示词与结构化输出</h2>
+<span class="rg">第 6–9 课 · 6 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#2f6db5"><em>第 6 课</em><div><b>提示词设计</b><p>指令、约束、示例、输出要求</p></div></li>
+<li style="--c:#2f6db5"><em>第 7 课</em><div><b>示例与推理步骤的组织</b><p>少样本示例，以及推理步骤怎么写</p></div></li>
+<li style="--c:#2f6db5"><em>第 8 课</em><div><b>结构化输出</b><p>JSON Schema、字段校验、解析失败的处理</p></div></li>
+<li style="--c:#2f6db5"><em>第 9 课</em><div><b>提示词版本管理与回归</b><p>改动后确认效果没有变差</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-3" style="--c:#c27a12;--bg:#fdf4e6">
+<div class="sh">
+<div class="no">第三阶段</div>
+<h2>工具调用与 Agent 循环</h2>
+<span class="rg">第 10–15 课 · 8 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#c27a12"><em>第 10 课</em><div><b>工具调用原理</b><p>工具描述、参数 Schema、模型如何决定调用</p></div></li>
+<li style="--c:#c27a12"><em>第 11 课</em><div><b>工具设计</b><p>命名、描述、参数、返回值与错误信息</p></div></li>
+<li style="--c:#c27a12"><em>第 12 课</em><div><b>手写 Agent 循环</b><p>调用、执行、回填结果、继续</p></div></li>
+<li style="--c:#c27a12"><em>第 13 课</em><div><b>ReAct</b><p>推理与行动交替；与其他循环写法的取舍</p></div></li>
+<li style="--c:#c27a12"><em>第 14 课</em><div><b>并行调用与多工具协作</b><p>工具调度：一次调用多个工具并合并结果</p></div></li>
+<li style="--c:#c27a12"><em>第 15 课</em><div><b>错误处理</b><p>超时、重试、参数错误、停止条件</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-4" style="--c:#c27a12;--bg:#fdf4e6">
+<div class="sh">
+<div class="no">第四阶段</div>
+<h2>RAG 与数据查询</h2>
+<span class="rg">第 16–21 课 · 9 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#c27a12"><em>第 16 课</em><div><b>RAG 的整体链路</b><p>检索增强生成从资料到回答的过程</p></div></li>
+<li style="--c:#c27a12"><em>第 17 课</em><div><b>切分、向量表示与向量检索</b><p>把资料变成可检索的片段</p></div></li>
+<li style="--c:#c27a12"><em>第 18 课</em><div><b>检索质量</b><p>重排、召回评估与引用；降低幻觉的办法与取舍</p></div></li>
+<li style="--c:#c27a12"><em>第 19 课</em><div><b>Text-to-SQL</b><p>根据数据库结构生成查询；结果校验与幻觉风险</p></div></li>
+<li style="--c:#c27a12"><em>第 20 课</em><div><b>指标口径</b><p>让回答遵循业务定义</p></div></li>
+<li style="--c:#c27a12"><em>第 21 课</em><div><b>数据权限与查询安全</b><p>限制能查什么、能看到什么</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-5" style="--c:#6b46c1;--bg:#f3eefb">
+<div class="sh">
+<div class="no">第五阶段</div>
+<h2>上下文工程与记忆</h2>
+<span class="rg">第 22–25 课 · 6 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#6b46c1"><em>第 22 课</em><div><b>上下文组装</b><p>系统指令、历史、检索结果、工具结果的组织</p></div></li>
+<li style="--c:#6b46c1"><em>第 23 课</em><div><b>上下文裁剪、压缩与摘要</b><p>长上下文的处理办法与取舍</p></div></li>
+<li style="--c:#6b46c1"><em>第 24 课</em><div><b>短期记忆与长期记忆</b><p>记忆管理：一轮之内和跨会话的记忆</p></div></li>
+<li style="--c:#6b46c1"><em>第 25 课</em><div><b>多轮对话的状态管理</b><p>记住当前任务进行到哪一步</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-6" style="--c:#6b46c1;--bg:#f3eefb">
+<div class="sh">
+<div class="no">第六阶段</div>
+<h2>规划、工作流与框架</h2>
+<span class="rg">第 26–30 课 · 5 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#6b46c1"><em>第 26 课</em><div><b>规划与任务拆解</b><p>把复杂问题拆成可执行的步骤</p></div></li>
+<li style="--c:#6b46c1"><em>第 27 课</em><div><b>反思与自我纠错</b><p>检查结果并决定是否重做</p></div></li>
+<li style="--c:#6b46c1"><em>第 28 课</em><div><b>工作流与 Agent 的结合</b><p>哪些步骤固定，哪些交给模型</p></div></li>
+<li style="--c:#6b46c1"><em>第 29 课</em><div><b>LangGraph 基础</b><p>状态、节点、边；框架是工具，核心仍是规划、记忆与工具调度</p></div></li>
+<li style="--c:#6b46c1"><em>第 30 课</em><div><b>用框架组织复杂流程</b><p>带分支和循环的流程；自写循环与使用框架的取舍</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-7" style="--c:#c2413b;--bg:#fdeeed">
+<div class="sh">
+<div class="no">第七阶段</div>
+<h2>多智能体与协议</h2>
+<span class="rg">第 31–33 课 · 5 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#c2413b"><em>第 31 课</em><div><b>多智能体协作</b><p>分工、交接与结果汇总；冲突的类型与协调办法</p></div></li>
+<li style="--c:#c2413b"><em>第 32 课</em><div><b>MCP（模型上下文协议）</b><p>服务端、客户端与工具暴露；与直接集成工具的取舍</p></div></li>
+<li style="--c:#c2413b"><em>第 33 课</em><div><b>多智能体的成本与适用边界</b><p>什么时候值得拆成多个智能体</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-8" style="--c:#c2413b;--bg:#fdeeed">
+<div class="sh">
+<div class="no">第八阶段</div>
+<h2>评估、安全与上线</h2>
+<span class="rg">第 34–38 课 · 8 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#c2413b"><em>第 34 课</em><div><b>评测集</b><p>如何构造问题与评判标准</p></div></li>
+<li style="--c:#c2413b"><em>第 35 课</em><div><b>过程评估与错误归因</b><p>找出错误发生在哪一步</p></div></li>
+<li style="--c:#c2413b"><em>第 36 课</em><div><b>安全</b><p>提示词注入与越权操作</p></div></li>
+<li style="--c:#c2413b"><em>第 37 课</em><div><b>可观测性与成本</b><p>日志、链路追踪、token 用量</p></div></li>
+<li style="--c:#c2413b"><em>第 38 课</em><div><b>部署与接入</b><p>服务化、接口、前端接入；从演示到可用业务系统</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-stage-9" style="--c:#23845a;--bg:#ebf7f0">
+<div class="sh">
+<div class="no">第九阶段</div>
+<h2>综合项目</h2>
+<span class="rg">第 39–40 课 · 4 天</span>
+</div>
+<ul class="ls">
+<li style="--c:#23845a"><em>第 39 课</em><div><b>完成数据可视化助手</b><p>整合前面各阶段的能力，记录实现中的工程问题</p></div></li>
+<li style="--c:#23845a"><em>第 40 课</em><div><b>项目复盘</b><p>梳理架构、方案取舍、效果、局限，汇总项目中的工程坑</p></div></li>
+</ul>
+</div>
+<div class="part" data-anchor="1" id="o-gh"><h2>GitHub 精品项目：按顺序深度学习</h2><p>主干学完后，按下面顺序逐个深入学习。一个项目学多天，不是一天一个项目。</p></div>
+<div class="stage" data-anchor="1" id="o-p1" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 1</div>
+<h2>Agent 核心：OpenAI Agents SDK</h2>
+<span class="rg">第 41–49 课 · 9 天</span>
+<span class="repo">openai/openai-agents-python</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 41 课</em><div><b>装好 SDK</b><p>看懂一个 Agent 由哪些部分组成</p></div></li>
+<li style="--c:#0f766e"><em>第 42 课</em><div><b>运行循环</b><p>模型、工具、再回到模型</p></div></li>
+<li style="--c:#0f766e"><em>第 43 课</em><div><b>函数调用与工具</b><p>参数 Schema 怎样生成，参数错了会怎样</p></div></li>
+<li style="--c:#0f766e"><em>第 44 课</em><div><b>结构化结果</b><p>让 Agent 返回固定字段</p></div></li>
+<li style="--c:#0f766e"><em>第 45 课</em><div><b>任务交接 handoff</b><p>什么时候交给另一个 Agent</p></div></li>
+<li style="--c:#0f766e"><em>第 46 课</em><div><b>安全检查 guardrails</b><p>输入和输出检查</p></div></li>
+<li style="--c:#0f766e"><em>第 47 课</em><div><b>会话 sessions</b><p>多轮对话怎样接上上一轮</p></div></li>
+<li style="--c:#0f766e"><em>第 48 课</em><div><b>MCP 工具接入与链路追踪 tracing</b></div></li>
+<li style="--c:#0f766e"><em>第 49 课</em><div><b>综合练习</b><p>自然语言请求 → 调用工具 → 结构化结果，并整理取舍</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p2" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 2</div>
+<h2>Agent 编排：LangGraph</h2>
+<span class="rg">第 50–56 课 · 7 天</span>
+<span class="repo">langchain-ai/langgraph</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 50 课</em><div><b>状态、节点、边</b><p>把助手流程画成一张图</p></div></li>
+<li style="--c:#0f766e"><em>第 51 课</em><div><b>条件路由</b><p>校验不通过时走哪条边</p></div></li>
+<li style="--c:#0f766e"><em>第 52 课</em><div><b>循环与停止</b><p>重做几次后必须停</p></div></li>
+<li style="--c:#0f766e"><em>第 53 课</em><div><b>检查点 checkpoint</b><p>中断后从哪里恢复</p></div></li>
+<li style="--c:#0f766e"><em>第 54 课</em><div><b>人工确认 human-in-the-loop</b><p>流程停下来等人决定</p></div></li>
+<li style="--c:#0f766e"><em>第 55 课</em><div><b>失败重试与流式执行</b></div></li>
+<li style="--c:#0f766e"><em>第 56 课</em><div><b>综合练习与取舍</b><p>LangGraph 和自写循环、OpenAI Agents SDK 的分工</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p3" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 3</div>
+<h2>MCP 官方 SDK</h2>
+<span class="rg">第 57–64 课 · 8 天</span>
+<span class="repo">modelcontextprotocol/python-sdk</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 57 课</em><div><b>MCP 是什么</b><p>客户端、服务端，工具、资源、提示词</p></div></li>
+<li style="--c:#0f766e"><em>第 58 课</em><div><b>用 stdio 写最小服务端和客户端</b></div></li>
+<li style="--c:#0f766e"><em>第 59 课</em><div><b>工具参数 Schema 与校验</b></div></li>
+<li style="--c:#0f766e"><em>第 60 课</em><div><b>资源与提示词</b></div></li>
+<li style="--c:#0f766e"><em>第 61 课</em><div><b>Streamable HTTP</b><p>从本机进程换成网络访问</p></div></li>
+<li style="--c:#0f766e"><em>第 62 课</em><div><b>远程授权 OAuth</b><p>它解决什么问题</p></div></li>
+<li style="--c:#0f766e"><em>第 63 课</em><div><b>实战（一）</b><p>MCP Server 提供文件读取和数据库查询</p></div></li>
+<li style="--c:#0f766e"><em>第 64 课</em><div><b>实战（二）</b><p>任务执行、任务状态查询，以及整体检查</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p4" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 4</div>
+<h2>自动化工作流：n8n</h2>
+<span class="rg">第 65–69 课 · 5 天</span>
+<span class="repo">n8n-io/n8n</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 65 课</em><div><b>认识 n8n</b><p>本地启动、触发器与工作流</p></div></li>
+<li style="--c:#0f766e"><em>第 66 课</em><div><b>Webhook 与 HTTP 请求节点</b></div></li>
+<li style="--c:#0f766e"><em>第 67 课</em><div><b>AI Agent 节点</b><p>模型在流程里怎样调用工具</p></div></li>
+<li style="--c:#0f766e"><em>第 68 课</em><div><b>异常流程与人工确认</b></div></li>
+<li style="--c:#0f766e"><em>第 69 课</em><div><b>综合练习</b><p>提交任务 → 自动触发 Agent → 调用 MCP 工具 → 发出执行报告</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p5" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 5</div>
+<h2>AI 产品平台化：Dify</h2>
+<span class="rg">第 70–74 课 · 5 天</span>
+<span class="repo">langgenius/dify</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 70 课</em><div><b>认识 Dify</b><p>创建应用，看它由哪些部分组成</p></div></li>
+<li style="--c:#0f766e"><em>第 71 课</em><div><b>可视化工作流</b><p>节点怎样组织一次请求</p></div></li>
+<li style="--c:#0f766e"><em>第 72 课</em><div><b>RAG 知识库</b></div></li>
+<li style="--c:#0f766e"><em>第 73 课</em><div><b>模型管理与工具管理</b></div></li>
+<li style="--c:#0f766e"><em>第 74 课</em><div><b>API 发布与部署</b><p>页面和接口怎样同时提供</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p6" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 6</div>
+<h2>Agent 质量保障：Langfuse</h2>
+<span class="rg">第 75–79 课 · 5 天</span>
+<span class="repo">langfuse/langfuse</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 75 课</em><div><b>调用记录与执行链路 trace</b></div></li>
+<li style="--c:#0f766e"><em>第 76 课</em><div><b>Token 用量与成本</b></div></li>
+<li style="--c:#0f766e"><em>第 77 课</em><div><b>提示词版本</b></div></li>
+<li style="--c:#0f766e"><em>第 78 课</em><div><b>数据集与评估</b></div></li>
+<li style="--c:#0f766e"><em>第 79 课</em><div><b>错误分析与综合</b><p>每次执行留下记录，找出失败原因</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p7" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 7</div>
+<h2>MCP 进阶：FastMCP</h2>
+<span class="rg">第 80–83 课 · 4 天</span>
+<span class="repo">PrefectHQ/fastmcp</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 80 课</em><div><b>快速创建 MCP Server</b></div></li>
+<li style="--c:#0f766e"><em>第 81 课</em><div><b>对照官方 SDK</b><p>FastMCP 替你做了什么</p></div></li>
+<li style="--c:#0f766e"><em>第 82 课</em><div><b>修改工具，观察参数校验失败</b></div></li>
+<li style="--c:#0f766e"><em>第 83 课</em><div><b>组合与取舍</b><p>接到前面的客户端，比较两种写法</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p8" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 8</div>
+<h2>RAG：LlamaIndex</h2>
+<span class="rg">第 84–88 课 · 5 天</span>
+<span class="repo">run-llama/llama_index</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 84 课</em><div><b>文档解析</b><p>不同格式的资料怎样读进来</p></div></li>
+<li style="--c:#0f766e"><em>第 85 课</em><div><b>切分</b><p>片段大小怎样影响检索</p></div></li>
+<li style="--c:#0f766e"><em>第 86 课</em><div><b>向量检索</b></div></li>
+<li style="--c:#0f766e"><em>第 87 课</em><div><b>混合检索</b><p>关键词和向量一起用</p></div></li>
+<li style="--c:#0f766e"><em>第 88 课</em><div><b>知识增强与综合</b><p>把检索到的口径交给模型</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p9" style="--c:#0f766e;--bg:#ecfdf8">
+<div class="sh">
+<div class="no">项目 9</div>
+<h2>多模型网关：LiteLLM</h2>
+<span class="rg">第 89–92 课 · 4 天</span>
+<span class="repo">BerriAI/litellm</span>
+</div>
+<ul class="ls">
+<li style="--c:#0f766e"><em>第 89 课</em><div><b>统一模型接口</b><p>换模型不改调用代码</p></div></li>
+<li style="--c:#0f766e"><em>第 90 课</em><div><b>模型路由</b><p>按规则选择模型</p></div></li>
+<li style="--c:#0f766e"><em>第 91 课</em><div><b>成本统计</b></div></li>
+<li style="--c:#0f766e"><em>第 92 课</em><div><b>故障切换与综合取舍</b></div></li>
+</ul>
+</div>
+<div class="part sub" data-anchor="1" id="o-final"><h2>最后：其他优秀的 AI Agent 实战项目</h2><p>6 个具体项目，每个项目 2 天。</p></div>
+<div class="stage" data-anchor="1" id="o-p10" style="--c:#0369a1;--bg:#eef7fc">
+<div class="sh">
+<div class="no">项目 10</div>
+<h2>smolagents</h2>
+<span class="rg">第 93–94 课 · 2 天</span>
+<span class="repo">huggingface/smolagents</span>
+</div>
+<ul class="ls">
+<li style="--c:#0369a1"><em>第 93 课</em><div><b>smolagents（一）</b><p>用代码行动的 Agent 循环</p></div></li>
+<li style="--c:#0369a1"><em>第 94 课</em><div><b>smolagents（二）</b><p>代码执行与固定 JSON 配置的取舍</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p11" style="--c:#0369a1;--bg:#eef7fc">
+<div class="sh">
+<div class="no">项目 11</div>
+<h2>PydanticAI</h2>
+<span class="rg">第 95–96 课 · 2 天</span>
+<span class="repo">pydantic/pydantic-ai</span>
+</div>
+<ul class="ls">
+<li style="--c:#0369a1"><em>第 95 课</em><div><b>PydanticAI（一）</b><p>类型化 Agent 与依赖</p></div></li>
+<li style="--c:#0369a1"><em>第 96 课</em><div><b>PydanticAI（二）</b><p>输出校验失败时怎样处理</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p12" style="--c:#0369a1;--bg:#eef7fc">
+<div class="sh">
+<div class="no">项目 12</div>
+<h2>Instructor</h2>
+<span class="rg">第 97–98 课 · 2 天</span>
+<span class="repo">567-labs/instructor</span>
+</div>
+<ul class="ls">
+<li style="--c:#0369a1"><em>第 97 课</em><div><b>Instructor（一）</b><p>结构化输出</p></div></li>
+<li style="--c:#0369a1"><em>第 98 课</em><div><b>Instructor（二）</b><p>校验失败后的重试</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p13" style="--c:#0369a1;--bg:#eef7fc">
+<div class="sh">
+<div class="no">项目 13</div>
+<h2>Mem0</h2>
+<span class="rg">第 99–100 课 · 2 天</span>
+<span class="repo">mem0ai/mem0</span>
+</div>
+<ul class="ls">
+<li style="--c:#0369a1"><em>第 99 课</em><div><b>Mem0（一）</b><p>记忆的写入与召回</p></div></li>
+<li style="--c:#0369a1"><em>第 100 课</em><div><b>Mem0（二）</b><p>多轮改图时记住上一张图，以及记错的情况</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p14" style="--c:#0369a1;--bg:#eef7fc">
+<div class="sh">
+<div class="no">项目 14</div>
+<h2>browser-use</h2>
+<span class="rg">第 101–102 课 · 2 天</span>
+<span class="repo">browser-use/browser-use</span>
+</div>
+<ul class="ls">
+<li style="--c:#0369a1"><em>第 101 课</em><div><b>browser-use（一）</b><p>Agent 怎样操作浏览器</p></div></li>
+<li style="--c:#0369a1"><em>第 102 课</em><div><b>browser-use（二）</b><p>失败案例与适用边界</p></div></li>
+</ul>
+</div>
+<div class="stage" data-anchor="1" id="o-p15" style="--c:#0369a1;--bg:#eef7fc">
+<div class="sh">
+<div class="no">项目 15</div>
+<h2>Vercel AI SDK</h2>
+<span class="rg">第 103–104 课 · 2 天</span>
+<span class="repo">vercel/ai</span>
+</div>
+<ul class="ls">
+<li style="--c:#0369a1"><em>第 103 课</em><div><b>Vercel AI SDK（一）</b><p>把流式输出接到页面</p></div></li>
+<li style="--c:#0369a1"><em>第 104 课</em><div><b>Vercel AI SDK（二）</b><p>工具调用结果接到 ECharts 页面，并整理对照清单</p></div></li>
+</ul>
+</div>
+<div class="foot" data-anchor="1" id="o-plan"><b>每课安排：</b>每课是一页网页排版，包含讲解、概念图、动手作业和一个留给你自己想的思考题。涉及多种做法的课会比较各方案的取舍，涉及实现的课会讲常见工程问题。贯穿项目是数据可视化助手：分析用户的提示词，抓取数据，生成对应的 ECharts 图表；从第三阶段开始逐段搭建，最后完成并复盘。主干共 60 个学习日，GitHub 深度学习共 64 个学习日，合计 124 个学习日。</div>
 </section>
-<section class="tab-panel" role="tabpanel" id="panel-catalog" data-outline-panel="catalog" aria-labelledby="tab-catalog" hidden>
-<p class="lead">每天一节，每节约 1–2 小时，包含阅读和动手作业。拆开的课保留原课号，用「上」「中」「下」区分。</p><nav class="jump" aria-label="目录分段"><a href="#/course/outline?tab=catalog&s=c-main">主干</a><a href="#/course/outline?tab=catalog&s=c-p1">Agent 核心：OpenAI Agents SDK</a><a href="#/course/outline?tab=catalog&s=c-p2">Agent 编排：LangGraph</a><a href="#/course/outline?tab=catalog&s=c-p3">MCP 官方 SDK</a><a href="#/course/outline?tab=catalog&s=c-p4">自动化工作流：n8n</a><a href="#/course/outline?tab=catalog&s=c-p5">AI 产品平台化：Dify</a><a href="#/course/outline?tab=catalog&s=c-p6">Agent 质量保障：Langfuse</a><a href="#/course/outline?tab=catalog&s=c-p7">MCP 进阶：FastMCP</a><a href="#/course/outline?tab=catalog&s=c-p8">RAG：LlamaIndex</a><a href="#/course/outline?tab=catalog&s=c-p9">多模型网关：LiteLLM</a><a href="#/course/outline?tab=catalog&s=c-p10">smolagents</a><a href="#/course/outline?tab=catalog&s=c-p11">PydanticAI</a><a href="#/course/outline?tab=catalog&s=c-p12">Instructor</a><a href="#/course/outline?tab=catalog&s=c-p13">Mem0</a><a href="#/course/outline?tab=catalog&s=c-p14">browser-use</a><a href="#/course/outline?tab=catalog&s=c-p15">Vercel AI SDK</a></nav><div class="part" data-anchor="1" id="c-main"><h2>主干课程：第 1–40 课</h2></div><div class="stage" data-anchor="1" id="c-stage-1" style="--c:#2f6db5;--bg:#eef4fb"><div class="sh"><div class="no">第一阶段</div><h2>基础与整体框架</h2><span class="rg">第 1–5 课 · 9 天</span></div><ul class="ls"><li style="--c:#2f6db5"><em>第 1 课</em><div><b>什么是 Agent</b><div class="meta"><span>约 40 分钟</span><span class="tag ok">一天</span><span>学习日 1</span></div><p class="detail">保持一天。理论课，正文约 1800 字，没有代码。</p></div></li><li style="--c:#2f6db5"><em>第 2 课</em><div><b>Agent 开发的能力地图</b><div class="meta"><span>约 45 分钟</span><span class="tag ok">一天</span><span>学习日 2</span></div><p class="detail">保持一天。理论课，正文约 2400 字，没有代码。</p></div></li><li style="--c:#2f6db5"><em>第 3 课（上）</em><div><b>Python 起步：独立运行环境、列表和字典、从 CSV 读数据</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 3</span></div><p class="detail">原第 3 课拆分。含「从一个问题开始」。正文约 8600 字，代码 13 段，要先建好虚拟环境。</p></div></li><li style="--c:#2f6db5"><em>第 3 课（中）</em><div><b>Python 起步：函数、返回值和打印、类型标注、筛选和默认参数</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 4</span></div><p class="detail">原第 3 课拆分。正文约 5500 字，代码 14 段。</p></div></li><li style="--c:#2f6db5"><em>第 3 课（下）</em><div><b>Python 起步：拆成模块，加上方案取舍、常见工程坑和动手作业</b><div class="meta"><span>约 2 小时</span><span class="tag split">拆分</span><span>学习日 5</span></div><p class="detail">原第 3 课拆分。正文约 9400 字，代码 12 段，作业是补全三个文件的小程序并跑 mypy。</p></div></li><li style="--c:#2f6db5"><em>第 4 课（上）</em><div><b>大模型基础：token、上下文窗口、回答是一个 token 一个 token 生成的</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 6</span></div><p class="detail">原第 4 课拆分。含「从一个问题开始」。正文约 7100 字。动手作业的作业一（统计 token、判断能否放进窗口）放在这一天。</p></div></li><li style="--c:#2f6db5"><em>第 4 课（下）</em><div><b>大模型基础：采样参数、幻觉，以及方案取舍、常见工程坑和动手作业</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 7</span></div><p class="detail">原第 4 课拆分。正文约 9800 字。动手作业的作业二（温度和 top_p）放在这一天。</p></div></li><li style="--c:#2f6db5"><em>第 5 课（上）</em><div><b>第一次调用模型 API：请求怎样发出、消息角色、响应结构</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 8</span></div><p class="detail">原第 5 课拆分。含「从一个问题开始」。正文约 7700 字。动手作业里读取非流式响应、取出正文和用量的部分放在这一天。</p></div></li><li style="--c:#2f6db5"><em>第 5 课（下）</em><div><b>第一次调用模型 API：流式输出、用量统计，以及方案取舍、常见工程坑和动手作业</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 9</span></div><p class="detail">原第 5 课拆分。正文约 9100 字。动手作业里拼接流式片段的部分放在这一天。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-2" style="--c:#2f6db5;--bg:#eef4fb"><div class="sh"><div class="no">第二阶段</div><h2>提示词与结构化输出</h2><span class="rg">第 6–9 课 · 6 天</span></div><ul class="ls"><li style="--c:#2f6db5"><em>第 6 课</em><div><b>提示词设计</b><div class="meta"><span>约 1–1.5 小时</span><span class="tag ok">一天</span><span>学习日 10</span></div><p class="detail">保持一天。正文约 6800 字，是合适的一天体量。</p></div></li><li style="--c:#2f6db5"><em>第 7 课（上）</em><div><b>少样本示例：选几条、怎么排、示例和约束冲突时怎么办</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 11</span></div><p class="detail">原第 7 课拆分。</p></div></li><li style="--c:#2f6db5"><em>第 7 课（下）</em><div><b>推理步骤的组织：写不写步骤、写到什么粒度、步骤写错会怎样</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 12</span></div></div></li><li style="--c:#2f6db5"><em>第 8 课（上）</em><div><b>结构化输出：用 JSON Schema 约定 metric、grouping、chart_type</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 13</span></div><p class="detail">原第 8 课拆分。</p></div></li><li style="--c:#2f6db5"><em>第 8 课（下）</em><div><b>字段校验与解析失败的处理：字段缺失、类型不对、JSON 不完整</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 14</span></div></div></li><li style="--c:#2f6db5"><em>第 9 课</em><div><b>提示词版本管理与回归</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 15</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-3" style="--c:#c27a12;--bg:#fdf4e6"><div class="sh"><div class="no">第三阶段</div><h2>工具调用与 Agent 循环</h2><span class="rg">第 10–15 课 · 8 天</span></div><ul class="ls"><li style="--c:#c27a12"><em>第 10 课</em><div><b>工具调用原理：工具描述、参数 Schema、模型怎样决定调用</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 16</span></div></div></li><li style="--c:#c27a12"><em>第 11 课</em><div><b>工具设计：命名、描述、参数、返回值与错误信息</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 17</span></div></div></li><li style="--c:#c27a12"><em>第 12 课（上）</em><div><b>手写 Agent 循环：一次调用、执行工具、把结果回填给模型</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 18</span></div><p class="detail">原第 12 课拆分。</p></div></li><li style="--c:#c27a12"><em>第 12 课（下）</em><div><b>让循环继续：多轮调用、什么时候停、循环接到数据可视化助手</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 19</span></div></div></li><li style="--c:#c27a12"><em>第 13 课</em><div><b>ReAct：推理与行动交替，与其他循环写法的取舍</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 20</span></div></div></li><li style="--c:#c27a12"><em>第 14 课</em><div><b>并行调用与多工具协作</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag ok">一天</span><span>学习日 21</span></div></div></li><li style="--c:#c27a12"><em>第 15 课（上）</em><div><b>错误处理：超时与重试</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 22</span></div><p class="detail">原第 15 课拆分。</p></div></li><li style="--c:#c27a12"><em>第 15 课（下）</em><div><b>错误处理：参数错误、工具报错与停止条件</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 23</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-4" style="--c:#c27a12;--bg:#fdf4e6"><div class="sh"><div class="no">第四阶段</div><h2>RAG 与数据查询</h2><span class="rg">第 16–21 课 · 9 天</span></div><ul class="ls"><li style="--c:#c27a12"><em>第 16 课</em><div><b>RAG 检索增强生成的整体链路</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 24</span></div></div></li><li style="--c:#c27a12"><em>第 17 课（上）</em><div><b>文档切分：字段说明和口径文档怎样切成片段</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 25</span></div><p class="detail">原第 17 课拆分。</p></div></li><li style="--c:#c27a12"><em>第 17 课（下）</em><div><b>向量表示与向量检索</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 26</span></div></div></li><li style="--c:#c27a12"><em>第 18 课（上）</em><div><b>检索质量：重排、召回评估与引用</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 27</span></div><p class="detail">原第 18 课拆分。</p></div></li><li style="--c:#c27a12"><em>第 18 课（下）</em><div><b>幻觉的来源、降低幻觉的常见办法与取舍</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 28</span></div></div></li><li style="--c:#c27a12"><em>第 19 课（上）</em><div><b>Text-to-SQL：让模型根据数据库结构生成查询</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 29</span></div><p class="detail">原第 19 课拆分。</p></div></li><li style="--c:#c27a12"><em>第 19 课（下）</em><div><b>生成查询的校验与幻觉风险：只读、字段存在、结果核对</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 30</span></div></div></li><li style="--c:#c27a12"><em>第 20 课</em><div><b>指标口径：让回答遵循业务定义</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 31</span></div></div></li><li style="--c:#c27a12"><em>第 21 课</em><div><b>数据权限与查询安全</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 32</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-5" style="--c:#6b46c1;--bg:#f3eefb"><div class="sh"><div class="no">第五阶段</div><h2>上下文工程与记忆</h2><span class="rg">第 22–25 课 · 6 天</span></div><ul class="ls"><li style="--c:#6b46c1"><em>第 22 课</em><div><b>上下文组装：系统指令、历史、检索结果、工具结果的组织</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 33</span></div></div></li><li style="--c:#6b46c1"><em>第 23 课（上）</em><div><b>上下文裁剪：超出窗口时先丢什么</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 34</span></div><p class="detail">原第 23 课拆分。</p></div></li><li style="--c:#6b46c1"><em>第 23 课（下）</em><div><b>上下文压缩与摘要：做法与取舍</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 35</span></div></div></li><li style="--c:#6b46c1"><em>第 24 课（上）</em><div><b>短期记忆：一轮任务之内记住什么</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 36</span></div><p class="detail">原第 24 课拆分。</p></div></li><li style="--c:#6b46c1"><em>第 24 课（下）</em><div><b>长期记忆：跨会话保存、召回与更新</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 37</span></div></div></li><li style="--c:#6b46c1"><em>第 25 课</em><div><b>多轮对话的状态管理：用户说「改成折线图」时接着上一张图改</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag ok">一天</span><span>学习日 38</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-6" style="--c:#6b46c1;--bg:#f3eefb"><div class="sh"><div class="no">第六阶段</div><h2>规划、工作流与框架</h2><span class="rg">第 26–30 课 · 5 天</span></div><ul class="ls"><li style="--c:#6b46c1"><em>第 26 课</em><div><b>规划与任务拆解</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 39</span></div></div></li><li style="--c:#6b46c1"><em>第 27 课</em><div><b>反思与自我纠错</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 40</span></div></div></li><li style="--c:#6b46c1"><em>第 28 课</em><div><b>工作流与 Agent 的结合：哪些步骤固定，哪些交给模型</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 41</span></div></div></li><li style="--c:#6b46c1"><em>第 29 课</em><div><b>LangGraph 基础：状态、节点、边</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag ok">一天</span><span>学习日 42</span></div></div></li><li style="--c:#6b46c1"><em>第 30 课</em><div><b>用框架组织带分支和循环的流程；自写循环与使用框架的取舍</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag ok">一天</span><span>学习日 43</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-7" style="--c:#c2413b;--bg:#fdeeed"><div class="sh"><div class="no">第七阶段</div><h2>多智能体与协议</h2><span class="rg">第 31–33 课 · 5 天</span></div><ul class="ls"><li style="--c:#c2413b"><em>第 31 课（上）</em><div><b>多智能体协作：分工、交接与结果汇总</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 44</span></div><p class="detail">原第 31 课拆分。</p></div></li><li style="--c:#c2413b"><em>第 31 课（下）</em><div><b>多智能体冲突：结果矛盾、重复劳动、责任不清，以及协调办法</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 45</span></div></div></li><li style="--c:#c2413b"><em>第 32 课（上）</em><div><b>MCP：服务端、客户端与工具暴露</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 46</span></div><p class="detail">原第 32 课拆分。</p></div></li><li style="--c:#c2413b"><em>第 32 课（下）</em><div><b>直接集成工具与通过 MCP 接入的取舍</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 47</span></div></div></li><li style="--c:#c2413b"><em>第 33 课</em><div><b>多智能体的成本与适用边界</b><div class="meta"><span>约 1–1.5 小时</span><span class="tag ok">一天</span><span>学习日 48</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-8" style="--c:#c2413b;--bg:#fdeeed"><div class="sh"><div class="no">第八阶段</div><h2>评估、安全与上线</h2><span class="rg">第 34–38 课 · 8 天</span></div><ul class="ls"><li style="--c:#c2413b"><em>第 34 课</em><div><b>评测集：如何构造问题与评判标准</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 49</span></div></div></li><li style="--c:#c2413b"><em>第 35 课</em><div><b>过程评估与错误归因</b><div class="meta"><span>约 1.5 小时</span><span class="tag ok">一天</span><span>学习日 50</span></div></div></li><li style="--c:#c2413b"><em>第 36 课（上）</em><div><b>安全：提示词注入</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 51</span></div><p class="detail">原第 36 课拆分。</p></div></li><li style="--c:#c2413b"><em>第 36 课（下）</em><div><b>安全：越权取数与越权操作</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 52</span></div></div></li><li style="--c:#c2413b"><em>第 37 课（上）</em><div><b>可观测性：日志与链路追踪，看清为什么画出这张图</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 53</span></div><p class="detail">原第 37 课拆分。</p></div></li><li style="--c:#c2413b"><em>第 37 课（下）</em><div><b>token 用量与成本</b><div class="meta"><span>约 1.5 小时</span><span class="tag split">拆分</span><span>学习日 54</span></div></div></li><li style="--c:#c2413b"><em>第 38 课（上）</em><div><b>部署与接入：把助手做成服务和接口</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 55</span></div><p class="detail">原第 38 课拆分。</p></div></li><li style="--c:#c2413b"><em>第 38 课（下）</em><div><b>页面接入 ECharts，以及从演示到可用系统要补的稳定性、成本与评估</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag split">拆分</span><span>学习日 56</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-stage-9" style="--c:#23845a;--bg:#ebf7f0"><div class="sh"><div class="no">第九阶段</div><h2>综合项目</h2><span class="rg">第 39–40 课 · 4 天</span></div><ul class="ls"><li style="--c:#23845a"><em>第 39 课（上）</em><div><b>完成数据可视化助手：接通「理解提示词 → 取数 → 出图」主路径</b><div class="meta"><span>约 2 小时</span><span class="tag split">拆分</span><span>学习日 57</span></div><p class="detail">原第 39 课拆分。</p></div></li><li style="--c:#23845a"><em>第 39 课（中）</em><div><b>完成数据可视化助手：补上校验、失败处理和多轮改图</b><div class="meta"><span>约 2 小时</span><span class="tag split">拆分</span><span>学习日 58</span></div></div></li><li style="--c:#23845a"><em>第 39 课（下）</em><div><b>完成数据可视化助手：补上回归、权限和日志，记录工程问题</b><div class="meta"><span>约 2 小时</span><span class="tag split">拆分</span><span>学习日 59</span></div></div></li><li style="--c:#23845a"><em>第 40 课</em><div><b>项目复盘：架构、方案取舍、效果、局限与工程坑汇总</b><div class="meta"><span>约 1.5–2 小时</span><span class="tag ok">一天</span><span>学习日 60</span></div></div></li></ul></div><div class="stage" data-anchor="1" id="c-p1" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">1</div><h2>Agent 核心：OpenAI Agents SDK</h2><span class="rg">第 41–49 课 · 9 天</span></div><p class="stage-desc">仓库：openai/openai-agents-python</p><ul class="ls"><li style="--c:#0f766e"><em>第 41 课</em><div><b>装好 SDK，看懂一个 Agent 由哪些部分组成</b><div class="meta"><span>约 1.5 小时</span><span>学习日 61</span></div><p class="detail">读：Agent、Runner 的最小示例和目录结构。跑：venv + pip 安装，运行一个只回答问题的 Agent。练：改指令，观察输出变化。对照：助手里「模型负责理解」这一步。</p></div></li><li style="--c:#0f766e"><em>第 42 课</em><div><b>运行循环：模型、工具、再回到模型</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 62</span></div><p class="detail">读：运行循环怎样判断继续调用工具还是给出最终回答。跑：打印每一轮。练：限制最大轮数，看超过后怎样停。对照：第 12 课手写循环。</p></div></li><li style="--c:#0f766e"><em>第 43 课</em><div><b>函数调用与工具：参数 Schema 怎样生成，参数错了会怎样</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 63</span></div><p class="detail">读：普通函数怎样变成工具，类型标注怎样变成参数说明。跑：加一个「按中心查询入组人数」工具。练：故意传错参数，看错误怎样回到模型。</p></div></li><li style="--c:#0f766e"><em>第 44 课</em><div><b>结构化结果：让 Agent 返回固定字段</b><div class="meta"><span>约 1.5 小时</span><span>学习日 64</span></div><p class="detail">读：输出类型怎样约束最终结果。跑：返回 metric、grouping、chart_type。练：要求一个不支持的图种，看结果。对照：助手的中间格式。</p></div></li><li style="--c:#0f766e"><em>第 45 课</em><div><b>任务交接 handoff：什么时候交给另一个 Agent</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 65</span></div><p class="detail">读：交接怎样发生，交接时带走哪些信息。跑：理解请求的 Agent 把任务交给取数的 Agent。练：制造交接后信息丢失，再修好。</p></div></li><li style="--c:#0f766e"><em>第 46 课</em><div><b>安全检查 guardrails：输入和输出检查</b><div class="meta"><span>约 1.5 小时</span><span>学习日 66</span></div><p class="detail">读：检查在什么时机运行，触发后怎样停止。跑：拦截越权查看数据的请求。练：写一条输出检查，拦住和图种不符的结果。</p></div></li><li style="--c:#0f766e"><em>第 47 课</em><div><b>会话 sessions：多轮对话怎样接上上一轮</b><div class="meta"><span>约 1.5 小时</span><span>学习日 67</span></div><p class="detail">读：会话保存了什么。跑：先问「按中心看入组人数」，再说「改成折线图」。练：不保存会话，看第二句为什么接不上。</p></div></li><li style="--c:#0f766e"><em>第 48 课</em><div><b>MCP 工具接入与链路追踪 tracing</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 68</span></div><p class="detail">读：外部 MCP 工具怎样接进来，追踪记录了哪些步骤。跑：接入一个本地 MCP 工具，查看追踪。</p></div></li><li style="--c:#0f766e"><em>第 49 课</em><div><b>综合练习：自然语言请求 → 调用工具 → 结构化结果，并整理取舍</b><div class="meta"><span>约 2 小时</span><span>学习日 69</span></div><p class="detail">练：把前面几节合成一个小程序。看失败：工具超时、请求含糊、结果字段缺失。说清：它替你做了什么，哪些仍要自己设计。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p2" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">2</div><h2>Agent 编排：LangGraph</h2><span class="rg">第 50–56 课 · 7 天</span></div><p class="stage-desc">仓库：langchain-ai/langgraph</p><ul class="ls"><li style="--c:#0f766e"><em>第 50 课</em><div><b>状态、节点、边：把助手流程画成一张图</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 70</span></div><p class="detail">读：状态怎样在节点之间传递。跑：理解 → 取数 → 出图三个节点。对照：第 29 课。</p></div></li><li style="--c:#0f766e"><em>第 51 课</em><div><b>条件路由：校验不通过时走哪条边</b><div class="meta"><span>约 1.5 小时</span><span>学习日 71</span></div><p class="detail">读：条件边怎样根据状态选择下一步。练：图表配置不合法时回到生成配置，而不是继续画。</p></div></li><li style="--c:#0f766e"><em>第 52 课</em><div><b>循环与停止：重做几次后必须停</b><div class="meta"><span>约 1.5 小时</span><span>学习日 72</span></div><p class="detail">跑：带循环的修正流程。练：让校验一直失败，观察是否死循环，加上次数上限。</p></div></li><li style="--c:#0f766e"><em>第 53 课</em><div><b>检查点 checkpoint：中断后从哪里恢复</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 73</span></div><p class="detail">读：检查点保存了什么。跑：在取数后中断，再恢复。练：换一个会话编号，看为什么恢复不到。</p></div></li><li style="--c:#0f766e"><em>第 54 课</em><div><b>人工确认 human-in-the-loop：流程停下来等人决定</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 74</span></div><p class="detail">跑：查询范围较大时暂停，等人确认后继续。练：人拒绝后流程怎样结束。</p></div></li><li style="--c:#0f766e"><em>第 55 课</em><div><b>失败重试与流式执行</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 75</span></div><p class="detail">跑：给取数节点加重试；按步骤输出执行过程。练：区分哪些错误值得重试。</p></div></li><li style="--c:#0f766e"><em>第 56 课</em><div><b>综合练习与取舍：LangGraph 和自写循环、OpenAI Agents SDK 的分工</b><div class="meta"><span>约 2 小时</span><span>学习日 76</span></div><p class="detail">练：合成「理解 → 取数 → 校验 → 出图 → 必要时人工确认」。说清：什么时候框架更清楚，什么时候反而更重。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p3" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">3</div><h2>MCP 官方 SDK</h2><span class="rg">第 57–64 课 · 8 天</span></div><p class="stage-desc">仓库：modelcontextprotocol/python-sdk</p><ul class="ls"><li style="--c:#0f766e"><em>第 57 课</em><div><b>MCP 是什么：客户端、服务端，工具、资源、提示词</b><div class="meta"><span>约 1.5 小时</span><span>学习日 77</span></div><p class="detail">读：三类能力各自解决什么。对照：第 32 课。</p></div></li><li style="--c:#0f766e"><em>第 58 课</em><div><b>用 stdio 写最小服务端和客户端</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 78</span></div><p class="detail">跑：本地启动服务端，客户端列出工具并调用。练：看启动失败时的报错。</p></div></li><li style="--c:#0f766e"><em>第 59 课</em><div><b>工具参数 Schema 与校验</b><div class="meta"><span>约 1.5 小时</span><span>学习日 79</span></div><p class="detail">读：参数说明怎样生成。练：少传参数、类型不对，看服务端怎样拒绝。</p></div></li><li style="--c:#0f766e"><em>第 60 课</em><div><b>资源与提示词</b><div class="meta"><span>约 1.5 小时</span><span>学习日 80</span></div><p class="detail">跑：把字段说明作为资源提供，把一个常用提问作为提示词提供。对照：助手的口径说明。</p></div></li><li style="--c:#0f766e"><em>第 61 课</em><div><b>Streamable HTTP：从本机进程换成网络访问</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 81</span></div><p class="detail">跑：同一个服务端改用 HTTP 启动。比较：stdio 和 HTTP 各自适合什么。</p></div></li><li style="--c:#0f766e"><em>第 62 课</em><div><b>远程授权 OAuth：它解决什么问题</b><div class="meta"><span>约 1.5 小时</span><span>学习日 82</span></div><p class="detail">读：远程服务为什么需要授权。以读懂流程为主，只跑一个最小示例，不搭完整授权系统。</p></div></li><li style="--c:#0f766e"><em>第 63 课</em><div><b>实战（一）：MCP Server 提供文件读取和数据库查询</b><div class="meta"><span>约 2 小时</span><span>学习日 83</span></div><p class="detail">练：用虚构数据做文件读取和只读数据库查询。看失败：文件不存在、查询不是只读。</p></div></li><li style="--c:#0f766e"><em>第 64 课</em><div><b>实战（二）：任务执行、任务状态查询，以及整体检查</b><div class="meta"><span>约 2 小时</span><span>学习日 84</span></div><p class="detail">练：提交一个生成图表的任务，再查询任务状态。用检查工具逐个调用四个能力，整理直接集成与 MCP 的取舍。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p4" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">4</div><h2>自动化工作流：n8n</h2><span class="rg">第 65–69 课 · 5 天</span></div><p class="stage-desc">仓库：n8n-io/n8n</p><ul class="ls"><li style="--c:#0f766e"><em>第 65 课</em><div><b>认识 n8n：本地启动、触发器与工作流</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 85</span></div><p class="detail">读：节点和连线怎样表示流程。跑：本地启动 n8n，做一个手动触发的小流程。说明 fair-code 授权不等于无条件的开源许可。</p></div></li><li style="--c:#0f766e"><em>第 66 课</em><div><b>Webhook 与 HTTP 请求节点</b><div class="meta"><span>约 1.5 小时</span><span>学习日 86</span></div><p class="detail">跑：用 Webhook 接收一次请求，再用 HTTP 请求节点调用本地接口。练：接口返回错误时节点怎样显示。</p></div></li><li style="--c:#0f766e"><em>第 67 课</em><div><b>AI Agent 节点：模型在流程里怎样调用工具</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 87</span></div><p class="detail">跑：让 Agent 节点调用前面做好的 MCP 工具。对照：流程里哪些步骤固定，哪一步交给模型。</p></div></li><li style="--c:#0f766e"><em>第 68 课</em><div><b>异常流程与人工确认</b><div class="meta"><span>约 1.5 小时</span><span>学习日 88</span></div><p class="detail">跑：失败时进入异常流程；关键步骤前等待人工确认。</p></div></li><li style="--c:#0f766e"><em>第 69 课</em><div><b>综合练习：提交任务 → 自动触发 Agent → 调用 MCP 工具 → 发出执行报告</b><div class="meta"><span>约 2 小时</span><span>学习日 89</span></div><p class="detail">练：串起整条流程。说清：可视化流程和写代码各自适合什么。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p5" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">5</div><h2>AI 产品平台化：Dify</h2><span class="rg">第 70–74 课 · 5 天</span></div><p class="stage-desc">仓库：langgenius/dify</p><ul class="ls"><li style="--c:#0f766e"><em>第 70 课</em><div><b>认识 Dify：创建应用，看它由哪些部分组成</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 90</span></div><p class="detail">读：应用类型和整体结构。跑：本地启动或使用可访问的环境，创建一个应用。把它当架构参考。</p></div></li><li style="--c:#0f766e"><em>第 71 课</em><div><b>可视化工作流：节点怎样组织一次请求</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 91</span></div><p class="detail">跑：搭一个「理解问题 → 查询 → 回答」的工作流。对照：助手的职责拆分。</p></div></li><li style="--c:#0f766e"><em>第 72 课</em><div><b>RAG 知识库</b><div class="meta"><span>约 1.5 小时</span><span>学习日 92</span></div><p class="detail">跑：导入虚构的字段说明和口径文档，观察检索到了哪些片段。</p></div></li><li style="--c:#0f766e"><em>第 73 课</em><div><b>模型管理与工具管理</b><div class="meta"><span>约 1.5 小时</span><span>学习日 93</span></div><p class="detail">读和操作：模型怎样接入，工具怎样登记并给工作流使用。</p></div></li><li style="--c:#0f766e"><em>第 74 课</em><div><b>API 发布与部署：页面和接口怎样同时提供</b><div class="meta"><span>约 2 小时</span><span>学习日 94</span></div><p class="detail">跑：发布 API 并调用一次。部署以看清组成部分为主，不要求搭生产环境。说清：平台和自己写代码的取舍。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p6" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">6</div><h2>Agent 质量保障：Langfuse</h2><span class="rg">第 75–79 课 · 5 天</span></div><p class="stage-desc">仓库：langfuse/langfuse</p><ul class="ls"><li style="--c:#0f766e"><em>第 75 课</em><div><b>调用记录与执行链路 trace</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 95</span></div><p class="detail">跑：给一个小 Agent 接上记录，查看一次请求经过了哪些步骤。对照：第 37 课。</p></div></li><li style="--c:#0f766e"><em>第 76 课</em><div><b>Token 用量与成本</b><div class="meta"><span>约 1.5 小时</span><span>学习日 96</span></div><p class="detail">跑：查看每次调用的用量。练：比较提示词变长后用量怎样变。</p></div></li><li style="--c:#0f766e"><em>第 77 课</em><div><b>提示词版本</b><div class="meta"><span>约 1.5 小时</span><span>学习日 97</span></div><p class="detail">跑：保存两个版本的提示词并切换。对照：第 9 课的回归。</p></div></li><li style="--c:#0f766e"><em>第 78 课</em><div><b>数据集与评估</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 98</span></div><p class="detail">跑：建一个小数据集，检查分组、指标、图种是否正确。对照：第 34 课。</p></div></li><li style="--c:#0f766e"><em>第 79 课</em><div><b>错误分析与综合：每次执行留下记录，找出失败原因</b><div class="meta"><span>约 2 小时</span><span>学习日 99</span></div><p class="detail">练：故意制造理解错、查询错、配置错，沿链路判断错在哪一步。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p7" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">7</div><h2>MCP 进阶：FastMCP</h2><span class="rg">第 80–83 课 · 4 天</span></div><p class="stage-desc">仓库：PrefectHQ/fastmcp</p><ul class="ls"><li style="--c:#0f766e"><em>第 80 课</em><div><b>快速创建 MCP Server</b><div class="meta"><span>约 1.5 小时</span><span>学习日 100</span></div><p class="detail">跑：用 FastMCP 写一个最小服务端。截图里这一项只看到「快速创建 MCP Server」，其余要点以后按仓库实际内容补。</p></div></li><li style="--c:#0f766e"><em>第 81 课</em><div><b>对照官方 SDK：FastMCP 替你做了什么</b><div class="meta"><span>约 1.5 小时</span><span>学习日 101</span></div><p class="detail">读：同样的工具在两种写法里各要写多少。</p></div></li><li style="--c:#0f766e"><em>第 82 课</em><div><b>修改工具，观察参数校验失败</b><div class="meta"><span>约 1.5 小时</span><span>学习日 102</span></div><p class="detail">练：改参数和返回值，故意传错，看报错。</p></div></li><li style="--c:#0f766e"><em>第 83 课</em><div><b>组合与取舍：接到前面的客户端，比较两种写法</b><div class="meta"><span>约 1.5 小时</span><span>学习日 103</span></div><p class="detail">练：用之前的客户端调用 FastMCP 服务端。说清：什么时候用官方 SDK，什么时候用 FastMCP。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p8" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">8</div><h2>RAG：LlamaIndex</h2><span class="rg">第 84–88 课 · 5 天</span></div><p class="stage-desc">仓库：run-llama/llama_index</p><ul class="ls"><li style="--c:#0f766e"><em>第 84 课</em><div><b>文档解析：不同格式的资料怎样读进来</b><div class="meta"><span>约 1.5 小时</span><span>学习日 104</span></div><p class="detail">跑：读取虚构的字段说明文档。对照：第 16 课。</p></div></li><li style="--c:#0f766e"><em>第 85 课</em><div><b>切分：片段大小怎样影响检索</b><div class="meta"><span>约 1.5 小时</span><span>学习日 105</span></div><p class="detail">练：改片段大小和重叠，看同一问题检索到的内容怎样变。</p></div></li><li style="--c:#0f766e"><em>第 86 课</em><div><b>向量检索</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 106</span></div><p class="detail">跑：建立索引并查询。看失败：问题换一种说法时检索不到。</p></div></li><li style="--c:#0f766e"><em>第 87 课</em><div><b>混合检索：关键词和向量一起用</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 107</span></div><p class="detail">练：比较只用向量、只用关键词、两者结合的结果。</p></div></li><li style="--c:#0f766e"><em>第 88 课</em><div><b>知识增强与综合：把检索到的口径交给模型</b><div class="meta"><span>约 2 小时</span><span>学习日 108</span></div><p class="detail">练：回答指标口径问题时带上检索片段。说清：什么资料该检索，什么数据该直接查询。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p9" style="--c:#0f766e;--bg:#ecfdf8"><div class="sh"><div class="no">9</div><h2>多模型网关：LiteLLM</h2><span class="rg">第 89–92 课 · 4 天</span></div><p class="stage-desc">仓库：BerriAI/litellm</p><ul class="ls"><li style="--c:#0f766e"><em>第 89 课</em><div><b>统一模型接口：换模型不改调用代码</b><div class="meta"><span>约 1.5 小时</span><span>学习日 109</span></div><p class="detail">跑：用同一种写法调用一个模型。没有多个模型密钥时，用本地教学接口或一个可用模型。</p></div></li><li style="--c:#0f766e"><em>第 90 课</em><div><b>模型路由：按规则选择模型</b><div class="meta"><span>约 1.5 小时</span><span>学习日 110</span></div><p class="detail">练：配置简单请求和复杂请求走不同模型。</p></div></li><li style="--c:#0f766e"><em>第 91 课</em><div><b>成本统计</b><div class="meta"><span>约 1.5 小时</span><span>学习日 111</span></div><p class="detail">跑：记录每次调用的用量和费用。</p></div></li><li style="--c:#0f766e"><em>第 92 课</em><div><b>故障切换与综合取舍</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 112</span></div><p class="detail">练：让首选模型失败，看是否切到备用。说清：网关带来的方便和新增的一层。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p10" style="--c:#0369a1;--bg:#eef7fc"><div class="sh"><div class="no">10</div><h2>smolagents</h2><span class="rg">第 93–94 课 · 2 天</span></div><p class="stage-desc">仓库：huggingface/smolagents</p><ul class="ls"><li style="--c:#0369a1"><em>第 93 课</em><div><b>smolagents（一）：用代码行动的 Agent 循环</b><div class="meta"><span>约 1.5 小时</span><span>学习日 113</span></div><p class="detail">读：CodeAgent 的循环怎样让模型写出一段代码，再执行这段代码。跑：venv + pip 安装，运行一个只做简单计算的最小 Agent，打印每一步。改：换一个任务描述，看它写出的代码怎样变。看失败：让任务需要一个它没有的工具，看报错和它下一步怎样做。对照：数据可视化助手的循环是调用事先写好的工具，不执行模型写出的代码。</p></div></li><li style="--c:#0369a1"><em>第 94 课</em><div><b>smolagents（二）：代码执行与固定 JSON 配置的取舍</b><div class="meta"><span>约 1.5 小时</span><span>学习日 114</span></div><p class="detail">读：执行模型写出的代码时，允许范围怎样限制。跑：给它一个查询入组人数的工具，让它算出结果。改：把允许使用的工具收窄到只剩一个，再跑一次。看失败：代码出错、或者想用没被允许的操作时怎样停下来。对照：助手用固定字段 metric、grouping、chart_type 生成图表配置，说清为什么这里用固定字段比执行代码更稳。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p11" style="--c:#0369a1;--bg:#eef7fc"><div class="sh"><div class="no">11</div><h2>PydanticAI</h2><span class="rg">第 95–96 课 · 2 天</span></div><p class="stage-desc">仓库：pydantic/pydantic-ai</p><ul class="ls"><li style="--c:#0369a1"><em>第 95 课</em><div><b>PydanticAI（一）：类型化 Agent 与依赖</b><div class="meta"><span>约 1.5 小时</span><span>学习日 115</span></div><p class="detail">读：Agent 怎样声明输出类型和依赖。跑：venv + pip 安装，让 Agent 返回带类型的结果。改：给输出类型加一个字段，看结果怎样变。看失败：模型给出的字段类型不对时会发生什么。对照：助手把提示词分析成 metric、grouping、chart_type 这一步。</p></div></li><li style="--c:#0369a1"><em>第 96 课</em><div><b>PydanticAI（二）：输出校验失败时怎样处理</b><div class="meta"><span>约 1.5 小时</span><span>学习日 116</span></div><p class="detail">读：输出校验不通过后怎样重试，重试几次后停止。跑：要求返回图表分析结果。改：把允许的 chart_type 限定为几种，再要求一个不支持的图种。看失败：校验一直不通过时的报错和重试次数。对照：助手的中间格式校验，以及第 8 课（下）的解析失败处理。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p12" style="--c:#0369a1;--bg:#eef7fc"><div class="sh"><div class="no">12</div><h2>Instructor</h2><span class="rg">第 97–98 课 · 2 天</span></div><p class="stage-desc">仓库：567-labs/instructor</p><ul class="ls"><li style="--c:#0369a1"><em>第 97 课</em><div><b>Instructor（一）：结构化输出</b><div class="meta"><span>约 1.5 小时</span><span>学习日 117</span></div><p class="detail">读：它怎样在模型调用外面加上结构定义和校验。跑：venv + pip 安装，把一句提示词变成固定字段。改：改字段定义，看返回结果怎样变。看失败：字段缺失或类型不对时的报错。对照：助手的提示词分析结果。</p></div></li><li style="--c:#0369a1"><em>第 98 课</em><div><b>Instructor（二）：校验失败后的重试</b><div class="meta"><span>约 1.5 小时</span><span>学习日 118</span></div><p class="detail">读：校验失败后，错误信息怎样交回模型再试一次。跑：接到 metric、grouping、chart_type。改：调小最大重试次数。看失败：重试用完后的失败提示。对照：助手拿到不合法结果时，是重试、提示用户，还是停止。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p13" style="--c:#0369a1;--bg:#eef7fc"><div class="sh"><div class="no">13</div><h2>Mem0</h2><span class="rg">第 99–100 课 · 2 天</span></div><p class="stage-desc">仓库：mem0ai/mem0</p><ul class="ls"><li style="--c:#0369a1"><em>第 99 课</em><div><b>Mem0（一）：记忆的写入与召回</b><div class="meta"><span>约 1.5 小时</span><span>学习日 119</span></div><p class="detail">读：一条记忆怎样写入、怎样按问题召回。跑：venv + pip 安装，写入一条偏好，例如「默认用柱状图」，再提问把它召回。改：换一种问法，看还能不能召回。看失败：问法和记忆差得远时召回不到。对照：第 24 课（下）的长期记忆，以及助手要不要记住用户偏好。</p></div></li><li style="--c:#0369a1"><em>第 100 课</em><div><b>Mem0（二）：多轮改图时记住上一张图，以及记错的情况</b><div class="meta"><span>约 1.5 小时</span><span>学习日 120</span></div><p class="detail">读：记忆怎样更新和删除。跑：先画一张图，再说「改成折线图」。改：更新偏好后再提问。看失败：旧记忆没有更新，干扰了新请求。对照：助手第 25 课的多轮状态，分清哪些该放在当前会话里，哪些该长期保存。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p14" style="--c:#0369a1;--bg:#eef7fc"><div class="sh"><div class="no">14</div><h2>browser-use</h2><span class="rg">第 101–102 课 · 2 天</span></div><p class="stage-desc">仓库：browser-use/browser-use</p><ul class="ls"><li style="--c:#0369a1"><em>第 101 课</em><div><b>browser-use（一）：Agent 怎样操作浏览器</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 121</span></div><p class="detail">读：它怎样读取页面上的元素，再决定点击或输入。跑：venv + pip 安装，打开一个本地页面并读取内容。改：换一个要找的内容，看它的操作步骤。看失败：页面上没有目标内容时怎样表现。对照：助手通过接口取数，不需要操作页面。</p></div></li><li style="--c:#0369a1"><em>第 102 课</em><div><b>browser-use（二）：失败案例与适用边界</b><div class="meta"><span>约 1.5 小时</span><span>学习日 122</span></div><p class="detail">读：操作失败后怎样重试和停止。跑：重复上一次任务并记录步骤。改：改动本地页面的结构后再跑。看失败：页面变化、找不到元素。对照：说清助手什么时候不需要操作浏览器，什么时候页面操作才有用。</p></div></li></ul></div><div class="stage" data-anchor="1" id="c-p15" style="--c:#0369a1;--bg:#eef7fc"><div class="sh"><div class="no">15</div><h2>Vercel AI SDK</h2><span class="rg">第 103–104 课 · 2 天</span></div><p class="stage-desc">仓库：vercel/ai</p><ul class="ls"><li style="--c:#0369a1"><em>第 103 课</em><div><b>Vercel AI SDK（一）：把流式输出接到页面</b><div class="meta"><span>约 1.5–2 小时</span><span>学习日 123</span></div><p class="detail">用 TypeScript。读：服务端怎样把模型输出一段段发给页面。跑：按仓库示例启动，让页面逐段显示回答。改：改提示词，看页面显示怎样变。看失败：请求出错或中途断开时，页面怎样提示。对照：助手的回答和图表说明怎样显示给用户。</p></div></li><li style="--c:#0369a1"><em>第 104 课</em><div><b>Vercel AI SDK（二）：工具调用结果接到 ECharts 页面，并整理对照清单</b><div class="meta"><span>约 2 小时</span><span>学习日 124</span></div><p class="detail">读：页面怎样拿到工具调用的结果。跑：让页面收到一份图表配置。改：换一种图种，看页面交给 ECharts 的配置怎样变。看失败：配置字段缺失时页面怎样处理。对照：助手页面接入 ECharts 的做法。最后把这六个项目里值得用到助手上的做法整理成清单。</p></div></li></ul></div><div class="foot" data-anchor="1" id="c-total"><b>总长度：</b>主干 60 个学习日，GitHub 深度学习 64 个学习日，共 124 个学习日。每天一节；拆开的课每天只学其中一节。</div>
+<section class="tab-panel" role="tabpanel" id="panel-catalog" data-outline-panel="catalog" hidden>
+<div class="book-toc">
+<h2 class="book-title" data-anchor="1" id="c-top"><span>目录</span></h2>
+<div class="book-cols">
+<div class="book-group">
+<h3 class="book-part" data-anchor="1" id="c-main">主干课程<span class="bp-sub">第 1–40 课</span></h3>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-1"><span class="bc-no">第一阶段</span><span class="bc-name">基础与整体框架</span></h4>
+<ol class="book-list">
+<li><a class="bk-link" href="#/course/lesson-01"><span class="bk-no">第 1 课</span><span class="bk-name">什么是 Agent</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-02"><span class="bk-no">第 2 课</span><span class="bk-name">Agent 开发的能力地图</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-03-a"><span class="bk-no">第 3 课（上）</span><span class="bk-name">Python 起步：独立运行环境、列表和字典、从 CSV 读数据</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-03-b"><span class="bk-no">第 3 课（中）</span><span class="bk-name">Python 起步：函数、返回值和打印、类型标注、筛选和默认参数</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-03-c"><span class="bk-no">第 3 课（下）</span><span class="bk-name">Python 起步：拆成模块，加上方案取舍、常见工程坑和动手作业</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-04-a"><span class="bk-no">第 4 课（上）</span><span class="bk-name">大模型基础：token、上下文窗口、回答是一个 token 一个 token 生成的</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-04-b"><span class="bk-no">第 4 课（下）</span><span class="bk-name">大模型基础：采样参数、幻觉，以及方案取舍、常见工程坑和动手作业</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-05-a"><span class="bk-no">第 5 课（上）</span><span class="bk-name">第一次调用模型 API：请求怎样发出、消息角色、响应结构</span></a></li>
+<li><a class="bk-link" href="#/course/lesson-05-b"><span class="bk-no">第 5 课（下）</span><span class="bk-name">第一次调用模型 API：流式输出、用量统计，以及方案取舍、常见工程坑和动手作业</span></a></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-2"><span class="bc-no">第二阶段</span><span class="bc-name">提示词与结构化输出</span></h4>
+<ol class="book-list">
+<li><a class="bk-link" href="#/course/lesson-06"><span class="bk-no">第 6 课</span><span class="bk-name">提示词设计</span></a></li>
+<li><span class="bk-item"><span class="bk-no">第 7 课（上）</span><span class="bk-name">少样本示例：选几条、怎么排、示例和约束冲突时怎么办</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 7 课（下）</span><span class="bk-name">推理步骤的组织：写不写步骤、写到什么粒度、步骤写错会怎样</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 8 课（上）</span><span class="bk-name">结构化输出：用 JSON Schema 约定 metric、grouping、chart_type</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 8 课（下）</span><span class="bk-name">字段校验与解析失败的处理：字段缺失、类型不对、JSON 不完整</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 9 课</span><span class="bk-name">提示词版本管理与回归</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-3"><span class="bc-no">第三阶段</span><span class="bc-name">工具调用与 Agent 循环</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 10 课</span><span class="bk-name">工具调用原理：工具描述、参数 Schema、模型怎样决定调用</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 11 课</span><span class="bk-name">工具设计：命名、描述、参数、返回值与错误信息</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 12 课（上）</span><span class="bk-name">手写 Agent 循环：一次调用、执行工具、把结果回填给模型</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 12 课（下）</span><span class="bk-name">让循环继续：多轮调用、什么时候停、循环接到数据可视化助手</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 13 课</span><span class="bk-name">ReAct：推理与行动交替，与其他循环写法的取舍</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 14 课</span><span class="bk-name">并行调用与多工具协作</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 15 课（上）</span><span class="bk-name">错误处理：超时与重试</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 15 课（下）</span><span class="bk-name">错误处理：参数错误、工具报错与停止条件</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-4"><span class="bc-no">第四阶段</span><span class="bc-name">RAG 与数据查询</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 16 课</span><span class="bk-name">RAG 检索增强生成的整体链路</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 17 课（上）</span><span class="bk-name">文档切分：字段说明和口径文档怎样切成片段</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 17 课（下）</span><span class="bk-name">向量表示与向量检索</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 18 课（上）</span><span class="bk-name">检索质量：重排、召回评估与引用</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 18 课（下）</span><span class="bk-name">幻觉的来源、降低幻觉的常见办法与取舍</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 19 课（上）</span><span class="bk-name">Text-to-SQL：让模型根据数据库结构生成查询</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 19 课（下）</span><span class="bk-name">生成查询的校验与幻觉风险：只读、字段存在、结果核对</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 20 课</span><span class="bk-name">指标口径：让回答遵循业务定义</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 21 课</span><span class="bk-name">数据权限与查询安全</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-5"><span class="bc-no">第五阶段</span><span class="bc-name">上下文工程与记忆</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 22 课</span><span class="bk-name">上下文组装：系统指令、历史、检索结果、工具结果的组织</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 23 课（上）</span><span class="bk-name">上下文裁剪：超出窗口时先丢什么</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 23 课（下）</span><span class="bk-name">上下文压缩与摘要：做法与取舍</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 24 课（上）</span><span class="bk-name">短期记忆：一轮任务之内记住什么</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 24 课（下）</span><span class="bk-name">长期记忆：跨会话保存、召回与更新</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 25 课</span><span class="bk-name">多轮对话的状态管理：用户说「改成折线图」时接着上一张图改</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-6"><span class="bc-no">第六阶段</span><span class="bc-name">规划、工作流与框架</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 26 课</span><span class="bk-name">规划与任务拆解</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 27 课</span><span class="bk-name">反思与自我纠错</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 28 课</span><span class="bk-name">工作流与 Agent 的结合：哪些步骤固定，哪些交给模型</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 29 课</span><span class="bk-name">LangGraph 基础：状态、节点、边</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 30 课</span><span class="bk-name">用框架组织带分支和循环的流程；自写循环与使用框架的取舍</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-7"><span class="bc-no">第七阶段</span><span class="bc-name">多智能体与协议</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 31 课（上）</span><span class="bk-name">多智能体协作：分工、交接与结果汇总</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 31 课（下）</span><span class="bk-name">多智能体冲突：结果矛盾、重复劳动、责任不清，以及协调办法</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 32 课（上）</span><span class="bk-name">MCP：服务端、客户端与工具暴露</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 32 课（下）</span><span class="bk-name">直接集成工具与通过 MCP 接入的取舍</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 33 课</span><span class="bk-name">多智能体的成本与适用边界</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-8"><span class="bc-no">第八阶段</span><span class="bc-name">评估、安全与上线</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 34 课</span><span class="bk-name">评测集：如何构造问题与评判标准</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 35 课</span><span class="bk-name">过程评估与错误归因</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 36 课（上）</span><span class="bk-name">安全：提示词注入</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 36 课（下）</span><span class="bk-name">安全：越权取数与越权操作</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 37 课（上）</span><span class="bk-name">可观测性：日志与链路追踪，看清为什么画出这张图</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 37 课（下）</span><span class="bk-name">token 用量与成本</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 38 课（上）</span><span class="bk-name">部署与接入：把助手做成服务和接口</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 38 课（下）</span><span class="bk-name">页面接入 ECharts，以及从演示到可用系统要补的稳定性、成本与评估</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-stage-9"><span class="bc-no">第九阶段</span><span class="bc-name">综合项目</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 39 课（上）</span><span class="bk-name">完成数据可视化助手：接通「理解提示词 → 取数 → 出图」主路径</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 39 课（中）</span><span class="bk-name">完成数据可视化助手：补上校验、失败处理和多轮改图</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 39 课（下）</span><span class="bk-name">完成数据可视化助手：补上回归、权限和日志，记录工程问题</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 40 课</span><span class="bk-name">项目复盘：架构、方案取舍、效果、局限与工程坑汇总</span></span></li>
+</ol></div>
+</div>
+<div class="book-group">
+<h3 class="book-part" data-anchor="1" id="c-gh">GitHub 精品项目深度学习<span class="bp-sub">第 41–104 课</span></h3>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p1"><span class="bc-no">一、</span><span class="bc-name">Agent 核心：OpenAI Agents SDK</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 41 课</span><span class="bk-name">装好 SDK，看懂一个 Agent 由哪些部分组成</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 42 课</span><span class="bk-name">运行循环：模型、工具、再回到模型</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 43 课</span><span class="bk-name">函数调用与工具：参数 Schema 怎样生成，参数错了会怎样</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 44 课</span><span class="bk-name">结构化结果：让 Agent 返回固定字段</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 45 课</span><span class="bk-name">任务交接 handoff：什么时候交给另一个 Agent</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 46 课</span><span class="bk-name">安全检查 guardrails：输入和输出检查</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 47 课</span><span class="bk-name">会话 sessions：多轮对话怎样接上上一轮</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 48 课</span><span class="bk-name">MCP 工具接入与链路追踪 tracing</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 49 课</span><span class="bk-name">综合练习：自然语言请求 → 调用工具 → 结构化结果，并整理取舍</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p2"><span class="bc-no">二、</span><span class="bc-name">Agent 编排：LangGraph</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 50 课</span><span class="bk-name">状态、节点、边：把助手流程画成一张图</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 51 课</span><span class="bk-name">条件路由：校验不通过时走哪条边</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 52 课</span><span class="bk-name">循环与停止：重做几次后必须停</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 53 课</span><span class="bk-name">检查点 checkpoint：中断后从哪里恢复</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 54 课</span><span class="bk-name">人工确认 human-in-the-loop：流程停下来等人决定</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 55 课</span><span class="bk-name">失败重试与流式执行</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 56 课</span><span class="bk-name">综合练习与取舍：LangGraph 和自写循环、OpenAI Agents SDK 的分工</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p3"><span class="bc-no">三、</span><span class="bc-name">MCP 官方 SDK</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 57 课</span><span class="bk-name">MCP 是什么：客户端、服务端，工具、资源、提示词</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 58 课</span><span class="bk-name">用 stdio 写最小服务端和客户端</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 59 课</span><span class="bk-name">工具参数 Schema 与校验</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 60 课</span><span class="bk-name">资源与提示词</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 61 课</span><span class="bk-name">Streamable HTTP：从本机进程换成网络访问</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 62 课</span><span class="bk-name">远程授权 OAuth：它解决什么问题</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 63 课</span><span class="bk-name">实战（一）：MCP Server 提供文件读取和数据库查询</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 64 课</span><span class="bk-name">实战（二）：任务执行、任务状态查询，以及整体检查</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p4"><span class="bc-no">四、</span><span class="bc-name">自动化工作流：n8n</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 65 课</span><span class="bk-name">认识 n8n：本地启动、触发器与工作流</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 66 课</span><span class="bk-name">Webhook 与 HTTP 请求节点</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 67 课</span><span class="bk-name">AI Agent 节点：模型在流程里怎样调用工具</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 68 课</span><span class="bk-name">异常流程与人工确认</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 69 课</span><span class="bk-name">综合练习：提交任务 → 自动触发 Agent → 调用 MCP 工具 → 发出执行报告</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p5"><span class="bc-no">五、</span><span class="bc-name">AI 产品平台化：Dify</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 70 课</span><span class="bk-name">认识 Dify：创建应用，看它由哪些部分组成</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 71 课</span><span class="bk-name">可视化工作流：节点怎样组织一次请求</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 72 课</span><span class="bk-name">RAG 知识库</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 73 课</span><span class="bk-name">模型管理与工具管理</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 74 课</span><span class="bk-name">API 发布与部署：页面和接口怎样同时提供</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p6"><span class="bc-no">六、</span><span class="bc-name">Agent 质量保障：Langfuse</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 75 课</span><span class="bk-name">调用记录与执行链路 trace</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 76 课</span><span class="bk-name">Token 用量与成本</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 77 课</span><span class="bk-name">提示词版本</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 78 课</span><span class="bk-name">数据集与评估</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 79 课</span><span class="bk-name">错误分析与综合：每次执行留下记录，找出失败原因</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p7"><span class="bc-no">七、</span><span class="bc-name">MCP 进阶：FastMCP</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 80 课</span><span class="bk-name">快速创建 MCP Server</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 81 课</span><span class="bk-name">对照官方 SDK：FastMCP 替你做了什么</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 82 课</span><span class="bk-name">修改工具，观察参数校验失败</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 83 课</span><span class="bk-name">组合与取舍：接到前面的客户端，比较两种写法</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p8"><span class="bc-no">八、</span><span class="bc-name">RAG：LlamaIndex</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 84 课</span><span class="bk-name">文档解析：不同格式的资料怎样读进来</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 85 课</span><span class="bk-name">切分：片段大小怎样影响检索</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 86 课</span><span class="bk-name">向量检索</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 87 课</span><span class="bk-name">混合检索：关键词和向量一起用</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 88 课</span><span class="bk-name">知识增强与综合：把检索到的口径交给模型</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p9"><span class="bc-no">九、</span><span class="bc-name">多模型网关：LiteLLM</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 89 课</span><span class="bk-name">统一模型接口：换模型不改调用代码</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 90 课</span><span class="bk-name">模型路由：按规则选择模型</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 91 课</span><span class="bk-name">成本统计</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 92 课</span><span class="bk-name">故障切换与综合取舍</span></span></li>
+</ol></div>
+</div><div class="book-group">
+<h3 class="book-part" data-anchor="1" id="c-final">其他优秀的 AI Agent 实战项目<span class="bp-sub">第 93–104 课</span></h3>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p10"><span class="bc-no">十、</span><span class="bc-name">smolagents</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 93 课</span><span class="bk-name">smolagents（一）：用代码行动的 Agent 循环</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 94 课</span><span class="bk-name">smolagents（二）：代码执行与固定 JSON 配置的取舍</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p11"><span class="bc-no">十一、</span><span class="bc-name">PydanticAI</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 95 课</span><span class="bk-name">PydanticAI（一）：类型化 Agent 与依赖</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 96 课</span><span class="bk-name">PydanticAI（二）：输出校验失败时怎样处理</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p12"><span class="bc-no">十二、</span><span class="bc-name">Instructor</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 97 课</span><span class="bk-name">Instructor（一）：结构化输出</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 98 课</span><span class="bk-name">Instructor（二）：校验失败后的重试</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p13"><span class="bc-no">十三、</span><span class="bc-name">Mem0</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 99 课</span><span class="bk-name">Mem0（一）：记忆的写入与召回</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 100 课</span><span class="bk-name">Mem0（二）：多轮改图时记住上一张图，以及记错的情况</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p14"><span class="bc-no">十四、</span><span class="bc-name">browser-use</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 101 课</span><span class="bk-name">browser-use（一）：Agent 怎样操作浏览器</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 102 课</span><span class="bk-name">browser-use（二）：失败案例与适用边界</span></span></li>
+</ol></div>
+<div class="book-chapter">
+<h4 class="book-chapter-title" data-anchor="1" id="c-p15"><span class="bc-no">十五、</span><span class="bc-name">Vercel AI SDK</span></h4>
+<ol class="book-list">
+<li><span class="bk-item"><span class="bk-no">第 103 课</span><span class="bk-name">Vercel AI SDK（一）：把流式输出接到页面</span></span></li>
+<li><span class="bk-item"><span class="bk-no">第 104 课</span><span class="bk-name">Vercel AI SDK（二）：工具调用结果接到 ECharts 页面，并整理对照清单</span></span></li>
+</ol></div>
+</div>
+</div>
+<p class="book-foot" data-anchor="1" id="c-total">主干 60 个学习日，GitHub 深度学习 64 个学习日，共 124 个学习日。每天一节，拆开的课每天只学其中一节。</p>
+</div>
 </section>
 <div class="end"><span>Agent 开发课 · 课程大纲</span><span>共 124 个学习日</span></div>
 </div>

@@ -2037,3 +2037,389 @@
 }
 
 .course-doc .stats { margin-top: 18px; }
+
+/* ---------- 课程大纲：大纲 / 目录 切换（放在「本页导航」标题旁） ---------- */
+.ol-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #ece5d7;
+  border: 1px solid #e0d7c5;
+}
+.ol-switch button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  min-height: 30px;
+  padding: 3px 13px;
+  border-radius: 999px;
+  background: transparent;
+  color: #5b564c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ol-switch button:hover {
+  color: var(--navy);
+}
+.ol-switch button[aria-selected="true"] {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 2px 6px -2px rgba(16, 26, 51, 0.45);
+}
+.ol-switch button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.toc-bar-line {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 6px 8px 6px 8px;
+  border: 1px solid var(--rule-soft);
+  border-radius: 14px;
+  background: rgba(251, 248, 242, 0.96);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 24px -20px rgba(28, 25, 21, 0.5);
+}
+.toc-bar-line .toc-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 38px;
+  padding: 2px 6px 2px 2px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.toc-bar-line .ol-switch {
+  align-self: center;
+}
+.toc-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0 4px 8px 10px;
+  border-bottom: 2px solid var(--rule);
+}
+.toc-side-head .toc-title {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+.toc-side-head .ol-switch button {
+  min-height: 26px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+
+/* ---------- 课程大纲：大纲页签恢复原来的左右分栏卡片 ---------- */
+.course-outline .tab-panel[hidden] {
+  display: none !important;
+}
+.course-outline .part {
+  margin: 30px 0 0;
+}
+.course-outline .part h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+.course-outline .part.sub h2 {
+  font-size: 19px;
+}
+.course-outline .part p {
+  margin: 6px 0 0;
+  color: #5b6575;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.course-outline .part + .stage {
+  margin-top: 14px;
+}
+.course-outline .sh .repo {
+  display: block;
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #6b7486;
+  word-break: break-all;
+}
+.course-outline ul.ls li {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+.course-outline .body > .foot {
+  display: block;
+}
+
+/* ---------- 课程大纲：目录页签，书本目录式排版 ---------- */
+.course-outline .book-toc {
+  margin-top: 26px;
+  padding: 34px 8px 10px;
+  background: #fffdf9;
+  border: 1px solid #ece7dc;
+  border-radius: 18px;
+  color: #1f2430;
+}
+.course-outline .book-title {
+  margin: 0 0 26px;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 30px;
+  color: #1d2433;
+  line-height: 1.2;
+}
+.course-outline .book-title span {
+  display: inline-block;
+  letter-spacing: 1.1em;
+  padding-left: 1.1em;
+}
+.course-outline .book-cols {
+  padding: 0 18px;
+}
+.course-outline .book-group + .book-group {
+  margin-top: 26px;
+}
+.course-outline .book-part {
+  margin: 0 0 14px;
+  padding: 0 0 8px;
+  border-bottom: 1.5px solid #2a3142;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.4;
+  color: #1d2433;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.course-outline .book-part .bp-sub {
+  margin-left: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7a7468;
+  letter-spacing: 0.04em;
+}
+.course-outline .book-chapter {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 18px;
+}
+.course-outline .book-chapter-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1d2433;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.course-outline .book-chapter-title .bc-no {
+  flex: none;
+}
+.course-outline .book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2em;
+}
+.course-outline .book-list li {
+  margin: 0;
+  padding: 0;
+}
+.course-outline .bk-item,
+.course-outline .bk-link {
+  display: grid;
+  grid-template-columns: 6.6em minmax(0, 1fr);
+  gap: 0 6px;
+  padding: 3px 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #2c3140;
+}
+.course-outline .bk-no {
+  color: #4a5060;
+  white-space: nowrap;
+}
+.course-outline .bk-link {
+  text-decoration: none;
+  color: #1d2f5c;
+  border-radius: 6px;
+}
+.course-outline .bk-link .bk-no {
+  color: #1d2f5c;
+  font-weight: 600;
+}
+.course-outline .bk-link .bk-name {
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 47, 92, 0.28);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.course-outline .bk-link:hover .bk-name {
+  text-decoration-color: #1d2f5c;
+}
+.course-outline .bk-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.course-outline .book-foot {
+  margin: 10px 18px 18px;
+  padding-top: 14px;
+  border-top: 1px solid #ece7dc;
+  color: #6b665c;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+@container (min-width: 600px) {
+  .course-outline .sh .repo {
+    margin-top: 10px;
+  }
+}
+
+@container (min-width: 760px) {
+  .course-outline .book-toc {
+    padding: 44px 20px 14px;
+  }
+  .course-outline .book-title {
+    font-size: 34px;
+    margin-bottom: 34px;
+  }
+  .course-outline .book-cols {
+    columns: 2;
+    column-gap: 56px;
+    column-rule: 1px solid #f0ebe1;
+    padding: 0 24px;
+  }
+  .course-outline .book-group + .book-group {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .course-outline .book-toc {
+    padding: 26px 0 6px;
+    border-radius: 16px;
+  }
+  .course-outline .book-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .course-outline .book-cols {
+    padding: 0 14px;
+  }
+  .course-outline .book-list {
+    padding-left: 1.2em;
+  }
+  .course-outline .bk-item,
+  .course-outline .bk-link {
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    font-size: 14.5px;
+  }
+  .course-outline .book-foot {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+  .course-outline ul.ls li {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+}
+
+/* 手机：切换按钮紧跟「本页导航」标签 */
+.toc-bar-line .toc-toggle {
+  display: contents;
+}
+.toc-bar-line .toc-toggle-label {
+  order: 1;
+  align-self: center;
+  cursor: pointer;
+}
+.toc-bar-line .ol-switch {
+  order: 2;
+}
+.toc-bar-line .toc-current {
+  order: 3;
+  align-self: center;
+  cursor: pointer;
+}
+.toc-bar-line .toc-caret {
+  order: 4;
+  align-self: center;
+  margin-right: 6px;
+  cursor: pointer;
+}
+.toc-bar-line .toc-toggle:focus-visible .toc-toggle-label {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* 大纲页签：阶段卡片在页签面板内，补上原来直接子元素才生效的卡片样式 */
+.course-outline .part {
+  display: block;
+  padding: 0;
+  border-bottom: 0;
+  gap: 0;
+}
+.course-outline .tab-panel .stage {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #ece7dc;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.course-outline .part + .stage {
+  margin-top: 14px;
+}
+@container (min-width: 600px) {
+  .course-outline .tab-panel .stage {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+}
+
+/* 书本目录：分组标题不要被多列布局拉成整块 */
+.course-outline .book-group {
+  display: contents;
+}
+.course-outline .book-part .bp-sub {
+  white-space: nowrap;
+}
+.course-outline .book-toc,
+.course-outline .book-toc * {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.course-outline .sh .repo {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* 书本目录：课号范围放不下时整段换到下一行，标题本身不拆开 */
+.course-outline .book-part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.course-outline .book-part .bp-sub {
+  margin-left: 0;
+}
