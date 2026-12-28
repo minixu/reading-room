@@ -5,6 +5,28 @@
   },
   "briefings": [
     {
+      "id": "2026-12-28",
+      "date": "2026-12-28",
+      "weekday": "星期一",
+      "title": "AI 前沿简报",
+      "pages": [
+        {
+          "src": "content/briefings/2026-12-28/page-1.png",
+          "width": 1600,
+          "height": 5120,
+          "label": "第 1 版"
+        },
+        {
+          "src": "content/briefings/2026-12-28/page-2.png",
+          "width": 1600,
+          "height": 4052,
+          "label": "第 2 版"
+        }
+      ],
+      "sources": "content/briefings/2026-12-28/sources.md",
+      "html": "content/briefings/2026-12-28/paper.html"
+    },
+    {
       "id": "2026-12-27",
       "date": "2026-12-27",
       "weekday": "星期日",
