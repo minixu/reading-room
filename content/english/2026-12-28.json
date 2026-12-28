@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-28",
+  "date": "2026-12-28",
+  "weekday": "星期一",
+  "day": 5,
+  "title": "第 5 天 · 指标、授权与项目进度",
+  "words": [
+    {
+      "word": "metric",
+      "ipa": "/ˈmetrɪk/",
+      "pos": "n. 名词",
+      "zh": "指标",
+      "note": "用来衡量一件事做得怎么样的数字，比如完成率、访问量，就叫指标。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "key metric",
+          "zh": "关键指标",
+          "ex": "This is a key metric.",
+          "exZh": "这是一个关键指标。",
+          "audio": "content/english/audio/2026-12-28/01-metric-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/01-metric-c1-ex.mp3"
+        },
+        {
+          "en": "performance metric",
+          "zh": "性能指标",
+          "ex": "Check the performance metric.",
+          "exZh": "检查这个性能指标。",
+          "audio": "content/english/audio/2026-12-28/01-metric-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/01-metric-c2-ex.mp3"
+        },
+        {
+          "en": "metric card",
+          "zh": "指标卡片",
+          "ex": "The metric card shows sales.",
+          "exZh": "这个指标卡片显示销售额。",
+          "audio": "content/english/audio/2026-12-28/01-metric-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/01-metric-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/01-metric.mp3"
+    },
+    {
+      "word": "dimension",
+      "ipa": "/dɪˈmenʃən/",
+      "pos": "n. 名词",
+      "zh": "维度",
+      "note": "看数据时用来分组的角度，比如按时间、按地区，就叫维度。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data dimension",
+          "zh": "数据维度",
+          "ex": "Choose a data dimension.",
+          "exZh": "选择一个数据维度。",
+          "audio": "content/english/audio/2026-12-28/02-dimension-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/02-dimension-c1-ex.mp3"
+        },
+        {
+          "en": "time dimension",
+          "zh": "时间维度",
+          "ex": "The time dimension is month.",
+          "exZh": "时间维度是月份。",
+          "audio": "content/english/audio/2026-12-28/02-dimension-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/02-dimension-c2-ex.mp3"
+        },
+        {
+          "en": "dimension value",
+          "zh": "维度值",
+          "ex": "Select a dimension value.",
+          "exZh": "选择一个维度值。",
+          "audio": "content/english/audio/2026-12-28/02-dimension-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/02-dimension-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/02-dimension.mp3"
+    },
+    {
+      "word": "aggregation",
+      "ipa": "/ˌæɡrɪˈɡeɪʃən/",
+      "pos": "n. 名词",
+      "zh": "聚合；汇总",
+      "note": "把很多条数据合成一个结果，比如求和、求平均，就叫聚合。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data aggregation",
+          "zh": "数据聚合",
+          "ex": "This chart uses data aggregation.",
+          "exZh": "这个图表使用数据聚合。",
+          "audio": "content/english/audio/2026-12-28/03-aggregation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/03-aggregation-c1-ex.mp3"
+        },
+        {
+          "en": "aggregation method",
+          "zh": "聚合方式",
+          "ex": "Change the aggregation method.",
+          "exZh": "更改聚合方式。",
+          "audio": "content/english/audio/2026-12-28/03-aggregation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/03-aggregation-c2-ex.mp3"
+        },
+        {
+          "en": "sum aggregation",
+          "zh": "求和聚合",
+          "ex": "Use sum aggregation here.",
+          "exZh": "这里使用求和聚合。",
+          "audio": "content/english/audio/2026-12-28/03-aggregation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/03-aggregation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/03-aggregation.mp3"
+    },
+    {
+      "word": "rendering",
+      "ipa": "/ˈrendərɪŋ/",
+      "pos": "n. 名词",
+      "zh": "渲染",
+      "note": "浏览器把页面或图表画出来、显示在屏幕上，这个过程叫渲染。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart rendering",
+          "zh": "图表渲染",
+          "ex": "Chart rendering is slow.",
+          "exZh": "图表渲染很慢。",
+          "audio": "content/english/audio/2026-12-28/04-rendering-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/04-rendering-c1-ex.mp3"
+        },
+        {
+          "en": "page rendering",
+          "zh": "页面渲染",
+          "ex": "Page rendering is done.",
+          "exZh": "页面渲染完成了。",
+          "audio": "content/english/audio/2026-12-28/04-rendering-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/04-rendering-c2-ex.mp3"
+        },
+        {
+          "en": "rendering issue",
+          "zh": "渲染问题",
+          "ex": "We fixed a rendering issue.",
+          "exZh": "我们修复了一个渲染问题。",
+          "audio": "content/english/audio/2026-12-28/04-rendering-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/04-rendering-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/04-rendering.mp3"
+    },
+    {
+      "word": "authorization",
+      "ipa": "/ˌɔːθərəˈzeɪʃən/",
+      "pos": "n. 名词",
+      "zh": "授权",
+      "note": "确认一个人可以做什么、不可以做什么，就叫授权。它和登录时确认“你是谁”不是同一件事。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "user authorization",
+          "zh": "用户授权",
+          "ex": "Check the user authorization.",
+          "exZh": "检查用户授权。",
+          "audio": "content/english/audio/2026-12-28/05-authorization-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/05-authorization-c1-ex.mp3"
+        },
+        {
+          "en": "authorization rule",
+          "zh": "授权规则",
+          "ex": "This authorization rule is new.",
+          "exZh": "这条授权规则是新的。",
+          "audio": "content/english/audio/2026-12-28/05-authorization-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/05-authorization-c2-ex.mp3"
+        },
+        {
+          "en": "need authorization",
+          "zh": "需要授权",
+          "ex": "This request needs authorization.",
+          "exZh": "这个请求需要授权。",
+          "audio": "content/english/audio/2026-12-28/05-authorization-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/05-authorization-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/05-authorization.mp3"
+    },
+    {
+      "word": "schedule",
+      "ipa": "/ˈskedʒuːl/",
+      "pos": "n. 名词",
+      "zh": "进度计划；日程",
+      "note": "项目里写明每项工作什么时候开始、什么时候结束的安排，就叫进度计划。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project schedule",
+          "zh": "项目进度计划",
+          "ex": "The project schedule is late.",
+          "exZh": "项目进度计划落后了。",
+          "audio": "content/english/audio/2026-12-28/06-schedule-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/06-schedule-c1-ex.mp3"
+        },
+        {
+          "en": "schedule delay",
+          "zh": "进度延误",
+          "ex": "There is a schedule delay.",
+          "exZh": "出现了进度延误。",
+          "audio": "content/english/audio/2026-12-28/06-schedule-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/06-schedule-c2-ex.mp3"
+        },
+        {
+          "en": "update the schedule",
+          "zh": "更新进度计划",
+          "ex": "Please update the schedule.",
+          "exZh": "请更新进度计划。",
+          "audio": "content/english/audio/2026-12-28/06-schedule-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/06-schedule-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/06-schedule.mp3"
+    },
+    {
+      "word": "compliance",
+      "ipa": "/kəmˈplaɪəns/",
+      "pos": "n. 名词",
+      "zh": "合规；符合规定",
+      "note": "做事符合规定、标准或合同要求，就叫合规。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "compliance check",
+          "zh": "合规检查",
+          "ex": "Run a compliance check.",
+          "exZh": "做一次合规检查。",
+          "audio": "content/english/audio/2026-12-28/07-compliance-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/07-compliance-c1-ex.mp3"
+        },
+        {
+          "en": "compliance requirement",
+          "zh": "合规要求",
+          "ex": "This is a compliance requirement.",
+          "exZh": "这是一项合规要求。",
+          "audio": "content/english/audio/2026-12-28/07-compliance-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/07-compliance-c2-ex.mp3"
+        },
+        {
+          "en": "in compliance with",
+          "zh": "符合……",
+          "ex": "The release is in compliance with the rule.",
+          "exZh": "这次发布符合这项规定。",
+          "audio": "content/english/audio/2026-12-28/07-compliance-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/07-compliance-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/07-compliance.mp3"
+    },
+    {
+      "word": "lifecycle",
+      "ipa": "/ˈlaɪfˌsaɪkəl/",
+      "pos": "n. 名词",
+      "zh": "生命周期",
+      "note": "一个项目或产品从开始到结束的全过程，就叫生命周期。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project lifecycle",
+          "zh": "项目生命周期",
+          "ex": "Know the project lifecycle.",
+          "exZh": "了解项目生命周期。",
+          "audio": "content/english/audio/2026-12-28/08-lifecycle-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/08-lifecycle-c1-ex.mp3"
+        },
+        {
+          "en": "product lifecycle",
+          "zh": "产品生命周期",
+          "ex": "The product lifecycle is long.",
+          "exZh": "产品生命周期很长。",
+          "audio": "content/english/audio/2026-12-28/08-lifecycle-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/08-lifecycle-c2-ex.mp3"
+        },
+        {
+          "en": "lifecycle stage",
+          "zh": "生命周期阶段",
+          "ex": "This is a lifecycle stage.",
+          "exZh": "这是一个生命周期阶段。",
+          "audio": "content/english/audio/2026-12-28/08-lifecycle-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/08-lifecycle-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/08-lifecycle.mp3"
+    },
+    {
+      "word": "sponsor",
+      "ipa": "/ˈspɑːnsər/",
+      "pos": "n. 名词",
+      "zh": "发起人；赞助人",
+      "note": "提出并支持一个项目、为项目提供资源的人，常叫项目发起人。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project sponsor",
+          "zh": "项目发起人",
+          "ex": "The project sponsor approved it.",
+          "exZh": "项目发起人批准了它。",
+          "audio": "content/english/audio/2026-12-28/09-sponsor-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/09-sponsor-c1-ex.mp3"
+        },
+        {
+          "en": "sponsor support",
+          "zh": "发起人的支持",
+          "ex": "We need sponsor support.",
+          "exZh": "我们需要发起人的支持。",
+          "audio": "content/english/audio/2026-12-28/09-sponsor-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/09-sponsor-c2-ex.mp3"
+        },
+        {
+          "en": "meet the sponsor",
+          "zh": "会见发起人",
+          "ex": "We will meet the sponsor.",
+          "exZh": "我们将会见发起人。",
+          "audio": "content/english/audio/2026-12-28/09-sponsor-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/09-sponsor-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/09-sponsor.mp3"
+    },
+    {
+      "word": "contract",
+      "ipa": "/ˈkɑːntrækt/",
+      "pos": "n. 名词",
+      "zh": "合同",
+      "note": "双方约定要做什么、怎么付钱的正式文件，就叫合同。采购时经常会签合同。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project contract",
+          "zh": "项目合同",
+          "ex": "Sign the project contract.",
+          "exZh": "签署项目合同。",
+          "audio": "content/english/audio/2026-12-28/10-contract-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-28/10-contract-c1-ex.mp3"
+        },
+        {
+          "en": "contract terms",
+          "zh": "合同条款",
+          "ex": "Read the contract terms.",
+          "exZh": "阅读合同条款。",
+          "audio": "content/english/audio/2026-12-28/10-contract-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-28/10-contract-c2-ex.mp3"
+        },
+        {
+          "en": "contract change",
+          "zh": "合同变更",
+          "ex": "This is a contract change.",
+          "exZh": "这是一次合同变更。",
+          "audio": "content/english/audio/2026-12-28/10-contract-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-28/10-contract-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-28/10-contract.mp3"
+    }
+  ]
+}
