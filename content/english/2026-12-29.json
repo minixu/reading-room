@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-29",
+  "date": "2026-12-29",
+  "weekday": "星期二",
+  "day": 6,
+  "title": "第 6 天 · 数据集、审计与项目组合",
+  "words": [
+    {
+      "word": "dataset",
+      "ipa": "/ˈdeɪtəset/",
+      "pos": "n. 名词",
+      "zh": "数据集",
+      "note": "一组放在一起、用来做图表或看板的数据，就叫数据集。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "source dataset",
+          "zh": "源数据集",
+          "ex": "Open the source dataset.",
+          "exZh": "打开源数据集。",
+          "audio": "content/english/audio/2026-12-29/01-dataset-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/01-dataset-c1-ex.mp3"
+        },
+        {
+          "en": "dataset name",
+          "zh": "数据集名称",
+          "ex": "The dataset name is sales.",
+          "exZh": "这个数据集的名称是 sales。",
+          "audio": "content/english/audio/2026-12-29/01-dataset-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/01-dataset-c2-ex.mp3"
+        },
+        {
+          "en": "refresh the dataset",
+          "zh": "刷新数据集",
+          "ex": "Please refresh the dataset.",
+          "exZh": "请刷新这个数据集。",
+          "audio": "content/english/audio/2026-12-29/01-dataset-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/01-dataset-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/01-dataset.mp3"
+    },
+    {
+      "word": "metadata",
+      "ipa": "/ˈmetədeɪtə/",
+      "pos": "n. 名词",
+      "zh": "元数据",
+      "note": "用来说明数据本身的信息，比如字段名称、更新时间，就叫元数据。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart metadata",
+          "zh": "图表元数据",
+          "ex": "Check the chart metadata.",
+          "exZh": "检查图表元数据。",
+          "audio": "content/english/audio/2026-12-29/02-metadata-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/02-metadata-c1-ex.mp3"
+        },
+        {
+          "en": "metadata field",
+          "zh": "元数据字段",
+          "ex": "Add a metadata field.",
+          "exZh": "添加一个元数据字段。",
+          "audio": "content/english/audio/2026-12-29/02-metadata-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/02-metadata-c2-ex.mp3"
+        },
+        {
+          "en": "update metadata",
+          "zh": "更新元数据",
+          "ex": "Update the metadata first.",
+          "exZh": "先更新元数据。",
+          "audio": "content/english/audio/2026-12-29/02-metadata-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/02-metadata-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/02-metadata.mp3"
+    },
+    {
+      "word": "granularity",
+      "ipa": "/ˌɡrænjəˈlærəti/",
+      "pos": "n. 名词",
+      "zh": "粒度",
+      "note": "数据分得有多细。按天看比按月看更细，粒度就更小。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data granularity",
+          "zh": "数据粒度",
+          "ex": "Choose the data granularity.",
+          "exZh": "选择数据粒度。",
+          "audio": "content/english/audio/2026-12-29/03-granularity-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/03-granularity-c1-ex.mp3"
+        },
+        {
+          "en": "time granularity",
+          "zh": "时间粒度",
+          "ex": "The time granularity is day.",
+          "exZh": "时间粒度是天。",
+          "audio": "content/english/audio/2026-12-29/03-granularity-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/03-granularity-c2-ex.mp3"
+        },
+        {
+          "en": "fine granularity",
+          "zh": "细粒度",
+          "ex": "Use fine granularity here.",
+          "exZh": "这里使用细粒度。",
+          "audio": "content/english/audio/2026-12-29/03-granularity-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/03-granularity-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/03-granularity.mp3"
+    },
+    {
+      "word": "threshold",
+      "ipa": "/ˈθreʃhoʊld/",
+      "pos": "n. 名词",
+      "zh": "阈值；临界值",
+      "note": "事先定好的一条线。数字超过或低于这条线，页面就提醒或改变显示。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "alert threshold",
+          "zh": "告警阈值",
+          "ex": "Set an alert threshold.",
+          "exZh": "设置一个告警阈值。",
+          "audio": "content/english/audio/2026-12-29/04-threshold-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/04-threshold-c1-ex.mp3"
+        },
+        {
+          "en": "above the threshold",
+          "zh": "高于阈值",
+          "ex": "The value is above the threshold.",
+          "exZh": "这个值高于阈值。",
+          "audio": "content/english/audio/2026-12-29/04-threshold-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/04-threshold-c2-ex.mp3"
+        },
+        {
+          "en": "threshold value",
+          "zh": "阈值",
+          "ex": "Change the threshold value.",
+          "exZh": "修改这个阈值。",
+          "audio": "content/english/audio/2026-12-29/04-threshold-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/04-threshold-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/04-threshold.mp3"
+    },
+    {
+      "word": "latency",
+      "ipa": "/ˈleɪtənsi/",
+      "pos": "n. 名词",
+      "zh": "延迟",
+      "note": "从发出请求到看到结果，中间等待的那段时间，就叫延迟。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "network latency",
+          "zh": "网络延迟",
+          "ex": "Network latency is high.",
+          "exZh": "网络延迟很高。",
+          "audio": "content/english/audio/2026-12-29/05-latency-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/05-latency-c1-ex.mp3"
+        },
+        {
+          "en": "low latency",
+          "zh": "低延迟",
+          "ex": "The chart needs low latency.",
+          "exZh": "这个图表需要低延迟。",
+          "audio": "content/english/audio/2026-12-29/05-latency-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/05-latency-c2-ex.mp3"
+        },
+        {
+          "en": "reduce latency",
+          "zh": "降低延迟",
+          "ex": "This change can reduce latency.",
+          "exZh": "这次改动可以降低延迟。",
+          "audio": "content/english/audio/2026-12-29/05-latency-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/05-latency-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/05-latency.mp3"
+    },
+    {
+      "word": "audit",
+      "ipa": "/ˈɔːdɪt/",
+      "pos": "n. 名词",
+      "zh": "审计；审查",
+      "note": "按规则检查项目或工作有没有按规定完成，这种检查叫审计。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "quality audit",
+          "zh": "质量审计",
+          "ex": "We will do a quality audit.",
+          "exZh": "我们会做一次质量审计。",
+          "audio": "content/english/audio/2026-12-29/06-audit-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/06-audit-c1-ex.mp3"
+        },
+        {
+          "en": "audit report",
+          "zh": "审计报告",
+          "ex": "Read the audit report.",
+          "exZh": "阅读这份审计报告。",
+          "audio": "content/english/audio/2026-12-29/06-audit-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/06-audit-c2-ex.mp3"
+        },
+        {
+          "en": "conduct an audit",
+          "zh": "开展审计",
+          "ex": "They conduct an audit each month.",
+          "exZh": "他们每个月开展一次审计。",
+          "audio": "content/english/audio/2026-12-29/06-audit-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/06-audit-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/06-audit.mp3"
+    },
+    {
+      "word": "governance",
+      "ipa": "/ˈɡʌvərnəns/",
+      "pos": "n. 名词",
+      "zh": "治理",
+      "note": "规定项目由谁来决策、按什么规则推进，这套安排叫治理。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project governance",
+          "zh": "项目治理",
+          "ex": "Project governance sets the rules.",
+          "exZh": "项目治理用来定规则。",
+          "audio": "content/english/audio/2026-12-29/07-governance-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/07-governance-c1-ex.mp3"
+        },
+        {
+          "en": "data governance",
+          "zh": "数据治理",
+          "ex": "Data governance keeps data clear.",
+          "exZh": "数据治理让数据保持清楚。",
+          "audio": "content/english/audio/2026-12-29/07-governance-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/07-governance-c2-ex.mp3"
+        },
+        {
+          "en": "governance rule",
+          "zh": "治理规则",
+          "ex": "Follow the governance rule.",
+          "exZh": "遵守这条治理规则。",
+          "audio": "content/english/audio/2026-12-29/07-governance-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/07-governance-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/07-governance.mp3"
+    },
+    {
+      "word": "portfolio",
+      "ipa": "/pɔːrtˈfoʊlioʊ/",
+      "pos": "n. 名词",
+      "zh": "项目组合",
+      "note": "一个组织同时管理的多个项目放在一起，就叫项目组合。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project portfolio",
+          "zh": "项目组合",
+          "ex": "Review the project portfolio.",
+          "exZh": "评审这个项目组合。",
+          "audio": "content/english/audio/2026-12-29/08-portfolio-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/08-portfolio-c1-ex.mp3"
+        },
+        {
+          "en": "portfolio management",
+          "zh": "项目组合管理",
+          "ex": "Portfolio management sets priorities.",
+          "exZh": "项目组合管理用来确定优先顺序。",
+          "audio": "content/english/audio/2026-12-29/08-portfolio-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/08-portfolio-c2-ex.mp3"
+        },
+        {
+          "en": "portfolio review",
+          "zh": "项目组合评审",
+          "ex": "The portfolio review is on Friday.",
+          "exZh": "项目组合评审在星期五。",
+          "audio": "content/english/audio/2026-12-29/08-portfolio-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/08-portfolio-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/08-portfolio.mp3"
+    },
+    {
+      "word": "handover",
+      "ipa": "/ˈhændoʊvər/",
+      "pos": "n. 名词",
+      "zh": "移交；交接",
+      "note": "把工作、成果或责任交给下一个人或下一个团队，就叫移交。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project handover",
+          "zh": "项目移交",
+          "ex": "The project handover is done.",
+          "exZh": "项目移交已经完成。",
+          "audio": "content/english/audio/2026-12-29/09-handover-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/09-handover-c1-ex.mp3"
+        },
+        {
+          "en": "handover document",
+          "zh": "移交文档",
+          "ex": "Prepare the handover document.",
+          "exZh": "准备移交文档。",
+          "audio": "content/english/audio/2026-12-29/09-handover-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/09-handover-c2-ex.mp3"
+        },
+        {
+          "en": "handover meeting",
+          "zh": "交接会议",
+          "ex": "Join the handover meeting.",
+          "exZh": "参加交接会议。",
+          "audio": "content/english/audio/2026-12-29/09-handover-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/09-handover-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/09-handover.mp3"
+    },
+    {
+      "word": "bottleneck",
+      "ipa": "/ˈbɑːtəlnek/",
+      "pos": "n. 名词",
+      "zh": "瓶颈",
+      "note": "卡住进度的那一环。别的工作已经做完，却要在这里排队等待，这里就是瓶颈。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project bottleneck",
+          "zh": "项目瓶颈",
+          "ex": "Testing is the project bottleneck.",
+          "exZh": "测试是这个项目的瓶颈。",
+          "audio": "content/english/audio/2026-12-29/10-bottleneck-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-29/10-bottleneck-c1-ex.mp3"
+        },
+        {
+          "en": "find a bottleneck",
+          "zh": "找出瓶颈",
+          "ex": "We need to find a bottleneck.",
+          "exZh": "我们需要找出瓶颈。",
+          "audio": "content/english/audio/2026-12-29/10-bottleneck-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-29/10-bottleneck-c2-ex.mp3"
+        },
+        {
+          "en": "remove a bottleneck",
+          "zh": "消除瓶颈",
+          "ex": "This fix can remove a bottleneck.",
+          "exZh": "这次修复可以消除一个瓶颈。",
+          "audio": "content/english/audio/2026-12-29/10-bottleneck-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-29/10-bottleneck-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-29/10-bottleneck.mp3"
+    }
+  ]
+}

@@ -5,6 +5,28 @@
   },
   "briefings": [
     {
+      "id": "2026-12-29",
+      "date": "2026-12-29",
+      "weekday": "星期二",
+      "title": "AI 前沿简报",
+      "pages": [
+        {
+          "src": "content/briefings/2026-12-29/page-1.png",
+          "width": 1600,
+          "height": 5986,
+          "label": "第 1 版"
+        },
+        {
+          "src": "content/briefings/2026-12-29/page-2.png",
+          "width": 1600,
+          "height": 3320,
+          "label": "第 2 版"
+        }
+      ],
+      "sources": "content/briefings/2026-12-29/sources.md",
+      "html": "content/briefings/2026-12-29/paper.html"
+    },
+    {
       "id": "2026-12-28",
       "date": "2026-12-28",
       "weekday": "星期一",
@@ -363,7 +385,7 @@
       "image": {
         "src": "content/course/lesson-02.png",
         "width": 2160,
-        "height": 13767
+        "height": 13841
       },
       "page": "content/course/lesson-02.page.html",
       "goals": [
@@ -411,6 +433,26 @@
   "glossary": "content/glossary-history.md",
   "english": {
     "days": [
+      {
+        "id": "2026-12-29",
+        "date": "2026-12-29",
+        "weekday": "星期二",
+        "day": 6,
+        "title": "第 6 天 · 数据集、审计与项目组合",
+        "file": "content/english/2026-12-29.json",
+        "words": [
+          "dataset",
+          "metadata",
+          "granularity",
+          "threshold",
+          "latency",
+          "audit",
+          "governance",
+          "portfolio",
+          "handover",
+          "bottleneck"
+        ]
+      },
       {
         "id": "2026-12-28",
         "date": "2026-12-28",

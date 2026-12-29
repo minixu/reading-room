@@ -200,6 +200,46 @@
     {
       "word": "contract",
       "date": "2026-12-28"
+    },
+    {
+      "word": "dataset",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "metadata",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "granularity",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "threshold",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "latency",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "audit",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "governance",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "portfolio",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "handover",
+      "date": "2026-12-29"
+    },
+    {
+      "word": "bottleneck",
+      "date": "2026-12-29"
     }
   ]
 }
