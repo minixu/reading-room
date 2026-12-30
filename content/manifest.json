@@ -456,6 +456,26 @@
   "english": {
     "days": [
       {
+        "id": "2026-12-30",
+        "date": "2026-12-30",
+        "weekday": "星期三",
+        "day": 7,
+        "title": "第 7 天 · 模板、参数与项目收尾",
+        "file": "content/english/2026-12-30.json",
+        "words": [
+          "template",
+          "annotation",
+          "snapshot",
+          "parameter",
+          "pagination",
+          "traceability",
+          "accountability",
+          "negotiation",
+          "forecast",
+          "closure"
+        ]
+      },
+      {
         "id": "2026-12-29",
         "date": "2026-12-29",
         "weekday": "星期二",

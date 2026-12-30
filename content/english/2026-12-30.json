@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-30",
+  "date": "2026-12-30",
+  "weekday": "星期三",
+  "day": 7,
+  "title": "第 7 天 · 模板、参数与项目收尾",
+  "words": [
+    {
+      "word": "template",
+      "ipa": "/ˈtemplət/",
+      "pos": "n. 名词",
+      "zh": "模板",
+      "note": "事先做好的样子。以后新建图表或看板时，可以直接套用这个样子。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart template",
+          "zh": "图表模板",
+          "ex": "Open the chart template.",
+          "exZh": "打开图表模板。",
+          "audio": "content/english/audio/2026-12-30/01-template-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/01-template-c1-ex.mp3"
+        },
+        {
+          "en": "system template",
+          "zh": "系统模板",
+          "ex": "This is a system template.",
+          "exZh": "这是一个系统模板。",
+          "audio": "content/english/audio/2026-12-30/01-template-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/01-template-c2-ex.mp3"
+        },
+        {
+          "en": "save as a template",
+          "zh": "保存为模板",
+          "ex": "Save this chart as a template.",
+          "exZh": "把这个图表保存为模板。",
+          "audio": "content/english/audio/2026-12-30/01-template-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/01-template-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/01-template.mp3"
+    },
+    {
+      "word": "annotation",
+      "ipa": "/ˌænəˈteɪʃn/",
+      "pos": "n. 名词",
+      "zh": "标注；注释",
+      "note": "加在图表旁边的一小段说明，用来指出某个点或某段变化。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart annotation",
+          "zh": "图表标注",
+          "ex": "Add a chart annotation.",
+          "exZh": "添加一个图表标注。",
+          "audio": "content/english/audio/2026-12-30/02-annotation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/02-annotation-c1-ex.mp3"
+        },
+        {
+          "en": "text annotation",
+          "zh": "文字标注",
+          "ex": "The text annotation is short.",
+          "exZh": "这段文字标注很短。",
+          "audio": "content/english/audio/2026-12-30/02-annotation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/02-annotation-c2-ex.mp3"
+        },
+        {
+          "en": "add an annotation",
+          "zh": "添加标注",
+          "ex": "Please add an annotation here.",
+          "exZh": "请在这里添加标注。",
+          "audio": "content/english/audio/2026-12-30/02-annotation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/02-annotation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/02-annotation.mp3"
+    },
+    {
+      "word": "snapshot",
+      "ipa": "/ˈsnæpʃɑːt/",
+      "pos": "n. 名词",
+      "zh": "快照",
+      "note": "某一时刻保存下来的样子。以后可以对照，看当时的数据或页面是什么样。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data snapshot",
+          "zh": "数据快照",
+          "ex": "Save a data snapshot.",
+          "exZh": "保存一份数据快照。",
+          "audio": "content/english/audio/2026-12-30/03-snapshot-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/03-snapshot-c1-ex.mp3"
+        },
+        {
+          "en": "take a snapshot",
+          "zh": "拍一张快照；保存快照",
+          "ex": "Take a snapshot before the change.",
+          "exZh": "改动前先保存一份快照。",
+          "audio": "content/english/audio/2026-12-30/03-snapshot-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/03-snapshot-c2-ex.mp3"
+        },
+        {
+          "en": "snapshot time",
+          "zh": "快照时间",
+          "ex": "Check the snapshot time.",
+          "exZh": "查看快照时间。",
+          "audio": "content/english/audio/2026-12-30/03-snapshot-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/03-snapshot-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/03-snapshot.mp3"
+    },
+    {
+      "word": "parameter",
+      "ipa": "/pəˈræmɪtər/",
+      "pos": "n. 名词",
+      "zh": "参数",
+      "note": "可以改的一项设置。改了参数，查询结果或图表显示可能会跟着变。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "query parameter",
+          "zh": "查询参数",
+          "ex": "Set the query parameter.",
+          "exZh": "设置查询参数。",
+          "audio": "content/english/audio/2026-12-30/04-parameter-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/04-parameter-c1-ex.mp3"
+        },
+        {
+          "en": "input parameter",
+          "zh": "输入参数",
+          "ex": "The input parameter is missing.",
+          "exZh": "缺少输入参数。",
+          "audio": "content/english/audio/2026-12-30/04-parameter-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/04-parameter-c2-ex.mp3"
+        },
+        {
+          "en": "change a parameter",
+          "zh": "修改参数",
+          "ex": "Change a parameter and try again.",
+          "exZh": "修改一个参数后再试一次。",
+          "audio": "content/english/audio/2026-12-30/04-parameter-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/04-parameter-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/04-parameter.mp3"
+    },
+    {
+      "word": "pagination",
+      "ipa": "/ˌpædʒɪˈneɪʃn/",
+      "pos": "n. 名词",
+      "zh": "分页",
+      "note": "内容很多时，分成一页一页来看。列表底部的页码就是分页。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "list pagination",
+          "zh": "列表分页",
+          "ex": "The list pagination is at the bottom.",
+          "exZh": "列表分页在底部。",
+          "audio": "content/english/audio/2026-12-30/05-pagination-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/05-pagination-c1-ex.mp3"
+        },
+        {
+          "en": "pagination control",
+          "zh": "分页控件",
+          "ex": "Click the pagination control.",
+          "exZh": "点击分页控件。",
+          "audio": "content/english/audio/2026-12-30/05-pagination-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/05-pagination-c2-ex.mp3"
+        },
+        {
+          "en": "enable pagination",
+          "zh": "启用分页",
+          "ex": "Enable pagination for this table.",
+          "exZh": "为这个表格启用分页。",
+          "audio": "content/english/audio/2026-12-30/05-pagination-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/05-pagination-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/05-pagination.mp3"
+    },
+    {
+      "word": "traceability",
+      "ipa": "/ˌtreɪsəˈbɪləti/",
+      "pos": "n. 名词",
+      "zh": "可追溯性",
+      "note": "能顺着记录往回查：这个需求从哪里来，后来改过什么，最后做到了哪里。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "requirement traceability",
+          "zh": "需求可追溯性",
+          "ex": "Keep requirement traceability.",
+          "exZh": "保持需求可追溯性。",
+          "audio": "content/english/audio/2026-12-30/06-traceability-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/06-traceability-c1-ex.mp3"
+        },
+        {
+          "en": "traceability matrix",
+          "zh": "追溯矩阵",
+          "ex": "Update the traceability matrix.",
+          "exZh": "更新追溯矩阵。",
+          "audio": "content/english/audio/2026-12-30/06-traceability-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/06-traceability-c2-ex.mp3"
+        },
+        {
+          "en": "ensure traceability",
+          "zh": "确保可追溯",
+          "ex": "We must ensure traceability.",
+          "exZh": "我们必须确保可追溯。",
+          "audio": "content/english/audio/2026-12-30/06-traceability-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/06-traceability-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/06-traceability.mp3"
+    },
+    {
+      "word": "accountability",
+      "ipa": "/əˌkaʊntəˈbɪləti/",
+      "pos": "n. 名词",
+      "zh": "问责；对结果负责",
+      "note": "一件事出了结果，要说清楚由谁负责。不是只把活分下去，还要有人承担结果。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "clear accountability",
+          "zh": "明确的责任",
+          "ex": "The team needs clear accountability.",
+          "exZh": "团队需要明确的责任。",
+          "audio": "content/english/audio/2026-12-30/07-accountability-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/07-accountability-c1-ex.mp3"
+        },
+        {
+          "en": "project accountability",
+          "zh": "项目问责",
+          "ex": "Project accountability stays with the manager.",
+          "exZh": "项目问责仍由经理承担。",
+          "audio": "content/english/audio/2026-12-30/07-accountability-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/07-accountability-c2-ex.mp3"
+        },
+        {
+          "en": "take accountability",
+          "zh": "承担责任",
+          "ex": "Please take accountability for this delay.",
+          "exZh": "请为这次延期承担责任。",
+          "audio": "content/english/audio/2026-12-30/07-accountability-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/07-accountability-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/07-accountability.mp3"
+    },
+    {
+      "word": "negotiation",
+      "ipa": "/nɪˌɡoʊʃiˈeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "谈判；协商",
+      "note": "双方商量，争取都能接受的结果。谈范围、时间、价格时都会用到。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "contract negotiation",
+          "zh": "合同谈判",
+          "ex": "Contract negotiation starts today.",
+          "exZh": "合同谈判今天开始。",
+          "audio": "content/english/audio/2026-12-30/08-negotiation-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/08-negotiation-c1-ex.mp3"
+        },
+        {
+          "en": "price negotiation",
+          "zh": "价格谈判",
+          "ex": "Price negotiation is still open.",
+          "exZh": "价格谈判还没有结束。",
+          "audio": "content/english/audio/2026-12-30/08-negotiation-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/08-negotiation-c2-ex.mp3"
+        },
+        {
+          "en": "enter negotiation",
+          "zh": "进入谈判",
+          "ex": "The two sides enter negotiation.",
+          "exZh": "双方进入谈判。",
+          "audio": "content/english/audio/2026-12-30/08-negotiation-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/08-negotiation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/08-negotiation.mp3"
+    },
+    {
+      "word": "forecast",
+      "ipa": "/ˈfɔːrkæst/",
+      "pos": "n. 名词；v. 动词",
+      "zh": "预测",
+      "note": "根据现在的情况，估计后面会怎样。比如估计项目还要花多少钱、还要多少天。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "cost forecast",
+          "zh": "成本预测",
+          "ex": "Review the cost forecast.",
+          "exZh": "查看成本预测。",
+          "audio": "content/english/audio/2026-12-30/09-forecast-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/09-forecast-c1-ex.mp3"
+        },
+        {
+          "en": "schedule forecast",
+          "zh": "进度预测",
+          "ex": "The schedule forecast changed.",
+          "exZh": "进度预测变了。",
+          "audio": "content/english/audio/2026-12-30/09-forecast-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/09-forecast-c2-ex.mp3"
+        },
+        {
+          "en": "forecast the budget",
+          "zh": "预测预算",
+          "ex": "Forecast the budget for next month.",
+          "exZh": "预测下个月的预算。",
+          "audio": "content/english/audio/2026-12-30/09-forecast-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/09-forecast-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/09-forecast.mp3"
+    },
+    {
+      "word": "closure",
+      "ipa": "/ˈkloʊʒər/",
+      "pos": "n. 名词",
+      "zh": "收尾；结束",
+      "note": "项目做完后的收尾。确认成果已经交付，资料归档，项目正式结束。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project closure",
+          "zh": "项目收尾",
+          "ex": "Project closure is next week.",
+          "exZh": "项目收尾在下周。",
+          "audio": "content/english/audio/2026-12-30/10-closure-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-30/10-closure-c1-ex.mp3"
+        },
+        {
+          "en": "closure report",
+          "zh": "收尾报告",
+          "ex": "Write the closure report.",
+          "exZh": "写收尾报告。",
+          "audio": "content/english/audio/2026-12-30/10-closure-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-30/10-closure-c2-ex.mp3"
+        },
+        {
+          "en": "formal closure",
+          "zh": "正式收尾",
+          "ex": "We need a formal closure.",
+          "exZh": "我们需要一次正式收尾。",
+          "audio": "content/english/audio/2026-12-30/10-closure-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-30/10-closure-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-30/10-closure.mp3"
+    }
+  ]
+}
