@@ -148,8 +148,8 @@
 <div class="sec" data-anchor="1" id="sec-1"><div class="n">一</div><h2>从一个问题开始</h2></div>
  <p>前两课我们认识了 Agent：它不只是回答问题，还会围绕目标调用工具、查看结果，再决定下一步。数据可视化助手以后要回答的，就是这样一类问题：</p>
  <div class="q"><b>用户提问</b><span>「本月入组进度落后的中心有哪些？」</span></div>
- <p>这个问题听起来是在考大模型，但在模型开口之前，有一件事必须先有人做对：<strong>把中心数据存起来，把入组率算出来</strong>。如果这一步用错了数据结构、把字符串当成数字去除、或者函数其实什么都没返回，那么不管模型多聪明，后面拿到的都是错的或者空的结果。到了第三阶段，我们会把这类计算包装成模型可以调用的「工具」；工具里面跑的，就是本课这样的 Python 代码。</p>
- <p>所以这一课先不碰模型，只做一件事：<strong>用 Python 写一个小程序，读入一份中心入组数据，算出每个中心的入组率，找出落后的中心</strong>。我们会从头走到尾，依次经过四个主题：先准备一个独立的运行环境（环境与依赖），再用合适的结构把数据装起来（数据结构），然后把计算写成函数并标上类型（函数与类型标注），最后把代码拆成几个文件（模块）。每一步都会看到程序真实的输出，也会专门看一看做错时会发生什么。</p>
+ <p>这个问题听起来是在考大模型，但在模型开口之前，有一件事必须先有人做对：<strong>把中心数据存起来，把入组率算出来</strong>。如果这一步用错了数据结构、把字符串当成数字去做除法、或者函数其实什么都没返回，那么不管模型多聪明，后面拿到的都是错的或者空的结果。到了第三阶段，我们会把这类计算包装成模型可以调用的「工具」；工具里面跑的，就是本课这样的 Python 代码。</p>
+ <p>所以这一课先不碰模型，只做一件事：<strong>用 Python 写一个小程序，读入一份中心入组数据，算出每个中心的入组率，找出落后的中心</strong>。第 3 课分成上、中、下三节。今天这一节（上）先准备一个独立的运行环境，再用列表和字典把中心数据装起来，最后从 CSV 文件把数据读出来，并把数字列转成整数。把计算写成函数、标上类型，放到第 3 课（中）；把代码拆成几个文件，放到第 3 课（下）。每一步都会看到程序真实的输出，也会专门看一看做错时会发生什么。</p>
  <p>下面是本课使用的虚构数据，一共 5 个中心，保存在 <code>data/centers.csv</code> 里。CSV 是一种用逗号分隔各列的纯文本表格，第一行是列名。</p>
  <table class="dt">
   <caption>data/centers.csv · 全部为虚构数据</caption>
@@ -232,7 +232,7 @@ mypy_extensions==1.2.0
 pathspec==1.1.1
 typing_extensions==4.16.0</pre></div>
  <p>这份清单后来和 pyright 的版本一起保存在 <code>code/requirements.lock.txt</code>。拿到项目的人可以先用 <code>python3 -m venv .venv</code> 建好自己的虚拟环境，再用 <code>.venv/bin/python -m pip install -r requirements.lock.txt</code> 按同样的版本装回来。另外注意，<code>pip freeze</code> 输出里有几个包名写成了下划线，比如 <code>typing_extensions</code>，而清单文件里写的是连字符 <code>typing-extensions</code>；对 pip 来说这两种写法是同一个包，照清单安装不受影响。本课的计算只用到 Python 自带的标准库 <code>csv</code>，mypy 只在检查类型时使用，程序运行时并不需要它。</p>
- <div class="call why"><div class="t">小结一下这一步</div><p>环境准备好之后，后面每段代码都以 <code>.venv/bin/python 文件名</code> 运行，并在 <code>code/</code> 目录下执行。为什么强调「在哪个目录执行」，第八节讲模块导入时会看到原因。</p></div>
+ <div class="call why"><div class="t">小结一下这一步</div><p>环境准备好之后，后面每段代码都以 <code>.venv/bin/python 文件名</code> 运行，并在 <code>code/</code> 目录下执行。为什么强调「在哪个目录执行」，第 3 课（下）讲模块导入时会看到原因。</p></div>
 
 <div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>把中心数据存起来：列表和字典</h2></div>
  <p>环境好了，开始处理数据。5 个中心，每个中心有编号、名称、目标入组数、实际入组数。Python 里最常用的两种容器正好对应这两种关系：</p>
@@ -286,7 +286,7 @@ TypeError: list indices must be integers or slices, not str</pre></div>
  <div class="cb err"><div class="cap"><span>错误示例 · steps/03_wrong_key.py 的运行结果</span><b>KeyError</b></div><pre>    print(centers[0]["Enrolled"])
           ~~~~~~~~~~^^^^^^^^^^^^
 KeyError: 'Enrolled'</pre></div>
- <p><code>KeyError</code> 表示字典里没有这个键。字典的键区分大小写，<code>"Enrolled"</code> 和 <code>"enrolled"</code> 是两个不同的键。如果希望键不存在时不报错，可以用 <code>site.get("enrolld")</code>，它会返回 <code>None</code>（<code>None</code> 表示「没有值」）；但这样也可能把拼写错误悄悄藏起来，后面计算时才出问题，所以字段名固定的数据，直接用方括号取值、让错误尽早暴露，通常更稳妥。</p>
+ <p><code>KeyError</code> 表示字典里没有这个键。字典的键区分大小写，<code>"Enrolled"</code> 和 <code>"enrolled"</code> 是两个不同的键。如果希望键不存在时不报错，可以用 <code>site.get("enrolled")</code>，它会返回 <code>None</code>（<code>None</code> 表示「没有值」）；但这样也可能把拼写错误悄悄藏起来，后面计算时才出问题，所以字段名固定的数据，直接用方括号取值、让错误尽早暴露，通常更稳妥。</p>
  <div class="call mech"><div class="t">列表和字典是「可变」的</div><p>列表和字典创建之后可以修改，比如 <code>append</code> 往列表末尾加元素、给字典的某个键赋新值。还有一个容易忽略的机制：变量保存的是对这个对象的引用。<code>b = a</code> 之后，<code>a</code> 和 <code>b</code> 指向同一个列表，通过 <code>b.append(3)</code> 修改，<code>a</code> 看到的也是修改后的列表（实际运行：<code>a = [1, 2]; b = a; b.append(3); print(a)</code> 输出 <code>[1, 2, 3]</code>）。后面讲可变默认参数时，会再次遇到「多个地方共用同一个列表」的问题。</p></div>
 
 <div class="sec" data-anchor="1" id="sec-4"><div class="n">四</div><h2>从 CSV 文件读数据：数字怎么变成了字符串</h2></div>
@@ -348,7 +348,7 @@ print(sites[0]["target"], type(sites[0]["target"]))</pre></div>
 <div class="think" data-anchor="1" id="sec-think">
   <span class="lab">思考题 · 留给你自己想</span>
   <p>如果以后工具收到的 CSV 里，某一行的目标入组数是空的，你希望程序在「读取」这一步就停下来说明，还是先读进来、算到那一行再报错？为什么？</p>
-  <p class="hint">不用回复，想清楚即可。后面的课程会回到这个问题。</p>
+  <small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
 </div>
 
 <div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 3 课（中） · 函数、返回值和打印、类型标注、筛选和默认参数</b></div><p class="d">接着用同一份中心数据，把计算和筛选写成函数。</p></div><div class="r">每日更新</div></div>
