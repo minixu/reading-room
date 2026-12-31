@@ -1,0 +1,359 @@
+{
+  "id": "2026-12-31",
+  "date": "2026-12-31",
+  "weekday": "星期四",
+  "day": 8,
+  "title": "第 8 天 · 界面、审批与项目协调",
+  "words": [
+    {
+      "word": "interface",
+      "ipa": "/ˈɪntərfeɪs/",
+      "pos": "n. 名词",
+      "zh": "界面",
+      "note": "人和系统打交道时看到、点到的那一层。按钮、菜单、图表所在的页面，就是界面。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "user interface",
+          "zh": "用户界面",
+          "ex": "The user interface is clear.",
+          "exZh": "这个用户界面很清楚。",
+          "audio": "content/english/audio/2026-12-31/01-interface-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/01-interface-c1-ex.mp3"
+        },
+        {
+          "en": "interface design",
+          "zh": "界面设计",
+          "ex": "Review the interface design.",
+          "exZh": "查看界面设计。",
+          "audio": "content/english/audio/2026-12-31/01-interface-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/01-interface-c2-ex.mp3"
+        },
+        {
+          "en": "simple interface",
+          "zh": "简单的界面",
+          "ex": "Users like a simple interface.",
+          "exZh": "用户喜欢简单的界面。",
+          "audio": "content/english/audio/2026-12-31/01-interface-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/01-interface-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/01-interface.mp3"
+    },
+    {
+      "word": "interaction",
+      "ipa": "/ˌɪntərˈækʃn/",
+      "pos": "n. 名词",
+      "zh": "交互",
+      "note": "用户做了一个动作，页面跟着回应。比如点一下图表，旁边出现说明，这就是一次交互。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "user interaction",
+          "zh": "用户交互",
+          "ex": "Track each user interaction.",
+          "exZh": "记录每一次用户交互。",
+          "audio": "content/english/audio/2026-12-31/02-interaction-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/02-interaction-c1-ex.mp3"
+        },
+        {
+          "en": "chart interaction",
+          "zh": "图表交互",
+          "ex": "Chart interaction should be simple.",
+          "exZh": "图表交互应该简单。",
+          "audio": "content/english/audio/2026-12-31/02-interaction-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/02-interaction-c2-ex.mp3"
+        },
+        {
+          "en": "interaction design",
+          "zh": "交互设计",
+          "ex": "Check the interaction design.",
+          "exZh": "检查交互设计。",
+          "audio": "content/english/audio/2026-12-31/02-interaction-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/02-interaction-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/02-interaction.mp3"
+    },
+    {
+      "word": "legend",
+      "ipa": "/ˈledʒənd/",
+      "pos": "n. 名词",
+      "zh": "图例",
+      "note": "图表旁边的小说明，告诉你每种颜色或每条线代表什么。这个词也有“传说”的意思，看图表时指图例。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart legend",
+          "zh": "图表图例",
+          "ex": "The chart legend is on the right.",
+          "exZh": "图表图例在右边。",
+          "audio": "content/english/audio/2026-12-31/03-legend-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/03-legend-c1-ex.mp3"
+        },
+        {
+          "en": "legend item",
+          "zh": "图例项",
+          "ex": "Click a legend item.",
+          "exZh": "点击一个图例项。",
+          "audio": "content/english/audio/2026-12-31/03-legend-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/03-legend-c2-ex.mp3"
+        },
+        {
+          "en": "hide the legend",
+          "zh": "隐藏图例",
+          "ex": "Hide the legend for now.",
+          "exZh": "暂时隐藏图例。",
+          "audio": "content/english/audio/2026-12-31/03-legend-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/03-legend-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/03-legend.mp3"
+    },
+    {
+      "word": "tooltip",
+      "ipa": "/ˈtuːltɪp/",
+      "pos": "n. 名词",
+      "zh": "提示框",
+      "note": "鼠标停在某个点或按钮上时，旁边浮出来的一小块说明。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "chart tooltip",
+          "zh": "图表提示框",
+          "ex": "The chart tooltip shows the value.",
+          "exZh": "图表提示框显示这个数值。",
+          "audio": "content/english/audio/2026-12-31/04-tooltip-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/04-tooltip-c1-ex.mp3"
+        },
+        {
+          "en": "tooltip text",
+          "zh": "提示文字",
+          "ex": "The tooltip text is short.",
+          "exZh": "提示文字很短。",
+          "audio": "content/english/audio/2026-12-31/04-tooltip-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/04-tooltip-c2-ex.mp3"
+        },
+        {
+          "en": "show a tooltip",
+          "zh": "显示提示框",
+          "ex": "Hover to show a tooltip.",
+          "exZh": "把鼠标停上去，就会显示提示框。",
+          "audio": "content/english/audio/2026-12-31/04-tooltip-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/04-tooltip-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/04-tooltip.mp3"
+    },
+    {
+      "word": "consistency",
+      "ipa": "/kənˈsɪstənsi/",
+      "pos": "n. 名词",
+      "zh": "一致性",
+      "note": "同样的东西，前后看起来、算出来都一样。按钮样式一样，或者两处数据对得上，都是一致性。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data consistency",
+          "zh": "数据一致性",
+          "ex": "Check data consistency.",
+          "exZh": "检查数据一致性。",
+          "audio": "content/english/audio/2026-12-31/05-consistency-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/05-consistency-c1-ex.mp3"
+        },
+        {
+          "en": "visual consistency",
+          "zh": "视觉一致性",
+          "ex": "Keep visual consistency.",
+          "exZh": "保持视觉一致性。",
+          "audio": "content/english/audio/2026-12-31/05-consistency-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/05-consistency-c2-ex.mp3"
+        },
+        {
+          "en": "ensure consistency",
+          "zh": "确保一致",
+          "ex": "Ensure consistency across pages.",
+          "exZh": "确保各个页面保持一致。",
+          "audio": "content/english/audio/2026-12-31/05-consistency-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/05-consistency-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/05-consistency.mp3"
+    },
+    {
+      "word": "approval",
+      "ipa": "/əˈpruːvl/",
+      "pos": "n. 名词",
+      "zh": "批准；审批",
+      "note": "有权限的人同意之后，事情才能继续。需求改完、准备发布前，常常要先拿到批准。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "get approval",
+          "zh": "获得批准",
+          "ex": "We need to get approval first.",
+          "exZh": "我们需要先获得批准。",
+          "audio": "content/english/audio/2026-12-31/06-approval-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/06-approval-c1-ex.mp3"
+        },
+        {
+          "en": "approval process",
+          "zh": "审批流程",
+          "ex": "The approval process is slow.",
+          "exZh": "审批流程很慢。",
+          "audio": "content/english/audio/2026-12-31/06-approval-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/06-approval-c2-ex.mp3"
+        },
+        {
+          "en": "pending approval",
+          "zh": "待审批",
+          "ex": "This change is pending approval.",
+          "exZh": "这项变更正在待审批。",
+          "audio": "content/english/audio/2026-12-31/06-approval-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/06-approval-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/06-approval.mp3"
+    },
+    {
+      "word": "objective",
+      "ipa": "/əbˈdʒektɪv/",
+      "pos": "n. 名词",
+      "zh": "目标",
+      "note": "项目想要达到的结果。目标要说得清楚，后面才能判断做完了没有。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project objective",
+          "zh": "项目目标",
+          "ex": "The project objective is clear.",
+          "exZh": "项目目标很清楚。",
+          "audio": "content/english/audio/2026-12-31/07-objective-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/07-objective-c1-ex.mp3"
+        },
+        {
+          "en": "clear objective",
+          "zh": "明确的目标",
+          "ex": "Start with a clear objective.",
+          "exZh": "从一个明确的目标开始。",
+          "audio": "content/english/audio/2026-12-31/07-objective-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/07-objective-c2-ex.mp3"
+        },
+        {
+          "en": "meet the objective",
+          "zh": "达成目标",
+          "ex": "Did we meet the objective?",
+          "exZh": "我们达成目标了吗？",
+          "audio": "content/english/audio/2026-12-31/07-objective-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/07-objective-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/07-objective.mp3"
+    },
+    {
+      "word": "priority",
+      "ipa": "/praɪˈɔːrəti/",
+      "pos": "n. 名词",
+      "zh": "优先级",
+      "note": "事情的先后轻重。优先级高的，先做。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "high priority",
+          "zh": "高优先级",
+          "ex": "This bug has high priority.",
+          "exZh": "这个缺陷是高优先级。",
+          "audio": "content/english/audio/2026-12-31/08-priority-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/08-priority-c1-ex.mp3"
+        },
+        {
+          "en": "set priority",
+          "zh": "设置优先级",
+          "ex": "Set priority for each task.",
+          "exZh": "为每个任务设置优先级。",
+          "audio": "content/english/audio/2026-12-31/08-priority-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/08-priority-c2-ex.mp3"
+        },
+        {
+          "en": "priority list",
+          "zh": "优先级列表",
+          "ex": "Update the priority list.",
+          "exZh": "更新优先级列表。",
+          "audio": "content/english/audio/2026-12-31/08-priority-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/08-priority-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/08-priority.mp3"
+    },
+    {
+      "word": "duration",
+      "ipa": "/dəˈreɪʃn/",
+      "pos": "n. 名词",
+      "zh": "持续时间；工期",
+      "note": "一件事从开始到结束要多久。任务工期、项目工期都会用这个词。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "task duration",
+          "zh": "任务工期",
+          "ex": "The task duration is three days.",
+          "exZh": "这个任务的工期是三天。",
+          "audio": "content/english/audio/2026-12-31/09-duration-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/09-duration-c1-ex.mp3"
+        },
+        {
+          "en": "project duration",
+          "zh": "项目工期",
+          "ex": "Project duration may change.",
+          "exZh": "项目工期可能会变。",
+          "audio": "content/english/audio/2026-12-31/09-duration-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/09-duration-c2-ex.mp3"
+        },
+        {
+          "en": "estimate the duration",
+          "zh": "估算工期",
+          "ex": "Estimate the duration first.",
+          "exZh": "先估算工期。",
+          "audio": "content/english/audio/2026-12-31/09-duration-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/09-duration-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/09-duration.mp3"
+    },
+    {
+      "word": "coordination",
+      "ipa": "/koʊˌɔːrdɪˈneɪʃn/",
+      "pos": "n. 名词",
+      "zh": "协调",
+      "note": "把不同的人或小组安排到一起，让大家步调一致，避免各做各的。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "team coordination",
+          "zh": "团队协调",
+          "ex": "Team coordination is important.",
+          "exZh": "团队协调很重要。",
+          "audio": "content/english/audio/2026-12-31/10-coordination-c1.mp3",
+          "exAudio": "content/english/audio/2026-12-31/10-coordination-c1-ex.mp3"
+        },
+        {
+          "en": "project coordination",
+          "zh": "项目协调",
+          "ex": "She handles project coordination.",
+          "exZh": "她负责项目协调。",
+          "audio": "content/english/audio/2026-12-31/10-coordination-c2.mp3",
+          "exAudio": "content/english/audio/2026-12-31/10-coordination-c2-ex.mp3"
+        },
+        {
+          "en": "coordination meeting",
+          "zh": "协调会",
+          "ex": "Join the coordination meeting.",
+          "exZh": "参加协调会。",
+          "audio": "content/english/audio/2026-12-31/10-coordination-c3.mp3",
+          "exAudio": "content/english/audio/2026-12-31/10-coordination-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2026-12-31/10-coordination.mp3"
+    }
+  ]
+}

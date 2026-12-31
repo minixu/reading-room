@@ -478,6 +478,26 @@
   "english": {
     "days": [
       {
+        "id": "2026-12-31",
+        "date": "2026-12-31",
+        "weekday": "星期四",
+        "day": 8,
+        "title": "第 8 天 · 界面、审批与项目协调",
+        "file": "content/english/2026-12-31.json",
+        "words": [
+          "interface",
+          "interaction",
+          "legend",
+          "tooltip",
+          "consistency",
+          "approval",
+          "objective",
+          "priority",
+          "duration",
+          "coordination"
+        ]
+      },
+      {
         "id": "2026-12-30",
         "date": "2026-12-30",
         "weekday": "星期三",
