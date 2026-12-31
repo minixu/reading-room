@@ -188,7 +188,7 @@ ZeroDivisionError: division by zero</pre></div>
  <p>如果某个中心还没设定目标，目标入组数是 0，除法就会抛出 <code>ZeroDivisionError</code>，整个程序中断。回溯里出现了两层：下面一层是出错的函数内部，上面一层是调用它的那一行。处理办法取决于业务含义：可以让函数在目标为 0 时主动抛出 <code>ValueError</code> 说明原因，也可以在筛选时跳过这类中心。本课最终的程序采用后者，并在打印时注明「无法计算」。</p>
 
 <div class="sec" data-anchor="1" id="sec-2"><div class="n">二</div><h2>类型标注：写下来，但不在运行时强制检查</h2></div>
- <p>回头看函数定义 <code>def enrollment_rate(enrolled: int, target: int) -&gt; float:</code>。参数名后面的 <code>: int</code> 表示「这个参数应该是整数」，<code>-&gt; float</code> 表示「这个函数返回浮点数」。第四节的 <code>load_sites(path: str) -&gt; list[dict]</code> 同理：接收一个字符串路径，返回一个列表，列表里的元素是字典。这些写法叫<strong>类型标注</strong>（type hints）。</p>
+ <p>回头看函数定义 <code>def enrollment_rate(enrolled: int, target: int) -&gt; float:</code>。参数名后面的 <code>: int</code> 表示「这个参数应该是整数」，<code>-&gt; float</code> 表示「这个函数返回浮点数」。第 3 课（上）里的 <code>load_sites(path: str) -&gt; list[dict]</code> 同理：接收一个字符串路径，返回一个列表，列表里的元素是字典。这些写法叫<strong>类型标注</strong>（type hints）。</p>
  <p>类型标注最直接的作用是把作者的意图写在代码里，读代码的人和编辑器都能看到。但它有一个必须弄清楚的性质：<strong>Python 在运行程序时不会按照类型标注去检查或转换数据</strong>。标注会被保存下来（可以通过 <code>enrollment_rate.__annotations__</code> 看到），但调用时传进来的值是什么类型，就按什么类型执行。</p>
  <div class="cb"><div class="cap"><span>代码</span><b>checks/label_demo.py</b></div><pre><span class="k">def</span> <span class="fn">site_label</span>(site_id: int) -> str:
     <span class="k">return</span> site_id          <span class="c"># 标注说返回 str，实际把传入的值原样返回</span>
@@ -198,9 +198,9 @@ label = site_label("S01")   <span class="c"># 传入的是 str，和标注的 in
 print(label, type(label))</pre></div>
  <div class="cb out"><div class="cap"><span>运行结果 · 直接用 Python 运行</span><b>.venv/bin/python checks/label_demo.py</b></div><pre>S01 &lt;class 'str'&gt;</pre></div>
  <p>这个函数的标注写错了两处：参数标成 <code>int</code>，实际会传入 <code>"S01"</code> 这样的字符串；返回值标成 <code>str</code>，实际原样返回传入的值。可是 Python 运行它时没有任何抱怨，照样输出了 <code>S01</code>。也就是说，<strong>标注写错了，程序不一定会报错</strong>，错误可能一直藏着。</p>
- <p>如果传入字符串后，函数内部对它做了字符串不支持的运算，程序当然会出错，但报错的原因是运算本身，而不是「违反了标注」。比如把字符串 <code>"36"</code> 和 <code>"40"</code> 传给 <code>enrollment_rate</code>，得到的是第四节见过的 <code>TypeError: unsupported operand type(s) for /: 'str' and 'str'</code>。</p>
+ <p>如果传入字符串后，函数内部对它做了字符串不支持的运算，程序当然会出错，但报错的原因是运算本身，而不是「违反了标注」。比如把字符串 <code>"36"</code> 和 <code>"40"</code> 传给 <code>enrollment_rate</code>，得到的是第 3 课（上）见过的 <code>TypeError: unsupported operand type(s) for /: 'str' and 'str'</code>。</p>
  <h3>让工具来检查标注</h3>
- <p>要让标注真正起到检查作用，需要另外运行<strong>类型检查工具</strong>，常见的有 mypy 和 pyright。它们不运行程序，而是阅读代码，根据标注推断每一处的类型，发现矛盾就报告出来。用第二节装好的 mypy 检查刚才那个文件：</p>
+ <p>要让标注真正起到检查作用，需要另外运行<strong>类型检查工具</strong>，常见的有 mypy 和 pyright。它们不运行程序，而是阅读代码，根据标注推断每一处的类型，发现矛盾就报告出来。用第 3 课（上）装好的 mypy 检查刚才那个文件：</p>
  <div class="cb err small"><div class="cap"><span>运行结果 · mypy 静态检查</span><b>.venv/bin/mypy checks/label_demo.py</b></div><pre>checks/label_demo.py:2: error: Incompatible return value type (got "int", expected "str")  [return-value]
 checks/label_demo.py:5: error: Argument 1 to "site_label" has incompatible type "str"; expected "int"  [arg-type]
 Found 2 errors in 1 file (checked 1 source file)</pre></div>
@@ -208,7 +208,7 @@ Found 2 errors in 1 file (checked 1 source file)</pre></div>
  <p>类型标注和类型检查工具配合起来，能在运行之前发现「把字符串当数字用」「字段名拼错」这类问题。但它不是万能的：检查结果取决于标注写得是否完整、是否正确；没有标注的地方，工具能推断的信息有限。比如 <code>checks/dict_demo.py</code> 里写 <code>site: dict = {...}</code>，再访问一个拼错的键 <code>site["enrolld"]</code>，mypy 的结果是 <code>Success: no issues found in 1 source file</code>，因为只写 <code>dict</code> 没有说明键和值的类型。标注本身写错时，工具也会按照错误的标注去判断。</p>
 
 <div class="sec" data-anchor="1" id="sec-3"><div class="n">三</div><h2>筛选落后中心，并留意默认参数</h2></div>
- <p>有了读取数据和计算入组率的函数，就可以回答开头的问题了：逐个计算入组率，把低于 80% 的中心挑出来。</p>
+ <p>有了读取数据和计算入组率的函数，就可以回答第 3 课（上）开头的问题了：逐个计算入组率，把低于 80% 的中心挑出来。</p>
  <div class="cb"><div class="cap"><span>代码</span><b>steps/10_filter.py（节选函数部分）</b></div><pre><span class="k">def</span> <span class="fn">enrollment_rate</span>(enrolled: int, target: int) -> float:
     <span class="k">if</span> target == 0:
         <span class="k">raise</span> ValueError("目标入组数为 0，无法计算入组率")
@@ -267,12 +267,12 @@ print(add_behind("S04"))</pre></div>
 <div class="sec" data-anchor="1" id="sec-hw"><div class="n">四</div><h2>动手作业</h2></div>
 <div class="task">
   <div class="hd"><b>补全计算与筛选函数</b><span>当天可完成</span></div>
-  <p>在 <code>lessons/lesson-03/code/</code> 里，对照课内示例，自己写两个函数（可以新建 <code>homework/day_mid.py</code>）：</p>
+  <p>在 <code>lessons/lesson-03/code/</code> 里，打开起始文件 <code>homework/day_mid.py</code>。里面已经写好读取 <code>data/centers.csv</code> 的 <code>load_sites</code>，两个函数只留了位置，需要你自己补全：</p>
   <ol class="hw-steps">
     <li><code>enrollment_rate(enrolled: int, target: int) -&gt; float</code>：返回入组率；<code>target</code> 为 0 时抛出 <code>ValueError</code>。</li>
     <li><code>find_behind(sites: list[dict], threshold: float = 0.8) -&gt; list[dict]</code>：返回入组率低于阈值的中心，按入组率从低到高排序；<code>target</code> 为 0 的中心跳过。</li>
-    <li>用 <code>data/centers.csv</code> 读入数据后调用这两个函数，打印结果。</li>
-    <li>运行 <code>.venv/bin/mypy homework/day_mid.py</code>（或你的文件名），确认类型检查通过。</li>
+    <li>读入数据后调用这两个函数并打印结果。在 <code>lessons/lesson-03/code/</code> 目录下运行 <code>.venv/bin/python homework/day_mid.py</code>。</li>
+    <li>运行 <code>.venv/bin/mypy homework/day_mid.py</code>，确认类型检查通过。</li>
   </ol>
   <p><b>验收标准：</b>函数用 <code>return</code> 返回结果；落后中心列表顺序正确；mypy 无报错。</p>
 </div>
@@ -280,7 +280,7 @@ print(add_behind("S04"))</pre></div>
 <div class="think" data-anchor="1" id="sec-think">
   <span class="lab">思考题 · 留给你自己想</span>
   <p>如果把默认参数写成 def find_behind(sites, threshold=0.8, note=[])，然后在函数里往 note 里 append 中心名，连续调用两次会怎样？你希望怎样改写才安全？</p>
-  <p class="hint">不用回复，想清楚即可。后面的课程会回到这个问题。</p>
+  <small>不用回复，想清楚即可。后面的课程会回到这个问题。</small>
 </div>
 
 <div class="next" data-anchor="1" id="sec-next"><div><div class="l"><span>下一课</span><b>第 3 课（下） · 拆成模块，加上方案取舍、常见工程坑和动手作业</b></div><p class="d">把小程序拆成几个文件，并完成访视完成率的模块化作业。</p></div><div class="r">每日更新</div></div>
