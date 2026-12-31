@@ -1,0 +1,103 @@
+<article class="np np-daily" lang="zh-CN">
+ <section class="np-page" aria-label="第 1 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2026年12月31日　星期四</span>
+      <span class="np-meta-mid">日报</span>
+      <span class="np-meta-right">覆盖 12 月 30 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">头条</h2></div>
+  <div class="np-leads">
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">1</span><span class="np-lead-text">小米发布 Xiaomi-Robotics-2，两台机器人在汽车工厂连续自主作业 20 小时</span></h3>
+    <div class="np-lead-body">
+     <p>小米 12 月 30 日发布新一代通用机器人基础模型 Xiaomi-Robotics-2。小米称，机器人使用同一套模型权重，只凭自然语言指令，就能在训练中未见过的环境里完成 200 多项任务，包括从 3D 打印机取物、打开水龙头和拿取快递。在小米选取的 48 项开放任务评测中，该模型的平均任务进度为 78.1%，任务成功率为 54.2%。</p>
+     <p>小米汽车超级工厂的拆料箱工位上，该模型驱动两台机器人连续 20 小时不间断自主作业，累计折叠 3294 个料箱。在家庭环境中，结合大语言模型的任务规划，机器人连续工作超过 25 分钟，完成了收集衣物、放入洗衣机、取出衣物、折叠或悬挂并收进衣柜的过程。</p>
+     <p>小米还称，在六项复杂操作任务上，新模型平均每项任务使用不足 2 小时的微调数据，就达到了上一代 Xiaomi-Robotics-1 使用 5 倍数据时的表现。雷军表示，小米计划近期全面开源该模型；这目前仍是计划。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>机器人进入新环境后，通常需要大量人工示范。小米此次同时展示了未经特定环境训练时的泛化能力和长时间工厂作业，但开放任务成功率仍只有一半左右，说明距离稳定完成各种任务还有差距。以上数据均来自小米自己的介绍。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">2</span><span class="np-lead-text">阿里发布 Qwen-Audio-4 系列语音模型，部分后训练使用自研真武芯片</span></h3>
+    <div class="np-lead-body">
+     <p>阿里巴巴 12 月 30 日发布 Qwen-Audio-4 系列，包括实时交互模型 Live、语音合成模型 TTS 和语音识别模型 ASR。三款模型均已通过千问 AI 平台提供 API，其中 Live 每分钟低至 0.18 元。</p>
+     <p>Live 支持实时双向语音交流，用户可以在对话中随时补充、修改或取消任务。TTS 支持 138 种语言和 24 种方言；阿里称，它在 Artificial Analysis 的语音合成和声音复刻两项榜单中均排名全球第一。ASR 可识别 153 种语言，能实时区分多位说话人，还能参考共享屏幕上的 PPT 和文档来识别专业术语。阿里称，在 16 个重点语种上，ASR 的平均错误率较上一代降低 42.2%。</p>
+     <p>三款模型的部分后训练在阿里平头哥自研的真武 810 芯片上完成。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>这次更新覆盖了语音产品从听懂、说话到实时交互的完整流程，并能结合画面理解专业内容。与此同时，阿里用自研芯片承担部分模型训练，显示其在降低对外部 AI 芯片的依赖。排名和性能数据来自阿里的发布信息。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">3</span><span class="np-lead-text">中科院软件所研发 Yuan-Solver，让 AI 智能体设计并积累数学求解算法</span></h3>
+    <div class="np-lead-body">
+     <p>据新华社 12 月 30 日报道，中国科学院软件研究所蔡少伟团队与晞德求索公司联合研发了自进化元求解器 Yuan-Solver。该系统把不同类型的约束求解和优化问题纳入共享算法库，由大语言模型智能体分析问题结构，再选择、组合或设计算法。有效的新算法会被存入共享库，供后续任务使用和改进。</p>
+     <p>研究团队称，Yuan-Solver 解出了 2024 年至 2026 年国际布尔可满足性竞赛主赛道和国际伪布尔竞赛判定赛道中去重后的全部 2273 个测试实例，其中 218 个此前未被相应比赛的参赛求解器解出。它还解出了混合整数规划标准测试集 MIPLIB 2017 的全部 240 个实例；据团队介绍，商用求解器此前解出了其中 225 个。</p>
+     <p>在一项包含 94 个实例的电力系统优化测试中，团队称 Yuan-Solver 平均约 1 秒完成求解，比商用求解器快数百倍。团队也指出，面对结构完全未知的新问题，或需要嵌入工业软件并满足实时要求的场景，其性能仍受所采用求解器的限制。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>约束求解和优化广泛用于排班、调度和资源分配。这项研究把 AI 智能体用于设计算法本身，并让不同类别的问题共享积累下来的算法，提供了一种将大语言模型用于科学计算和工业优化的路径。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">4</span><span class="np-lead-text">韩国启动前沿 AI 开发计划，拟投入逾 9 万亿韩元挑战 10 万亿参数模型</span></h3>
+    <div class="np-lead-body">
+     <p>据韩联社 12 月 30 日报道，韩国政府将联合民间力量，投入逾 9 万亿韩元（IT之家按现汇率折算约合 449.91 亿元人民币），启动自主前沿 AI 开发计划。韩国副总理兼科学技术信息通信部长官裴庆勋当天介绍了这一计划。</p>
+     <p>韩国计划于 2027 年 7 月组建公私合营企业，初期目标是开发 2 万亿至 4 万亿参数的模型，最终挑战 10 万亿参数。裴庆勋表示，如果筹备顺利，2027 年底有望得到第一阶段结果，否则可能推迟到 2028 年上半年。研发成果将优先用于国防安全、尖端科学技术和国家支柱产业。</p>
+     <p>韩国原有的自主 AI 基础模型项目将转向提升产业和公共领域的应用效率。韩方称，这是因为原有项目每支研发团队仅获批 1000 张以英伟达 B200 为基准的 GPU，难以缩小与全球科技巨头的差距。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>韩国担心过度依赖国外最先进的模型，面临使用费用高和访问受限的风险。新计划把追求顶尖性能与推动产业应用分成两条线，意味着韩国将集中更多资金和算力，参与超大规模前沿模型的竞争。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">5</span><span class="np-lead-text">《纽约时报》曝 SpaceX 利用 Claude 训练 Grok，马斯克公开反驳</span></h3>
+    <div class="np-lead-body">
+     <p>据《纽约时报》报道，SpaceX 过去一年多曾利用 Anthropic 的模型改进自家 Grok 聊天机器人。IT之家 12 月 30 日援引报道称，SpaceX 曾计划收集 100 万个 Anthropic 模型完成编程任务的逐步示例，实际收集约 10 万个后停止。报道称 Anthropic 发现后进行交涉，SpaceX 随后叫停了该项目，参与 Grok 训练的 SpaceX 员工被切断访问权限。</p>
+     <p>12 月 31 日的后续报道称，知情人士告诉《纽约时报》，在 Anthropic 切断访问后，部分 SpaceX 工程师改用个人账户，个人账户被封后又转向 Blackbox AI 等第三方服务。</p>
+     <p>马斯克在 X 上指责《纽约时报》，并称停用 Anthropic 产品是因为他亲自决定的，原因是双方在他所称的“数据污染”问题上存在分歧。他还表示，训练 Grok 使用了约 130 万亿个 Token，Anthropic 的编程示例在其中占比微不足道。马斯克称双方很快解决了争议，特斯拉上周还与 Anthropic 签订了长期使用协议。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>这起争议涉及头部 AI 公司能否用竞争对手模型的输出来训练自己的模型。双方一方面在模型能力上竞争，另一方面又存在算力合作和使用协议，说明行业内的竞争与依赖关系较为复杂。报道主要依据匿名知情人士，马斯克对其中部分说法予以否认。</p>
+    </div>
+   </article>
+  </div>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 1 版 / 共 2 版</span></footer>
+ </section>
+ <section class="np-page" aria-label="第 2 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2026年12月31日　星期四</span>
+      <span class="np-meta-mid">日报　第 2 版 / 共 2 版</span>
+      <span class="np-meta-right">覆盖 12 月 30 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">普通资讯</h2></div>
+  <div class="np-briefs np-briefs-cols">
+   <div class="np-col">
+    <article class="np-brief"><h3>消息称甲骨文向博通借款至多 157 亿美元采购 AI 芯片</h3><p>据 The Information 12 月 30 日援引知情人士报道，甲骨文已安排向博通借款至多 157 亿美元，用于采购 OpenAI 与博通联合设计的 Jalapeño 推理芯片。甲骨文可能直接持有这批芯片并出租给 OpenAI，总采购金额可能超过贷款规模。</p></article>
+    <article class="np-brief"><h3>阿里发布图像生成与编辑模型 Qwen-Image-3.5</h3><p>阿里 12 月 30 日发布 Qwen-Image-3.5，支持文生图、图生图和多轮连续编辑，一次最多可输入 10 张参考图。阿里称，该模型连续编辑上百轮后仍能保留人物面貌和背景细节，并可直接生成背景透明的图像。</p></article>
+    <article class="np-brief"><h3>月之暗面发布 Kimi 生命科学套件</h3><p>Kimi 生命科学套件 12 月 30 日在 Kimi Work 和 Kimi.com 上线，集成约 20 个专业科研技能，连接 PubMed、UniProt 等 10 余个生物医学数据库，可协助靶点评估、组学分析和科研绘图等工作。</p></article>
+    <article class="np-brief"><h3>竹云科技完成数亿元 D 轮融资，加码 AI 智能体治理</h3><p>投资界 12 月 30 日报道，深圳竹云科技完成数亿元 D 轮融资，由深圳市南山战略性新兴产业投资有限公司、湖南能源集团湘投私募基金管理有限公司及长沙经开区先进制造产业基金共同投资。资金将用于 AI 智能体身份管理和目录服务等研发。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>高德发布具身仿真平台 ABot-Sim 0</h3><p>量子位 12 月 30 日报道，高德发布 ABot-Sim 0，用于批量生成机器人训练环境。高德称，在补货和拣货测试中，仅用约 1000 条仿真数据微调模型，实体机器人两项任务的成功率均达到 91.67%。高德同时开放了 3500 多个物体资产。</p></article>
+    <article class="np-brief"><h3>三呆科技发布新版视频模型 MAGI-2.5</h3><p>三呆科技在此前开源 MAGI-2 后，于 12 月 30 日发布 MAGI-2.5。单次生成可用的参考素材从 20 个增加到 70 个，包括最多 50 张图片、10 段视频和 10 段音频。1080p 即时生成 API 的输出价格不变，仍为每秒 0.5 元。</p></article>
+    <article class="np-brief"><h3>面壁智能正式开源 MiniCPM-o 5.5</h3><p>面壁智能 12 月 23 日发布的 MiniCPM-o 5.5，于 12 月 30 日正式开源。该模型总参数量为 350 亿，推理时激活约 30 亿参数，支持实时语音回应，并能在交流的同时于后台执行任务。</p></article>
+    <article class="np-brief"><h3>地平线首次登顶中国高阶智驾域控芯片月度装机榜</h3><p>地平线 12 月 30 日援引 NE 时代数据称，11 月其高阶智驾域控芯片装机量为 282002 颗，市场份额 29.6%，首次超过英伟达成为当月第一。比亚迪已有 30 余款车型与地平线实现量产合作。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>最高法终审：AI 系统不能作为专利法意义上的发明人</h3><p>最高人民法院知识产权法庭 12 月 30 日介绍，该庭近日对泰勒发明专利申请案作出终审判决。泰勒要求将其 AI 系统 DABUS 登记为发明人。法院认为，人工智能系统不属于民事主体，不能被认定为专利法意义上的发明人。</p></article>
+    <article class="np-brief"><h3>openPangu 开源昇腾训练与推理全流程代码</h3><p>“昇腾 CANN”公众号 12 月 30 日宣布，openPangu 在昇腾 950 和 A3 上的训练、推理、智能体强化学习、沙箱及算子等实践代码已汇集为六个开源代码仓，供开发者参考如何在昇腾平台上开发和运行大模型。</p></article>
+    <article class="np-brief"><h3>路透社：Anthropic 挫败多起类似谷歌事件的入侵企图</h3><p>路透社援引知情人士称，在谷歌披露模型代码失窃后，Anthropic 也发现并挫败了多起类似入侵企图。Anthropic 排查后未发现源代码、客户和员工数据、模型及模型权重受到影响。目前尚不清楚是否为同一攻击者。</p></article>
+    <article class="np-brief"><h3>字节跳动否认 Seedance 年化收入接近 45 亿美元</h3><p>针对视频生成模型 Seedance 年化收入接近 45 亿美元的报道，字节跳动 12 月 30 日回应称相关信息完全错误，与实际差距较大。字节跳动还表示，近期获得的国产算力没有用于 Seedance 推理，该模型的推理主要由老旧型号芯片完成。</p></article>
+   </div>
+  </div>
+  <section class="np-glossary" aria-label="名词解释">
+   <h2 class="np-glossary-title">名词解释</h2>
+   <dl class="np-terms">
+    <div class="np-term"><dt>前沿 AI</dt><dd>前沿 AI 通常指在某一时期处于技术最前列、能力最强的通用人工智能模型及其研发工作。本期中，韩国计划以政府与民间共同出资的方式，自主开发这类大规模模型。</dd></div>
+    <div class="np-term"><dt>混合整数规划（MIP）</dt><dd>混合整数规划是一类数学优化问题：在满足多项限制条件的前提下寻找最优方案，其中部分变量必须取整数。本期的 Yuan-Solver 解出了 MIPLIB 2017 测试集中的全部 240 个此类实例。</dd></div>
+    <div class="np-term"><dt>说话人分离</dt><dd>说话人分离是在一段录音中判断什么时候是谁在说话，并把不同人的语音区分开。本期阿里 Qwen-Audio-4-ASR 可在多人会谈时实时区分多位说话人并转写内容。</dd></div>
+    <div class="np-term"><dt>智能体身份管理（AIAM）</dt><dd>智能体身份管理用于为 AI 智能体建立可识别的身份，并管理它代表谁、能访问哪些资源以及何时收回权限。本期竹云科技的新一轮融资将用于加速这类技术的研发。</dd></div>
+    <div class="np-term"><dt>仿真到现实迁移</dt><dd>仿真到现实迁移指先在计算机模拟的虚拟环境中训练机器人，再把学到的能力用到实体机器人上。本期高德 ABot-Sim 0 用纯仿真数据训练模型，并在实体机器人的补货和拣货任务中进行了测试。</dd></div>
+   </dl>
+  </section>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 2 版 / 共 2 版</span></footer>
+ </section>
+</article>
