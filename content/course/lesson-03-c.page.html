@@ -173,7 +173,7 @@
   </div>
   <div class="lnote">箭头从两个模块指向 main.py，表示 main.py 通过 <code>from viz_assistant.data import load_sites</code> 和 <code>from viz_assistant.metrics import enrollment_rate, find_behind</code> 使用它们。<code>metrics.py</code> 不依赖 <code>data.py</code>，可以单独测试。</div>
  </div>
- <p><code>viz_assistant/data.py</code> 就是第四节的 <code>load_sites</code>，<code>viz_assistant/metrics.py</code> 就是第七节的 <code>enrollment_rate</code> 和 <code>find_behind</code>，内容不变，只是换了位置。新写的是入口文件：</p>
+ <p><code>viz_assistant/data.py</code> 就是第 3 课（上）的 <code>load_sites</code>，<code>viz_assistant/metrics.py</code> 就是第 3 课（中）的 <code>enrollment_rate</code> 和 <code>find_behind</code>，内容不变，只是换了位置。新写的是入口文件：</p>
  <div class="cb"><div class="cap"><span>代码</span><b>main.py</b></div><pre><span class="s">"""数据可视化助手的第一个小程序：找出入组进度落后的中心。"""</span>
 <span class="k">import</span> sys
 
@@ -214,7 +214,7 @@
   S05 虚构中心戊 44.4%（20/45）
   S02 虚构中心乙 56.0%（28/50）
   S04 虚构中心丁 65.0%（39/60）</pre></div>
- <p>开头问题的答案出来了：本月入组进度落后的中心是 S05、S02、S04，其中 S05 最低，只有 44.4%。用 mypy 一起检查入口和包，结果是 <code>Success: no issues found in 4 source files</code>，标注和代码没有矛盾。</p>
+ <p>第 3 课（上）开头问题的答案出来了：本月入组进度落后的中心是 S05、S02、S04，其中 S05 最低，只有 44.4%。用 mypy 一起检查入口和包，结果是 <code>Success: no issues found in 4 source files</code>，标注和代码没有矛盾。</p>
  <p><code>sys.argv</code> 是命令行参数列表，<code>sys.argv[0]</code> 是脚本名，<code>sys.argv[1]</code> 是第一个额外参数。所以 <code>.venv/bin/python main.py data/centers_zero.csv</code> 可以换一份数据运行；不传参数时使用默认路径 <code>data/centers.csv</code>。<code>main</code> 的返回标注 <code>-&gt; None</code> 表示这个函数不返回有意义的值，它的职责就是打印。</p>
  <h3>if __name__ == "__main__": 是做什么的</h3>
  <p>每个模块都有一个内置变量 <code>__name__</code>。当文件被当作脚本直接运行时，它的 <code>__name__</code> 是 <code>"__main__"</code>；当它被别的文件 <code>import</code> 时，<code>__name__</code> 是模块自己的名字。关键在于：<strong>导入一个模块时，Python 会从头到尾执行这个模块里的代码</strong>。如果模块里有不在函数中的打印或计算，导入时就会执行。用两个小文件验证：</p>
@@ -256,7 +256,6 @@ FileNotFoundError: [Errno 2] No such file or directory: 'data/centers.csv'</pre>
  <h3>依赖管理：为什么用 Python 自带的 venv 和 pip</h3>
  <p>创建虚拟环境、安装依赖，本课统一用 Python 自带的 <code>venv</code> 模块和 <code>pip</code>：先用 <code>python3 -m venv .venv</code> 创建环境，再用 <code>.venv/bin/python -m pip install 库名</code> 安装。它们随 Python 一起提供，不需要额外安装任何工具，网上能查到的资料也最多。用 <code>python3 -m venv</code> 建出来的环境默认带有 pip，所以即使电脑上没有单独的 <code>pip</code> 命令，也可以通过 <code>.venv/bin/python -m pip</code> 调用这个环境里的 pip。</p>
  <p>记录依赖版本，常用做法是把 <code>.venv/bin/python -m pip freeze</code> 的结果保存成 <code>requirements.txt</code> 或 <code>requirements.lock.txt</code> 这样的清单文件。别人拿到项目后，先建好自己的虚拟环境，再执行 <code>.venv/bin/python -m pip install -r requirements.lock.txt</code>，就能按清单里的版本装回来。这种做法的限制是：pip 默认不会自动生成这样的清单，需要自己运行 freeze 保存；而且如果清单里没写死版本，不同时间安装可能得到不同的版本，所以清单里最好写明精确版本号。</p>
- <p>另外也有 uv 这类需要单独安装的第三方工具，它能把创建环境、安装依赖等步骤合在一起，安装速度通常更快。本课程不使用它，也不需要安装；你只要会用上面的 venv 和 pip 命令就够了。不管用哪种工具，关键都是<strong>每个项目一个环境，并记录依赖版本</strong>。</p>
  <h3>类型标注：只写标注，还是配合类型检查工具</h3>
  <div class="tw"><table class="cmp">
   <tr><th style="width:150px">比较</th><th>只写类型标注</th><th>标注 + mypy / pyright</th></tr>
@@ -300,7 +299,7 @@ AttributeError: 'Site' object has no attribute 'enrolld'. Did you mean: 'enrolle
  <p>下面这些都是 Python 项目里公认常见的问题，前面大多已经在例子里实际运行过。每条按「现象、原因、解决办法」写。</p>
 
  <div class="pit"><div class="ph"><em>1</em><b>没建虚拟环境，依赖互相覆盖</b></div><div class="pb">
-  <p><b class="l x">现象</b>原来能运行的代码突然导入失败，报错内容和刚改的代码无关，比如第二节里的 <code>TypeError: ForwardRef._evaluate() missing ...</code>。</p>
+  <p><b class="l x">现象</b>原来能运行的代码突然导入失败，报错内容和刚改的代码无关，比如第 3 课（上）里的 <code>TypeError: ForwardRef._evaluate() missing ...</code>。</p>
   <p><b class="l y">原因</b>多个项目共用同一个 Python 环境，后安装的库版本覆盖了之前的版本，而依赖它的库并不知道。</p>
   <p><b class="l z">解决办法</b>每个项目建自己的虚拟环境，确认 <code>sys.prefix</code> 指向项目的 <code>.venv</code>；用 <code>requirements.lock.txt</code> 或锁文件记录版本，出问题时先核对实际安装的版本。</p></div></div>
 

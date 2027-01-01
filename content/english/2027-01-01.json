@@ -1,0 +1,359 @@
+{
+  "id": "2027-01-01",
+  "date": "2027-01-01",
+  "weekday": "星期五",
+  "day": 9,
+  "title": "第 9 天 · 可用性、供应商与偏差",
+  "words": [
+    {
+      "word": "usability",
+      "ipa": "/ˌjuːzəˈbɪləti/",
+      "pos": "n. 名词",
+      "zh": "可用性",
+      "note": "一个页面好不好用。能不能很快找到要看的内容，操作会不会绕。好用，就是可用性高。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "usability test",
+          "zh": "可用性测试",
+          "ex": "Run a usability test.",
+          "exZh": "做一次可用性测试。",
+          "audio": "content/english/audio/2027-01-01/01-usability-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/01-usability-c1-ex.mp3"
+        },
+        {
+          "en": "improve usability",
+          "zh": "提升可用性",
+          "ex": "We want to improve usability.",
+          "exZh": "我们想提升可用性。",
+          "audio": "content/english/audio/2027-01-01/01-usability-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/01-usability-c2-ex.mp3"
+        },
+        {
+          "en": "poor usability",
+          "zh": "可用性差",
+          "ex": "Poor usability slows users down.",
+          "exZh": "可用性差会让用户变慢。",
+          "audio": "content/english/audio/2027-01-01/01-usability-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/01-usability-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/01-usability.mp3"
+    },
+    {
+      "word": "accessibility",
+      "ipa": "/əkˌsesəˈbɪləti/",
+      "pos": "n. 名词",
+      "zh": "可访问性；无障碍",
+      "note": "让更多人都能用上页面，包括看不清、或者用不了鼠标的人。文字和背景对比清楚，按钮能用键盘操作，都是在提高可访问性。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "web accessibility",
+          "zh": "网页可访问性",
+          "ex": "Check web accessibility.",
+          "exZh": "检查网页可访问性。",
+          "audio": "content/english/audio/2027-01-01/02-accessibility-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/02-accessibility-c1-ex.mp3"
+        },
+        {
+          "en": "accessibility issue",
+          "zh": "可访问性问题",
+          "ex": "Fix this accessibility issue.",
+          "exZh": "修复这个可访问性问题。",
+          "audio": "content/english/audio/2027-01-01/02-accessibility-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/02-accessibility-c2-ex.mp3"
+        },
+        {
+          "en": "improve accessibility",
+          "zh": "提升可访问性",
+          "ex": "Improve accessibility for all users.",
+          "exZh": "为所有用户提升可访问性。",
+          "audio": "content/english/audio/2027-01-01/02-accessibility-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/02-accessibility-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/02-accessibility.mp3"
+    },
+    {
+      "word": "performance",
+      "ipa": "/pərˈfɔːrməns/",
+      "pos": "n. 名词",
+      "zh": "性能",
+      "note": "页面或图表跑得快不快、顺不顺。打开很慢、切换时卡住，就是性能不好。这个词也有“表现”的意思，说系统快慢时指性能。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "page performance",
+          "zh": "页面性能",
+          "ex": "Page performance is slow.",
+          "exZh": "页面性能偏慢。",
+          "audio": "content/english/audio/2027-01-01/03-performance-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/03-performance-c1-ex.mp3"
+        },
+        {
+          "en": "improve performance",
+          "zh": "提升性能",
+          "ex": "We need to improve performance.",
+          "exZh": "我们需要提升性能。",
+          "audio": "content/english/audio/2027-01-01/03-performance-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/03-performance-c2-ex.mp3"
+        },
+        {
+          "en": "performance issue",
+          "zh": "性能问题",
+          "ex": "This is a performance issue.",
+          "exZh": "这是一个性能问题。",
+          "audio": "content/english/audio/2027-01-01/03-performance-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/03-performance-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/03-performance.mp3"
+    },
+    {
+      "word": "hierarchy",
+      "ipa": "/ˈhaɪərɑːrki/",
+      "pos": "n. 名词",
+      "zh": "层级；层次结构",
+      "note": "一层套一层的关系。比如客户下面有项目，项目下面有文件，这就是层级。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data hierarchy",
+          "zh": "数据层级",
+          "ex": "The data hierarchy has three levels.",
+          "exZh": "这个数据层级有三层。",
+          "audio": "content/english/audio/2027-01-01/04-hierarchy-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/04-hierarchy-c1-ex.mp3"
+        },
+        {
+          "en": "folder hierarchy",
+          "zh": "文件夹层级",
+          "ex": "Check the folder hierarchy.",
+          "exZh": "检查文件夹层级。",
+          "audio": "content/english/audio/2027-01-01/04-hierarchy-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/04-hierarchy-c2-ex.mp3"
+        },
+        {
+          "en": "hierarchy level",
+          "zh": "层级",
+          "ex": "Select a hierarchy level.",
+          "exZh": "选择一个层级。",
+          "audio": "content/english/audio/2027-01-01/04-hierarchy-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/04-hierarchy-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/04-hierarchy.mp3"
+    },
+    {
+      "word": "analytics",
+      "ipa": "/ˌænəˈlɪtɪks/",
+      "pos": "n. 名词",
+      "zh": "数据分析",
+      "note": "把数据整理、比较之后，看出里面的规律。看板和图表常常用来做数据分析。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data analytics",
+          "zh": "数据分析",
+          "ex": "She works on data analytics.",
+          "exZh": "她做数据分析。",
+          "audio": "content/english/audio/2027-01-01/05-analytics-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/05-analytics-c1-ex.mp3"
+        },
+        {
+          "en": "analytics dashboard",
+          "zh": "分析看板",
+          "ex": "Open the analytics dashboard.",
+          "exZh": "打开分析看板。",
+          "audio": "content/english/audio/2027-01-01/05-analytics-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/05-analytics-c2-ex.mp3"
+        },
+        {
+          "en": "business analytics",
+          "zh": "业务分析",
+          "ex": "Business analytics helps decisions.",
+          "exZh": "业务分析帮助做决定。",
+          "audio": "content/english/audio/2027-01-01/05-analytics-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/05-analytics-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/05-analytics.mp3"
+    },
+    {
+      "word": "vendor",
+      "ipa": "/ˈvendər/",
+      "pos": "n. 名词",
+      "zh": "供应商",
+      "note": "给项目提供产品或服务的外部公司。采购时，常常要比较不同的供应商。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "vendor selection",
+          "zh": "供应商选择",
+          "ex": "Vendor selection takes time.",
+          "exZh": "选择供应商需要时间。",
+          "audio": "content/english/audio/2027-01-01/06-vendor-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/06-vendor-c1-ex.mp3"
+        },
+        {
+          "en": "vendor contract",
+          "zh": "供应商合同",
+          "ex": "Review the vendor contract.",
+          "exZh": "查看供应商合同。",
+          "audio": "content/english/audio/2027-01-01/06-vendor-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/06-vendor-c2-ex.mp3"
+        },
+        {
+          "en": "approved vendor",
+          "zh": "合格供应商",
+          "ex": "Use an approved vendor.",
+          "exZh": "使用合格供应商。",
+          "audio": "content/english/audio/2027-01-01/06-vendor-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/06-vendor-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/06-vendor.mp3"
+    },
+    {
+      "word": "proposal",
+      "ipa": "/prəˈpoʊzl/",
+      "pos": "n. 名词",
+      "zh": "提案；建议书",
+      "note": "把想法写成一份说明，交给别人看，请别人决定。项目开始前，常常先交一份提案。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project proposal",
+          "zh": "项目提案",
+          "ex": "Submit the project proposal.",
+          "exZh": "提交项目提案。",
+          "audio": "content/english/audio/2027-01-01/07-proposal-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/07-proposal-c1-ex.mp3"
+        },
+        {
+          "en": "review a proposal",
+          "zh": "评审提案",
+          "ex": "Review a proposal today.",
+          "exZh": "今天评审一份提案。",
+          "audio": "content/english/audio/2027-01-01/07-proposal-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/07-proposal-c2-ex.mp3"
+        },
+        {
+          "en": "proposal document",
+          "zh": "提案文件",
+          "ex": "The proposal document is ready.",
+          "exZh": "提案文件已经准备好。",
+          "audio": "content/english/audio/2027-01-01/07-proposal-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/07-proposal-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/07-proposal.mp3"
+    },
+    {
+      "word": "monitoring",
+      "ipa": "/ˈmɑːnɪtərɪŋ/",
+      "pos": "n. 名词",
+      "zh": "监控",
+      "note": "持续看进度、成本或系统状态，发现不对就及时处理。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "project monitoring",
+          "zh": "项目监控",
+          "ex": "Project monitoring is ongoing.",
+          "exZh": "项目监控一直在进行。",
+          "audio": "content/english/audio/2027-01-01/08-monitoring-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/08-monitoring-c1-ex.mp3"
+        },
+        {
+          "en": "monitoring report",
+          "zh": "监控报告",
+          "ex": "Send the monitoring report.",
+          "exZh": "发送监控报告。",
+          "audio": "content/english/audio/2027-01-01/08-monitoring-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/08-monitoring-c2-ex.mp3"
+        },
+        {
+          "en": "continuous monitoring",
+          "zh": "持续监控",
+          "ex": "Use continuous monitoring.",
+          "exZh": "采用持续监控。",
+          "audio": "content/english/audio/2027-01-01/08-monitoring-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/08-monitoring-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/08-monitoring.mp3"
+    },
+    {
+      "word": "verification",
+      "ipa": "/ˌverɪfɪˈkeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "核实；验证",
+      "note": "对照要求，检查做出来的东西对不对。比如需求写了要显示合计，就去核对页面上有没有合计。它看的是有没有按要求做。之前学过的 validation 更看做出来的是不是用户真正需要的。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "data verification",
+          "zh": "数据核实",
+          "ex": "Start data verification.",
+          "exZh": "开始核实数据。",
+          "audio": "content/english/audio/2027-01-01/09-verification-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/09-verification-c1-ex.mp3"
+        },
+        {
+          "en": "verification result",
+          "zh": "核实结果",
+          "ex": "Check the verification result.",
+          "exZh": "查看核实结果。",
+          "audio": "content/english/audio/2027-01-01/09-verification-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/09-verification-c2-ex.mp3"
+        },
+        {
+          "en": "requirement verification",
+          "zh": "需求核实",
+          "ex": "Finish requirement verification.",
+          "exZh": "完成需求核实。",
+          "audio": "content/english/audio/2027-01-01/09-verification-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/09-verification-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/09-verification.mp3"
+    },
+    {
+      "word": "deviation",
+      "ipa": "/ˌdiːviˈeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "偏差",
+      "note": "实际结果和计划之间的差距。进度比计划晚，或者成本比预算高，就是出现了偏差。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "schedule deviation",
+          "zh": "进度偏差",
+          "ex": "There is a schedule deviation.",
+          "exZh": "出现了进度偏差。",
+          "audio": "content/english/audio/2027-01-01/10-deviation-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-01/10-deviation-c1-ex.mp3"
+        },
+        {
+          "en": "cost deviation",
+          "zh": "成本偏差",
+          "ex": "Check the cost deviation.",
+          "exZh": "检查成本偏差。",
+          "audio": "content/english/audio/2027-01-01/10-deviation-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-01/10-deviation-c2-ex.mp3"
+        },
+        {
+          "en": "deviation analysis",
+          "zh": "偏差分析",
+          "ex": "Do a deviation analysis.",
+          "exZh": "做一次偏差分析。",
+          "audio": "content/english/audio/2027-01-01/10-deviation-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-01/10-deviation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-01/10-deviation.mp3"
+    }
+  ]
+}

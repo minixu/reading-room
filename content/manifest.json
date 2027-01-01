@@ -5,6 +5,28 @@
   },
   "briefings": [
     {
+      "id": "2027-01-01",
+      "date": "2027-01-01",
+      "weekday": "星期五",
+      "title": "AI 前沿简报",
+      "pages": [
+        {
+          "src": "content/briefings/2027-01-01/page-1.png",
+          "width": 1600,
+          "height": 3528,
+          "label": "第 1 版"
+        },
+        {
+          "src": "content/briefings/2027-01-01/page-2.png",
+          "width": 1600,
+          "height": 2326,
+          "label": "第 2 版"
+        }
+      ],
+      "sources": "content/briefings/2027-01-01/sources.md",
+      "html": "content/briefings/2027-01-01/paper.html"
+    },
+    {
       "id": "2026-12-31",
       "date": "2026-12-31",
       "weekday": "星期四",
@@ -477,6 +499,26 @@
   "glossary": "content/glossary-history.md",
   "english": {
     "days": [
+      {
+        "id": "2027-01-01",
+        "date": "2027-01-01",
+        "weekday": "星期五",
+        "day": 9,
+        "title": "第 9 天 · 可用性、供应商与偏差",
+        "file": "content/english/2027-01-01.json",
+        "words": [
+          "usability",
+          "accessibility",
+          "performance",
+          "hierarchy",
+          "analytics",
+          "vendor",
+          "proposal",
+          "monitoring",
+          "verification",
+          "deviation"
+        ]
+      },
       {
         "id": "2026-12-31",
         "date": "2026-12-31",

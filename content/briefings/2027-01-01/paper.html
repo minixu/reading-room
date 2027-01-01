@@ -1,0 +1,90 @@
+<article class="np np-daily" lang="zh-CN">
+ <section class="np-page" aria-label="第 1 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2027年1月1日　星期五</span>
+      <span class="np-meta-mid">日报</span>
+      <span class="np-meta-right">覆盖 12 月 31 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">头条</h2></div>
+  <div class="np-leads">
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">1</span><span class="np-lead-text">SpaceXSI 推出 Grok 5 测试版，智能指数从上一代的 34 分升至 60 分</span></h3>
+    <div class="np-lead-body">
+     <p>SpaceX 旗下 SpaceXSI 在北京时间 1 月 1 日凌晨推出 Grok 5 测试版，首批面向 Ultra 订阅用户和受邀测试者开放。官方介绍页面标注日期为 2026 年 12 月 31 日，称这是面向编程、工程和知识工作的新一代前沿模型。</p>
+     <p>据官方公布的成绩，Grok 5 在 Artificial Analysis 智能指数中得 60 分，上一代 Grok 4.7 为 34 分。它比谷歌 Gemini 4 Neon 的 59 分高 1 分，比 OpenAI GPT-6.3 Astra 的 61 分低 1 分；Anthropic 的 Claude Opus 5.6 为 65 分。官方还称，在基于 SpaceX 和特斯拉真实工程的部分测试中，Grok 5 超过所有已公开发布的前沿模型。</p>
+     <p>IT之家报道，换用新模型后，Grok Bot 首次回复用户消息的速度提升约 60%，完成一轮对话的速度提升约 25% 至 40%。测试期间 API 价格减半，每百万输入 Token 收费 2 美元，每百万输出 Token 收费 6 美元。马斯克称，Grok 5 于 12 月 12 日开始训练，百万 Token 上下文版本预计未来几天发布。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>这是跨年前后最受关注的前沿模型更新之一。公开分数显示它已接近当前第一梯队，但仍落后于 Claude Opus 5.6，而且这些成绩来自官方公布的测试。测试版尚未向所有用户开放。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">2</span><span class="np-lead-text">中国电信开源 Xing4.1-Flash，用 8192 张昇腾芯片训练面向智能体和编程的模型</span></h3>
+    <div class="np-lead-body">
+     <p>中国电信人工智能科技公司星辰 AGI 实验室 12 月 30 日开源星辰语义大模型 Xing4.1-Flash，IT之家 12 月 31 日作了报道。模型采用稀疏混合专家架构，使用 8192 张昇腾 910C 芯片和国产训练框架 MindSpore 训练，总参数 2850 亿，单次激活 170 亿，原生支持 100 万词元上下文。权重采用 Apache-2.0 许可。</p>
+     <p>为适配昇腾 910C 矩阵算力较强、向量计算相对有限的特点，团队采用加宽网络、减少层数的结构，共 45 层。模型还融合多头潜在注意力、DeepSeek 稀疏注意力和 IndexShare 等技术，以降低长上下文场景下的存储和计算开销。</p>
+     <p>官方评测中，Xing4.1-Flash 在多项编程和智能体基准上高于 DeepSeek-V4.1-Flash-1017 和 GLM-5.3。IT之家查询 Artificial Analysis 智能指数，该模型得分为 33 分。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>这是在国产芯片和国产训练框架上完成训练的大规模开源模型，并针对智能体和编程场景调整了结构和词表。评测成绩主要来自官方。实际自行部署仍需要较大显存，官方称 BF16 精度下仅权重就约需 8 张 80GB 显存的显卡。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">3</span><span class="np-lead-text">华为昇腾 Atlas 650E 优化 DeepSeek 推理，单卡解码突破每秒 5000 词元</span></h3>
+    <div class="np-lead-body">
+     <p>华为计算 12 月 31 日宣布，Atlas 650E 深度适配 DeepInfer 算子库，完成 DeepSeek-V4.1-Flash 的部署与推理优化。在 128K 上下文实测中，单卡纯解码吞吐突破每秒 5000 个词元，平均每个输出词元的时延低至 8.1 毫秒。</p>
+     <p>这次优化基于 vLLM-Ascend v0.35.0rc 概念验证版本。相比上一测试版本，128K 上下文场景下的纯解码吞吐提升 61.7%，端到端吞吐提升 44.6%；在 16K 输入、1K 输出场景下，纯解码吞吐最高提升 81.4%。华为采用双机 16 卡，一台服务器负责预填充，另一台负责解码。</p>
+     <p>华为还称，单机 8 卡可以运行完整的 DeepSeek-V4.1-Flash，最高支持 100 万上下文。华为同时说明，测试采用模拟的专家负载分布和指定的投机解码采信长度，实际业务性能会随请求分布等因素变化。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>推理速度直接影响大模型服务的成本和响应时间。这组结果说明，国产算力在部署主流模型时仍在继续优化。不过数字来自华为的概念验证测试，不能直接等同于线上业务表现。</p>
+    </div>
+   </article>
+   <article class="np-lead">
+    <h3 class="np-lead-title"><span class="np-num" aria-hidden="true">4</span><span class="np-lead-text">美国两党议员提出 TRACE 法案，拟要求下载部分开源 AI 模型前实名登记</span></h3>
+    <div class="np-lead-body">
+     <p>据 TechSpot 报道，美国民主党众议员乔希·戈特海默和共和党众议员约翰·穆勒纳尔提出《TRACE 法案》。IT之家 12 月 31 日报道了这一提案。法案拟要求提供 AI 模型服务的平台，收集并保存用户上传或下载特定模型、智能体和工具时的注册信息。</p>
+     <p>如果成为法律，用户在 Hugging Face、GitHub 等平台下载开放权重模型前，须提交真实姓名、来源国、经过验证的电子邮箱和电话号码。平台还须记录每次下载的日期、IP 地址和具体下载了哪款模型。注册数据最迟在用户最后一次访问账户后两年内删除，不得出售或用于定向广告；执法部门可以凭搜查令、法院命令或传票调取。</p>
+     <p>法案已提交美国众议院能源和商务委员会审议。如果通过，商务部长可以自行调整纳入实名注册范围的模型参数量门槛，不必再经国会表决。</p>
+     <p class="np-why"><b class="np-why-label">为何重要：</b>开放权重模型目前通常可以自由下载。这项提案如果推进，会把下载行为纳入身份核验，影响开源模型的传播方式。它目前仍是提案，尚未成为法律。</p>
+    </div>
+   </article>
+  </div>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 1 版 / 共 2 版</span></footer>
+ </section>
+ <section class="np-page" aria-label="第 2 版">
+  <header class="np-mast">
+    <p class="np-name">AI 前沿简报</p>
+    <div class="np-meta">
+      <span class="np-meta-left">2027年1月1日　星期五</span>
+      <span class="np-meta-mid">日报　第 2 版 / 共 2 版</span>
+      <span class="np-meta-right">覆盖 12 月 31 日早间简报之后至今日早晨</span>
+    </div>
+  </header>
+  <div class="np-sec"><h2 class="np-sec-label">普通资讯</h2></div>
+  <div class="np-briefs np-briefs-cols">
+   <div class="np-col">
+    <article class="np-brief"><h3>Manifold AI 流形空间完成超 3 亿元 A1 轮融资</h3><p>Manifold AI 流形空间宣布完成超 3 亿元 A1 轮融资，新股东包括中关村科学城基金、北京市信息产业基金和北京市人工智能基金等，累计融资超 10 亿元，估值超 10 亿美元。资金将用于扩展物理智能模型，公司计划在 2027 年第一季度发布两款更大参数量的模型。</p></article>
+    <article class="np-brief"><h3>微软高管承认 Excel AI 上线初期表现不佳</h3><p>微软 Office 负责人苏米特·乔汉在播客中坦言，Excel 中的 Copilot 刚推出时表现并不出色。此前一项第三方横向测试中，Copilot 搭建的运营模型到第 24 个月偏差达 22.7 万美元。乔汉称，该功能的用户点踩率已从约 30% 降至个位数。</p></article>
+    <article class="np-brief"><h3>腾讯总办新年全员信：混元进入国内第一梯队</h3><p>腾讯总办 12 月 31 日发布新年全员邮件，称混元模型正式进入国内第一梯队，Token 调用量跃升至每天 100T 以上，WorkBuddy 成为行业第一。邮件要求所有核心业务站在 AI 革命的最前线，并强调腾讯发展 AI 不是为了在内部再造一家 AI 公司。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>谷歌 Gemini 两款 Flash 模型 API 价格 1 月 1 日起翻倍</h3><p>谷歌 Gemini 3.8 Flash 和 3.6 Flash 此前的阶段性优惠于 2027 年 1 月 1 日结束。标准档输入价格从每百万词元 0.75 美元涨至 1.50 美元，输出价格从 3.75 美元涨至 7.50 美元。这项安排在模型上线时已经写在定价页面中。</p></article>
+    <article class="np-brief"><h3>马斯克称 SpaceX 已有超过 120 万块 Blackwell GPU 投入运行</h3><p>马斯克 12 月 30 日表示，SpaceX 目前已有超过 120 万块 Blackwell GPU 投入运行，其中 100 万块为 GB300，较今年 9 月的 58 万块增长一倍以上。Epoch AI 的排名显示，SpaceX 位于孟菲斯的 Colossus 2 在全球 102 个 AI 数据中心中位居第一。</p></article>
+    <article class="np-brief"><h3>Anthropic CEO 称 2027 年将把安全放在首位</h3><p>Anthropic CEO 达里奥·阿莫迪北京时间 12 月 31 日在 X 上表示，公司将把安全列为新一年的首要任务，即使这意味着放缓模型研发。他说，过去几个月已将部分模型能力研发人员调往安全部门，并称 Anthropic 抵御了本周的网络攻击，但其中也有相当大的运气成分。</p></article>
+   </div>
+   <div class="np-col">
+    <article class="np-brief"><h3>Claude 桌面端设备检测引发集体诉讼</h3><p>两名 Claude 订阅用户当地时间 12 月 30 日在美国加州起诉 Anthropic，指控 Claude 桌面端曾通过更新安装可检查并回传机器标识符、硬件序列号等信息的程序。诉状认为这些信息组合起来构成设备指纹。目前内容仍属原告指控，法院尚未作出事实认定。</p></article>
+    <article class="np-brief"><h3>AI 文本检测工具 Pangram 被指改一词就可能反转判定</h3><p>IT之家 12 月 31 日报道，AI 文本检测工具 Pangram 受到质疑：只改一个词或一个标点，判定结果就可能反转。此前有人用它把 Anthropic 员工的一则致歉帖判为“100% AI 生成”。报道认为，这类工具更适合作为辅助，不宜单独作为裁决依据。</p></article>
+   </div>
+  </div>
+  <section class="np-glossary" aria-label="名词解释">
+   <h2 class="np-glossary-title">名词解释</h2>
+   <dl class="np-terms">
+    <div class="np-term"><dt>智能指数</dt><dd>智能指数是 Artificial Analysis 用来综合比较不同模型能力的分数，分数越高，通常表示模型在一组测试中的整体表现越好。本期 Grok 5 测试版的智能指数为 60 分，上一代 Grok 4.7 为 34 分。</dd></div>
+    <div class="np-term"><dt>预填充与解码</dt><dd>大模型生成回答时，先集中处理用户输入，这一阶段叫预填充；随后逐个生成输出内容，这一阶段叫解码。本期华为把两台服务器分别用于这两个阶段，以提升 DeepSeek 模型的推理速度。</dd></div>
+    <div class="np-term"><dt>KV Cache</dt><dd>KV Cache 是推理时保存下来的中间计算结果，模型生成后续内容时可以重复使用，不必把前面的内容重新算一遍。本期华为把跨机器传输这类缓存的粒度细化到单个请求，以便缓存到达后尽快参与计算。</dd></div>
+    <div class="np-term"><dt>设备指纹</dt><dd>设备指纹是把一台电脑的硬件、系统和网络等特征组合起来，用来判断不同访问是否来自同一台设备。本期诉讼指控，Claude 桌面端采集的机器标识符等信息组合起来，构成了这样的设备指纹。</dd></div>
+    <div class="np-term"><dt>W4A4 量化</dt><dd>量化是用更少的位数表示模型中的数值，以减少计算量和数据搬运。W4A4 表示权重和激活值都压缩到 4 位精度。本期华为在昇腾芯片上优化 DeepSeek 推理时，对部分专家计算采用了这种方式。</dd></div>
+   </dl>
+  </section>
+  <footer class="np-foot"><span>来源链接见随附的来源清单</span><span>第 2 版 / 共 2 版</span></footer>
+ </section>
+</article>
