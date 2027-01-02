@@ -1,0 +1,359 @@
+{
+  "id": "2027-01-02",
+  "date": "2027-01-02",
+  "weekday": "星期六",
+  "day": 10,
+  "title": "第 10 天 · 下钻、发布与关键路径",
+  "words": [
+    {
+      "word": "drill-down",
+      "ipa": "/ˈdrɪl daʊn/",
+      "pos": "n. 名词",
+      "zh": "下钻",
+      "note": "在图表或看板上，从汇总的数字点进去，看到更细的一层。比如先看全年总数，再点进去看每个月，这就是下钻。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "drill-down report",
+          "zh": "下钻报表",
+          "ex": "Open the drill-down report.",
+          "exZh": "打开下钻报表。",
+          "audio": "content/english/audio/2027-01-02/01-drill-down-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/01-drill-down-c1-ex.mp3"
+        },
+        {
+          "en": "drill down into details",
+          "zh": "下钻到细节",
+          "ex": "Drill down into details.",
+          "exZh": "下钻到细节。",
+          "audio": "content/english/audio/2027-01-02/01-drill-down-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/01-drill-down-c2-ex.mp3"
+        },
+        {
+          "en": "enable drill-down",
+          "zh": "开启下钻",
+          "ex": "Enable drill-down on this chart.",
+          "exZh": "给这张图开启下钻。",
+          "audio": "content/english/audio/2027-01-02/01-drill-down-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/01-drill-down-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/01-drill-down.mp3"
+    },
+    {
+      "word": "responsive",
+      "ipa": "/rɪˈspɑːnsɪv/",
+      "pos": "adj. 形容词",
+      "zh": "响应式的",
+      "note": "页面会跟着屏幕宽度变化。电脑上是宽的布局，到了手机上会自动变成适合小屏幕的布局，这就叫响应式。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "responsive layout",
+          "zh": "响应式布局",
+          "ex": "Use a responsive layout.",
+          "exZh": "使用响应式布局。",
+          "audio": "content/english/audio/2027-01-02/02-responsive-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/02-responsive-c1-ex.mp3"
+        },
+        {
+          "en": "responsive design",
+          "zh": "响应式设计",
+          "ex": "This page uses responsive design.",
+          "exZh": "这个页面用了响应式设计。",
+          "audio": "content/english/audio/2027-01-02/02-responsive-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/02-responsive-c2-ex.mp3"
+        },
+        {
+          "en": "responsive page",
+          "zh": "响应式页面",
+          "ex": "Make the page responsive.",
+          "exZh": "把页面做成响应式的。",
+          "audio": "content/english/audio/2027-01-02/02-responsive-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/02-responsive-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/02-responsive.mp3"
+    },
+    {
+      "word": "severity",
+      "ipa": "/sɪˈverəti/",
+      "pos": "n. 名词",
+      "zh": "严重程度",
+      "note": "一个问题有多严重。测试时会按严重程度区分：有的只是文字不好看，有的会让功能不能用。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "bug severity",
+          "zh": "缺陷严重程度",
+          "ex": "Check the bug severity.",
+          "exZh": "查看缺陷的严重程度。",
+          "audio": "content/english/audio/2027-01-02/03-severity-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/03-severity-c1-ex.mp3"
+        },
+        {
+          "en": "high severity",
+          "zh": "严重程度高",
+          "ex": "This bug has high severity.",
+          "exZh": "这个缺陷严重程度高。",
+          "audio": "content/english/audio/2027-01-02/03-severity-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/03-severity-c2-ex.mp3"
+        },
+        {
+          "en": "severity level",
+          "zh": "严重等级",
+          "ex": "Set the severity level.",
+          "exZh": "设置严重等级。",
+          "audio": "content/english/audio/2027-01-02/03-severity-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/03-severity-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/03-severity.mp3"
+    },
+    {
+      "word": "release",
+      "ipa": "/rɪˈliːs/",
+      "pos": "n. 名词；v. 动词",
+      "zh": "发布；发布的版本",
+      "note": "把做好的功能交给用户使用。测试通过后，把新版本发布出去，用户就能看到。作名词时，也可以指这一次发布的版本。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "release notes",
+          "zh": "发布说明",
+          "ex": "Read the release notes.",
+          "exZh": "阅读发布说明。",
+          "audio": "content/english/audio/2027-01-02/04-release-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/04-release-c1-ex.mp3"
+        },
+        {
+          "en": "release date",
+          "zh": "发布日期",
+          "ex": "Confirm the release date.",
+          "exZh": "确认发布日期。",
+          "audio": "content/english/audio/2027-01-02/04-release-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/04-release-c2-ex.mp3"
+        },
+        {
+          "en": "new release",
+          "zh": "新版本",
+          "ex": "The new release is ready.",
+          "exZh": "新版本已经准备好了。",
+          "audio": "content/english/audio/2027-01-02/04-release-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/04-release-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/04-release.mp3"
+    },
+    {
+      "word": "authentication",
+      "ipa": "/ɔːˌθentɪˈkeɪʃn/",
+      "pos": "n. 名词",
+      "zh": "身份认证",
+      "note": "确认“你是谁”。登录时输入账号和密码，系统核对通过后才让你进入，这就是身份认证。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "user authentication",
+          "zh": "用户身份认证",
+          "ex": "User authentication is required.",
+          "exZh": "需要用户身份认证。",
+          "audio": "content/english/audio/2027-01-02/05-authentication-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/05-authentication-c1-ex.mp3"
+        },
+        {
+          "en": "authentication failed",
+          "zh": "身份认证失败",
+          "ex": "Authentication failed. Try again.",
+          "exZh": "身份认证失败，请再试一次。",
+          "audio": "content/english/audio/2027-01-02/05-authentication-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/05-authentication-c2-ex.mp3"
+        },
+        {
+          "en": "login authentication",
+          "zh": "登录认证",
+          "ex": "Login authentication comes first.",
+          "exZh": "先做登录认证。",
+          "audio": "content/english/audio/2027-01-02/05-authentication-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/05-authentication-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/05-authentication.mp3"
+    },
+    {
+      "word": "reliability",
+      "ipa": "/rɪˌlaɪəˈbɪləti/",
+      "pos": "n. 名词",
+      "zh": "可靠性",
+      "note": "系统能不能稳定地正常工作。经常出错，或者数据时有时无，就是可靠性不好。",
+      "topic": "工作",
+      "collocations": [
+        {
+          "en": "system reliability",
+          "zh": "系统可靠性",
+          "ex": "System reliability matters.",
+          "exZh": "系统可靠性很重要。",
+          "audio": "content/english/audio/2027-01-02/06-reliability-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/06-reliability-c1-ex.mp3"
+        },
+        {
+          "en": "improve reliability",
+          "zh": "提高可靠性",
+          "ex": "We need to improve reliability.",
+          "exZh": "我们需要提高可靠性。",
+          "audio": "content/english/audio/2027-01-02/06-reliability-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/06-reliability-c2-ex.mp3"
+        },
+        {
+          "en": "high reliability",
+          "zh": "高可靠性",
+          "ex": "Users expect high reliability.",
+          "exZh": "用户期望高可靠性。",
+          "audio": "content/english/audio/2027-01-02/06-reliability-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/06-reliability-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/06-reliability.mp3"
+    },
+    {
+      "word": "critical path",
+      "ipa": "/ˌkrɪtɪkl ˈpæθ/",
+      "pos": "n. 名词短语",
+      "zh": "关键路径",
+      "note": "项目里最长的那条任务路线，它决定项目最早什么时候能完成。关键路径上的任务如果晚了，整个项目通常也会晚。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "critical path method",
+          "zh": "关键路径法",
+          "ex": "Use the critical path method.",
+          "exZh": "使用关键路径法。",
+          "audio": "content/english/audio/2027-01-02/07-critical-path-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/07-critical-path-c1-ex.mp3"
+        },
+        {
+          "en": "on the critical path",
+          "zh": "在关键路径上",
+          "ex": "This task is on the critical path.",
+          "exZh": "这项任务在关键路径上。",
+          "audio": "content/english/audio/2027-01-02/07-critical-path-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/07-critical-path-c2-ex.mp3"
+        },
+        {
+          "en": "critical path analysis",
+          "zh": "关键路径分析",
+          "ex": "Do a critical path analysis.",
+          "exZh": "做一次关键路径分析。",
+          "audio": "content/english/audio/2027-01-02/07-critical-path-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/07-critical-path-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/07-critical-path.mp3"
+    },
+    {
+      "word": "inspection",
+      "ipa": "/ɪnˈspekʃn/",
+      "pos": "n. 名词",
+      "zh": "检查；检验",
+      "note": "按标准查看做出来的成果，找出不符合要求的地方。质量管理里，检查成果是否合格，常用这个词。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "quality inspection",
+          "zh": "质量检查",
+          "ex": "Start the quality inspection.",
+          "exZh": "开始质量检查。",
+          "audio": "content/english/audio/2027-01-02/08-inspection-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/08-inspection-c1-ex.mp3"
+        },
+        {
+          "en": "inspection report",
+          "zh": "检查报告",
+          "ex": "Write the inspection report.",
+          "exZh": "写检查报告。",
+          "audio": "content/english/audio/2027-01-02/08-inspection-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/08-inspection-c2-ex.mp3"
+        },
+        {
+          "en": "conduct an inspection",
+          "zh": "进行检查",
+          "ex": "Conduct an inspection today.",
+          "exZh": "今天进行一次检查。",
+          "audio": "content/english/audio/2027-01-02/08-inspection-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/08-inspection-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/08-inspection.mp3"
+    },
+    {
+      "word": "outsourcing",
+      "ipa": "/ˈaʊtsɔːrsɪŋ/",
+      "pos": "n. 名词",
+      "zh": "外包",
+      "note": "把一部分工作交给外部公司来做，而不是全部由自己的团队完成。采购里常常会讨论要不要外包。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "outsourcing contract",
+          "zh": "外包合同",
+          "ex": "Sign the outsourcing contract.",
+          "exZh": "签订外包合同。",
+          "audio": "content/english/audio/2027-01-02/09-outsourcing-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/09-outsourcing-c1-ex.mp3"
+        },
+        {
+          "en": "outsourcing decision",
+          "zh": "外包决策",
+          "ex": "Make an outsourcing decision.",
+          "exZh": "做出外包决策。",
+          "audio": "content/english/audio/2027-01-02/09-outsourcing-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/09-outsourcing-c2-ex.mp3"
+        },
+        {
+          "en": "IT outsourcing",
+          "zh": "信息技术外包",
+          "ex": "IT outsourcing can save time.",
+          "exZh": "信息技术外包可以节省时间。",
+          "audio": "content/english/audio/2027-01-02/09-outsourcing-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/09-outsourcing-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/09-outsourcing.mp3"
+    },
+    {
+      "word": "expectation",
+      "ipa": "/ˌekspekˈteɪʃn/",
+      "pos": "n. 名词",
+      "zh": "期望",
+      "note": "别人希望事情做成什么样。干系人的期望如果事先没说清楚，后面就容易不满意。",
+      "topic": "软考高项",
+      "collocations": [
+        {
+          "en": "stakeholder expectations",
+          "zh": "干系人期望",
+          "ex": "List the stakeholder expectations.",
+          "exZh": "列出干系人的期望。",
+          "audio": "content/english/audio/2027-01-02/10-expectation-c1.mp3",
+          "exAudio": "content/english/audio/2027-01-02/10-expectation-c1-ex.mp3"
+        },
+        {
+          "en": "meet expectations",
+          "zh": "达到期望",
+          "ex": "The result should meet expectations.",
+          "exZh": "结果应当达到期望。",
+          "audio": "content/english/audio/2027-01-02/10-expectation-c2.mp3",
+          "exAudio": "content/english/audio/2027-01-02/10-expectation-c2-ex.mp3"
+        },
+        {
+          "en": "manage expectations",
+          "zh": "管理期望",
+          "ex": "Manage expectations early.",
+          "exZh": "尽早管理期望。",
+          "audio": "content/english/audio/2027-01-02/10-expectation-c3.mp3",
+          "exAudio": "content/english/audio/2027-01-02/10-expectation-c3-ex.mp3"
+        }
+      ],
+      "audio": "content/english/audio/2027-01-02/10-expectation.mp3"
+    }
+  ]
+}

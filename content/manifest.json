@@ -522,6 +522,26 @@
   "english": {
     "days": [
       {
+        "id": "2027-01-02",
+        "date": "2027-01-02",
+        "weekday": "星期六",
+        "day": 10,
+        "title": "第 10 天 · 下钻、发布与关键路径",
+        "file": "content/english/2027-01-02.json",
+        "words": [
+          "drill-down",
+          "responsive",
+          "severity",
+          "release",
+          "authentication",
+          "reliability",
+          "critical path",
+          "inspection",
+          "outsourcing",
+          "expectation"
+        ]
+      },
+      {
         "id": "2027-01-01",
         "date": "2027-01-01",
         "weekday": "星期五",

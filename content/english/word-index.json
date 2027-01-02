@@ -360,6 +360,46 @@
     {
       "word": "deviation",
       "date": "2027-01-01"
+    },
+    {
+      "word": "drill-down",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "responsive",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "severity",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "release",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "authentication",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "reliability",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "critical path",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "inspection",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "outsourcing",
+      "date": "2027-01-02"
+    },
+    {
+      "word": "expectation",
+      "date": "2027-01-02"
     }
   ]
 }
